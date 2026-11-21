@@ -15,14 +15,12 @@ export default function ProviderCrossLinks({
   if (others.length === 0) return null;
 
   return (
-    <section className="w-full section-spacing">
+    <section className="w-full section-rhythm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
         <div className="text-center mb-10 md:mb-12">
-          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-4">
             Comparing providers?{" "}
-            <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
-              Explore every option
-            </span>
+            <span className="text-brand">Explore every option</span>
           </h2>
           <p className="text-gray-400 text-base sm:text-lg">
             Fusion Calling is provider-agnostic — import agents from any of
@@ -34,9 +32,9 @@ export default function ProviderCrossLinks({
             <Link
               key={p.slug}
               href={`/whitelabel/${p.slug}`}
-              className="glass-light rounded-xl p-5 border border-brand/20 hover:border-brand/40 transition-premium group"
+              className="glass-light rounded-xl p-5 border border-white/10 hover:border-brand/40 transition-premium group"
             >
-              <h3 className="text-base font-bold text-brand-light mb-1 group-hover:text-brand transition-colors">
+              <h3 className="text-base font-semibold text-brand-light mb-1 group-hover:text-brand transition-colors">
                 {p.crossLinkTitle ?? `White-Label ${p.name}`}
               </h3>
               <p className="text-sm text-gray-400">

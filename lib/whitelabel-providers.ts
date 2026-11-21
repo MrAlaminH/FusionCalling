@@ -98,7 +98,7 @@ export const whitelabelProviders: WhiteLabelProvider[] = [
       {
         title: "Pre-built integration ecosystem",
         description:
-          "Connect Vapi agents to GoHighLevel, HubSpot, Salesforce, Zapier (2,200+ apps), and more. Your clients get seamless CRM and workflow integration out of the box.",
+          "Connect Vapi agents to GoHighLevel, HubSpot, Salesforce, Zapier (2,200+ apps), and more. Your clients get CRM and workflow integrations out of the box.",
       },
     ],
     faqs: [

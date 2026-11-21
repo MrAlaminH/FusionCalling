@@ -35,10 +35,9 @@ import { whitelabelCaseStudies } from "@/lib/whitelabel-case-studies";
 export type CompareLink = { href: string; title: string; note: string };
 
 const sectionHeading =
-  "font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-4";
+  "font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4";
 
-const sectionEyebrow =
-  "text-xs font-semibold uppercase tracking-[0.2em] text-brand mb-3";
+const sectionEyebrow = "text-sm font-medium text-brand mb-3";
 
 /** Facts already substantiated on-page (pricing table, case studies). */
 const heroTrustChips = [
@@ -166,19 +165,11 @@ export default function ProviderPageTemplate({
           id={`${slug}-hero`}
           className="relative overflow-hidden pt-8 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"
         >
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 -translate-x-1/2 top-48 w-[820px] max-w-full h-[380px] rounded-full bg-brand/10 blur-[100px] pointer-events-none"
-          />
           <div className="container mx-auto max-w-5xl text-center relative">
-            <span className="inline-flex items-center rounded-full glass-light px-4 py-1.5 text-xs sm:text-sm text-brand-light border border-brand/20 mb-6">
-              {provider.badge}
-            </span>
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">
+            <p className="text-sm font-medium text-brand mb-6">{provider.badge}</p>
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1] text-white">
               {provider.h1Prefix}{" "}
-              <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
-                {provider.h1Highlight}
-              </span>{" "}
+              <span className="text-brand">{provider.h1Highlight}</span>{" "}
               {provider.h1Suffix}
             </h1>
             <p className="mt-6 max-w-3xl mx-auto text-base sm:text-lg md:text-xl text-gray-400 leading-relaxed">
@@ -237,15 +228,13 @@ export default function ProviderPageTemplate({
         </section>
 
         {/* Features — bento grid */}
-        <section id={`${slug}-features`} className="w-full section-spacing">
+        <section id={`${slug}-features`} className="w-full section-rhythm">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <Reveal className="text-center mb-12 md:mb-16">
               <p className={sectionEyebrow}>Platform</p>
               <h2 className={sectionHeading}>
                 Why {featuresHeadingLabel} choose{" "}
-                <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
-                  Fusion Calling
-                </span>
+                <span className="text-brand">Fusion Calling</span>
               </h2>
               <p className="text-gray-400 text-base sm:text-lg max-w-3xl mx-auto">
                 Everything you need to launch and resell AI voice under your own
@@ -269,21 +258,21 @@ export default function ProviderPageTemplate({
                   >
                     <div
                       className={cn(
-                        "glass-light h-full rounded-2xl p-6 border border-brand/20 hover:border-brand/40 transition-premium",
+                        "glass-light h-full rounded-2xl p-6 border border-white/10 hover:border-brand/40 transition-premium",
                         (isLead || isCloser) &&
                           "md:flex md:items-start md:gap-5 md:p-7"
                       )}
                     >
                       <div
                         className={cn(
-                          "w-10 h-10 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center shrink-0",
+                          "w-10 h-10 rounded-xl bg-brand/10 border border-white/10 flex items-center justify-center shrink-0",
                           (isLead || isCloser) ? "mb-4 md:mb-0" : "mb-4"
                         )}
                       >
                         <Icon className="w-5 h-5 text-brand" aria-hidden="true" />
                       </div>
                       <div>
-                        <h3 className="font-display text-lg font-bold text-white mb-2">
+                        <h3 className="font-display text-lg font-semibold text-white mb-2">
                           {f.title}
                         </h3>
                         <p className="text-sm text-gray-400 leading-relaxed">
@@ -303,16 +292,13 @@ export default function ProviderPageTemplate({
           (provider.differentiators.length > 0 && (
             <section
               id={`${slug}-differentiators`}
-              className="w-full section-spacing"
+              className="w-full section-rhythm"
             >
               <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
                 <Reveal className="mb-10 md:mb-12 max-w-2xl">
                   <p className={sectionEyebrow}>Why Fusion Calling</p>
                   <h2 className={sectionHeading}>
-                    Why white-label{" "}
-                    <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
-                      {name}
-                    </span>{" "}
+                    Why white-label <span className="text-brand">{name}</span>{" "}
                     with Fusion Calling
                   </h2>
                 </Reveal>
@@ -322,12 +308,12 @@ export default function ProviderPageTemplate({
                       <div className="grid grid-cols-[auto,1fr] gap-5 md:gap-8 py-7 md:py-9 border-b border-white/5 items-start">
                         <span
                           aria-hidden="true"
-                          className="font-display text-3xl md:text-4xl font-bold text-brand/30 leading-none tabular-nums"
+                          className="font-display text-3xl md:text-4xl font-semibold text-brand/30 leading-none tabular-nums"
                         >
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <div>
-                          <h3 className="font-display text-lg md:text-xl font-bold text-white mb-2">
+                          <h3 className="font-display text-lg md:text-xl font-semibold text-white mb-2">
                             {d.heading}
                           </h3>
                           <p className="text-gray-400 text-sm md:text-base leading-relaxed">
@@ -344,7 +330,7 @@ export default function ProviderPageTemplate({
 
         {/* Partner proof — real case-study testimonial + published stats */}
         {featuredCaseStudy && (
-          <section className="w-full section-spacing">
+          <section className="w-full section-rhythm">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
               <Reveal className="text-center mb-10 md:mb-12">
                 <p className={sectionEyebrow}>Partner results</p>
@@ -353,7 +339,7 @@ export default function ProviderPageTemplate({
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
-                <figure className="glass-light rounded-2xl border border-brand/20 p-7 md:p-10 max-w-4xl mx-auto text-left">
+                <figure className="glass-light rounded-2xl border border-white/10 p-7 md:p-10 max-w-4xl mx-auto text-left">
                   <Quote className="w-6 h-6 text-brand mb-4" aria-hidden="true" />
                   <blockquote className="font-display text-lg md:text-2xl text-white leading-relaxed mb-6">
                     &ldquo;{featuredCaseStudy.testimonial.quote}&rdquo;
@@ -361,7 +347,7 @@ export default function ProviderPageTemplate({
                   <figcaption className="flex items-center gap-3">
                     <span
                       aria-hidden="true"
-                      className="w-10 h-10 rounded-full bg-gradient-to-br from-brand to-brand-strong flex items-center justify-center text-sm font-bold text-white shrink-0"
+                      className="w-10 h-10 rounded-full bg-brand flex items-center justify-center text-sm font-semibold text-white shrink-0"
                     >
                       {initials(featuredCaseStudy.testimonial.attribution)}
                     </span>
@@ -379,7 +365,7 @@ export default function ProviderPageTemplate({
               <div className="grid grid-cols-3 gap-4 md:gap-8 max-w-3xl mx-auto mt-10">
                 {featuredCaseStudy.heroStats.slice(0, 3).map((stat) => (
                   <Reveal key={stat.label} delay={0.15} className="text-center">
-                    <p className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-brand-light">
+                    <p className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-brand-light">
                       {stat.value}
                     </p>
                     <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -400,12 +386,12 @@ export default function ProviderPageTemplate({
         {/* Compare providers — keep comparison intent on-site */}
         <nav
           aria-label="Compare white-label providers"
-          className="w-full section-spacing"
+          className="w-full section-rhythm"
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
             <Reveal className="text-center mb-10 md:mb-12">
               <p className={sectionEyebrow}>Explore</p>
-              <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+              <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-white">
                 Compare white-label providers
               </h2>
             </Reveal>
@@ -417,7 +403,7 @@ export default function ProviderPageTemplate({
                   className="group glass-light rounded-xl p-5 border border-white/10 hover:border-brand/40 transition-premium flex items-start justify-between gap-4"
                 >
                   <span>
-                    <span className="block text-base font-bold text-white">
+                    <span className="block text-base font-semibold text-white">
                       {link.title}
                     </span>
                     <span className="block text-sm text-gray-400 mt-1">
@@ -435,7 +421,7 @@ export default function ProviderPageTemplate({
         </nav>
 
         {/* FAQ */}
-        <section id={`${slug}-faq`} className="w-full section-spacing">
+        <section id={`${slug}-faq`} className="w-full section-rhythm">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
             <Reveal className="text-center mb-12 md:mb-16">
               <p className={sectionEyebrow}>FAQs</p>
@@ -449,7 +435,7 @@ export default function ProviderPageTemplate({
         </section>
 
         {/* Resources & cross-links */}
-        <section id={`${slug}-resources`} className="w-full section-spacing">
+        <section id={`${slug}-resources`} className="w-full section-rhythm">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
             <Reveal className="text-center mb-10 md:mb-12">
               <p className={sectionEyebrow}>Resources</p>
@@ -462,31 +448,33 @@ export default function ProviderPageTemplate({
               {provider.blogGuide && (
                 <Link
                   href={provider.blogGuide.href}
-                  className="group glass-light rounded-xl p-6 border border-brand/20 hover:border-brand/40 transition-premium flex flex-col"
+                  className="group glass-light rounded-xl p-6 border border-white/10 hover:border-brand/40 transition-premium flex flex-col"
                 >
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand mb-2">
+                  <span className="text-xs font-medium text-brand mb-2">
                     Guide
                   </span>
-                  <span className="font-display text-lg font-bold text-white mb-1">
+                  <span className="font-display text-lg font-semibold text-white mb-1">
                     {provider.blogGuide.label}
                   </span>
                   <span className="text-sm text-gray-400">{guideBlurb}</span>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-brand mt-4 transition-premium-fast group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
+                  <span className="mt-auto pt-4">
+                    <ArrowUpRight
+                      className="w-4 h-4 text-brand transition-premium-fast group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
                 </Link>
               )}
               {caseStudies.map((cs) => (
                 <Link
                   key={cs.slug}
                   href={`/whitelabel/case-studies/${cs.slug}`}
-                  className="group glass-light rounded-xl p-6 border border-brand/20 hover:border-brand/40 transition-premium flex flex-col"
+                  className="group glass-light rounded-xl p-6 border border-white/10 hover:border-brand/40 transition-premium flex flex-col"
                 >
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand mb-2">
+                  <span className="text-xs font-medium text-brand mb-2">
                     Case study · {cs.industry}
                   </span>
-                  <span className="font-display text-lg font-bold text-white mb-1">
+                  <span className="font-display text-lg font-semibold text-white mb-1">
                     {caseStudyHeading(
                       cs.agencyName,
                       cs.heroStats[0]?.value ?? ""
@@ -495,10 +483,12 @@ export default function ProviderPageTemplate({
                   <span className="text-sm text-gray-400">
                     {cs.metaDescription}
                   </span>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-brand mt-4 transition-premium-fast group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
+                  <span className="mt-auto pt-4">
+                    <ArrowUpRight
+                      className="w-4 h-4 text-brand transition-premium-fast group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
                 </Link>
               ))}
             </div>

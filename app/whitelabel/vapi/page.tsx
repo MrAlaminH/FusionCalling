@@ -30,10 +30,7 @@ export default function VapiWhiteLabelPage() {
       faqSubtitle="Everything Vapi partners ask before they resell AI voice."
       resourcesHeading={
         <>
-          Learn more about white-labeling{" "}
-          <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
-            {provider.name}
-          </span>
+          Learn more about white-labeling <span className="text-brand">{provider.name}</span>
         </>
       }
       resourcesIntro="Guides, comparisons, and real partner results."

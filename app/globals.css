@@ -247,19 +247,20 @@ body {
   background-attachment: fixed;
 }
 
-/* Enhanced shadow system */
+/* Shadow system — neutral only. Depth comes from shadow + surface steps;
+   color lives in the content (charts, brand moments), never in shadows. */
 .shadow-premium {
   box-shadow:
     0 4px 6px -1px rgba(0, 0, 0, 0.3),
     0 2px 4px -2px rgba(0, 0, 0, 0.2),
-    0 20px 40px -15px rgba(249, 115, 22, 0.1);
+    0 20px 40px -15px rgba(0, 0, 0, 0.4);
 }
 
 .shadow-premium-lg {
   box-shadow:
     0 10px 15px -3px rgba(0, 0, 0, 0.4),
     0 4px 6px -4px rgba(0, 0, 0, 0.3),
-    0 30px 60px -20px rgba(249, 115, 22, 0.15);
+    0 30px 60px -20px rgba(0, 0, 0, 0.5);
 }
 
 /* Glassmorphism effect */

@@ -34,9 +34,7 @@ export default function ElevenLabsWhiteLabelPage() {
       resourcesHeading={
         <>
           Learn more about white-labeling{" "}
-          <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
-            {provider.name}
-          </span>
+          <span className="text-brand">{provider.name}</span>
         </>
       }
       resourcesIntro="Real partner results with white-label AI voice."

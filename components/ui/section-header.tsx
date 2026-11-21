@@ -17,9 +17,7 @@ function renderTitle(title: string, highlight: string | undefined) {
   return (
     <>
       {title.slice(0, index)}
-      <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
-        {highlight}
-      </span>
+      <span className="text-brand">{highlight}</span>
       {title.slice(index + highlight.length)}
     </>
   );
@@ -36,7 +34,7 @@ export function SectionHeader({
       animation="animate-fade-in-up"
       className={cn("text-center mb-10 md:mb-12 lg:mb-14", className)}
     >
-      <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
+      <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-4 tracking-tight">
         {renderTitle(title, highlight)}
       </h2>
       {subtitle ? (

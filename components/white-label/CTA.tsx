@@ -19,10 +19,11 @@ export default function CTA() {
           <Calendar calUsername={"mralamin"} eventSlug={"discovery-call"} showHeader={false} />
         </Reveal>
 
-        {/* Pro Tip */}
+        {/* Contact note */}
         <div className="max-w-4xl mx-auto mt-8 text-center">
           <p className="text-gray-400 text-sm sm:text-base">
-            <strong className="text-brand">Pro Tip:</strong> Schedule a call to get personalized guidance on setting up your white-label solution and maximizing your revenue.
+            On the call we&apos;ll walk through your agency&apos;s goals and
+            set up your white-label solution.
           </p>
         </div>
 

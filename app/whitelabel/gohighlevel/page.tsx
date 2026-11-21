@@ -34,9 +34,7 @@ export default function GHLWhiteLabelPage() {
       resourcesHeading={
         <>
           Learn more about AI voice in{" "}
-          <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
-            GoHighLevel
-          </span>
+          <span className="text-brand">GoHighLevel</span>
         </>
       }
       resourcesIntro="Guides and real partner results for GHL agencies."
@@ -102,15 +100,13 @@ export default function GHLWhiteLabelPage() {
         <>
           <section
             id="gohighlevel-sub-account-deployment"
-            className="w-full section-spacing"
+            className="w-full section-rhythm"
           >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
               <Reveal className="text-center mb-12 md:mb-16">
-                <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">
+                <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4">
                   How white label AI agents for{" "}
-                  <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
-                    GoHighLevel sub-accounts
-                  </span>{" "}
+                  <span className="text-brand">GoHighLevel sub-accounts</span>{" "}
                   work
                 </h2>
                 <p className="text-gray-400 text-base sm:text-lg max-w-3xl mx-auto">
@@ -123,11 +119,11 @@ export default function GHLWhiteLabelPage() {
                 {GHL_DEPLOY_STEPS.map((step, i) => (
                   <Reveal key={step.t}>
                     <div className="flex gap-5">
-                      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-brand/15 border border-brand/30 flex items-center justify-center text-brand-strong font-bold">
+                      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-brand/15 border border-white/10 flex items-center justify-center text-brand-strong font-semibold tabular-nums">
                         {i + 1}
                       </div>
                       <div>
-                        <h3 className="font-display text-lg font-bold text-white mb-2">
+                        <h3 className="font-display text-lg font-semibold text-white mb-2">
                           {step.t}
                         </h3>
                         <p className="text-gray-400 leading-relaxed">{step.d}</p>
@@ -140,15 +136,13 @@ export default function GHLWhiteLabelPage() {
           </section>
           <section
             id="gohighlevel-missed-call-text-back"
-            className="w-full section-spacing"
+            className="w-full section-rhythm"
           >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
               <Reveal className="text-center mb-12 md:mb-16">
-                <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">
+                <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4">
                   Missed-Call Text Back,{" "}
-                  <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
-                    White-Labeled
-                  </span>
+                  <span className="text-brand">White-Labeled</span>
                 </h2>
                 <p className="text-gray-400 text-base sm:text-lg max-w-3xl mx-auto">
                   GoHighLevel&apos;s native{" "}
@@ -171,9 +165,9 @@ export default function GHLWhiteLabelPage() {
                 {MCTB_CARDS.map((f) => (
                   <div
                     key={f.t}
-                    className="glass-light rounded-2xl p-6 border border-brand/20 hover:border-brand/40 transition-premium"
+                    className="glass-light rounded-2xl p-6 border border-white/10 hover:border-brand/40 transition-premium"
                   >
-                    <h3 className="font-display text-lg font-bold text-brand-light mb-3">
+                    <h3 className="font-display text-lg font-semibold text-brand-light mb-3">
                       {f.t}
                     </h3>
                     <p className="text-sm text-gray-400 leading-relaxed">{f.d}</p>

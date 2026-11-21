@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Reveal } from "@/components/ui/reveal";
-import { Check, Star, ArrowRight, DollarSign, Timer, LockOpen } from "lucide-react";
+import { Check, ArrowRight, DollarSign, Timer, LockOpen } from "lucide-react";
 import { BillingToggle, type BillingCycle } from "@/components/ui/billing-toggle";
 import { SectionHeader } from "@/components/ui/section-header";
 import { WHOLESALE_PLANS, type WholesalePlan } from "@/lib/product-facts";
@@ -60,28 +60,6 @@ export default function Pricing() {
 
   return (
     <section className="w-full relative section-rhythm">
-      {/* Background effects */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div
-          className="particle [animation-duration:10s]"
-          style={{
-            width: "300px",
-            height: "300px",
-            top: "15%",
-            left: "20%",
-          }}
-        />
-        <div
-          className="particle [animation-duration:12s] [animation-delay:2s]"
-          style={{
-            width: "250px",
-            height: "250px",
-            bottom: "20%",
-            right: "15%",
-          }}
-        />
-      </div>
-
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
         {/* Header */}
         <SectionHeader
@@ -100,38 +78,25 @@ export default function Pricing() {
           {plans.map((plan, index) => (
             <div
               key={index}
-              className={`relative transition-transform duration-300 hover:-translate-y-2 ${
-                plan.popular ? "md:-translate-y-4 md:scale-105" : ""
-              }`}
+              className={`relative h-full ${plan.popular ? "md:-translate-y-4" : ""}`}
             >
-              {/* Static glow for popular plan (no pulse — price-comparison surface) */}
-              {plan.popular && (
-                <div className="absolute -inset-4 bg-gradient-to-br from-brand/30 via-brand-strong/20 to-transparent rounded-3xl blur-3xl -z-10" />
-              )}
-
               <div
-                className={`h-full rounded-2xl md:rounded-3xl p-5 md:p-6 border-2 transition duration-300 ${
+                className={`h-full rounded-2xl md:rounded-3xl p-5 md:p-6 border-2 transition-colors duration-300 ${
                   plan.popular
                     ? "bg-brand border-brand shadow-premium-lg"
                     : "glass-light border-gray-800/50 hover:border-brand/30 shadow-premium"
                 }`}
               >
-                {/* Popular Badge */}
+                {/* Popular marker — quiet text, the orange card carries the rest */}
                 {plan.popular && (
-                  <div className="absolute -top-4 -right-4 md:-top-5 md:-right-5">
-                    <div className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center">
-                      <div className="absolute inset-0 bg-black rounded-full shadow-premium-lg" />
-                      <Star
-                        viewBox="0 0 24 24"
-                        className="w-6 h-6 md:w-7 md:h-7 text-white fill-white z-10 relative"
-                      />
-                    </div>
-                  </div>
+                  <span className="absolute -top-3 right-6 rounded-full bg-black px-3 py-1 text-xs font-medium text-white">
+                    Most popular
+                  </span>
                 )}
 
                 {/* Plan Header */}
                 <div className="mb-6 md:mb-8">
-                  <h3 className="font-display text-xl md:text-2xl font-bold text-white mb-3">
+                  <h3 className="font-display text-xl md:text-2xl font-semibold text-white mb-3">
                     {plan.name}
                   </h3>
                   <p
@@ -147,7 +112,7 @@ export default function Pricing() {
                         </span>
                       )}
                       <span
-                        className={`font-display text-4xl md:text-5xl lg:text-6xl font-bold ${plan.popular ? "text-black" : "text-brand"}`}
+                        className={`font-display text-4xl md:text-5xl lg:text-6xl font-semibold ${plan.popular ? "text-black" : "text-brand"}`}
                       >
                         ${billing === "yearly" ? plan.priceYearly : plan.price}
                       </span>
@@ -182,9 +147,9 @@ export default function Pricing() {
                           plan.popular
                             ? "bg-black"
                             : "bg-brand"
-                        } shadow-premium`}
+                        }`}
                       >
-                        <Check className="w-3 h-3 md:w-3.5 md:h-3.5 text-brand-foreground" />
+                        <Check className={`w-3 h-3 md:w-3.5 md:h-3.5 ${plan.popular ? "text-white" : "text-brand-foreground"}`} />
                       </div>
                       <span
                         className={`font-body text-sm md:text-base ${plan.popular ? "text-black" : "text-gray-300"}`}
@@ -198,7 +163,7 @@ export default function Pricing() {
                 {/* CTA Button */}
                 <a
                   href="#cta"
-                  className={`block w-full text-center rounded-xl py-3 md:py-3.5 text-sm md:text-base font-semibold transition duration-300 shadow-premium hover:scale-105 hover:-translate-y-0.5 active:scale-[0.98] ${
+                  className={`block w-full text-center rounded-xl py-3 md:py-3.5 text-sm md:text-base font-semibold transition-colors duration-300 active:scale-[0.98] ${
                     plan.popular
                       ? "bg-black text-white hover:bg-neutral-900"
                       : "bg-white/10 text-white hover:bg-white/20 border border-white/20"
@@ -240,11 +205,11 @@ export default function Pricing() {
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 px-4 py-2 md:px-5 md:py-2.5 rounded-xl bg-gradient-to-br from-brand/10 to-brand-strong/5 border border-brand/20 hover:border-brand/40 hover:-translate-y-0.5 hover:scale-[1.05] transition-premium-fast"
+                    className="flex items-center gap-2 px-4 py-2 md:px-5 md:py-2.5 rounded-xl bg-brand/10 border border-brand/20 transition-colors hover:border-brand/40"
                   >
                     <item.icon className="h-5 w-5 text-brand" aria-hidden="true" />
                     <div className="flex items-baseline gap-1.5">
-                      <span className="font-display text-base md:text-lg font-bold text-brand">
+                      <span className="font-display text-base md:text-lg font-semibold text-brand">
                         {item.value}
                       </span>
                       <span className="font-body text-xs md:text-sm text-gray-400">

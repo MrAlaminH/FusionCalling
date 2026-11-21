@@ -56,7 +56,7 @@ export default function PostFaq({
     <section className={title ? "mt-16" : undefined}>
       {title ? (
         <>
-          <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-white mb-2">
+          <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-white mb-2">
             {title}
           </h2>
           {subtitle ? (
@@ -70,7 +70,7 @@ export default function PostFaq({
         {faqs.map((faq, i) => (
           <details
             key={faq.question}
-            className="group glass-light rounded-xl border border-brand/20 hover:border-brand/40 transition-premium"
+            className="group glass-light rounded-xl border border-white/10 hover:border-brand/40 transition-premium"
             open={i === 0}
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
