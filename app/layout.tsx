@@ -173,6 +173,8 @@ export default function RootLayout({
                   sameAs: [
                     "https://www.linkedin.com/company/fusion-calling/",
                     "https://x.com/fusioncalling",
+                    "https://www.instagram.com/fusioncalling/",
+                    "https://www.youtube.com/@FusionCalling_HQ",
                   ],
                   contactPoint: {
                     "@type": "ContactPoint",
@@ -219,6 +221,8 @@ export default function RootLayout({
                   sameAs: [
                     "https://www.linkedin.com/company/fusion-calling/",
                     "https://x.com/fusioncalling",
+                    "https://www.instagram.com/fusioncalling/",
+                    "https://www.youtube.com/@FusionCalling_HQ",
                   ],
                   email: "team@fusioncalling.com",
                   knowsAbout: [

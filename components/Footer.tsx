@@ -1,10 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
+  Instagram,
   Linkedin,
   Mail,
   Phone,
   Twitter,
+  Youtube,
   ArrowRight,
 } from "lucide-react";
 
@@ -77,6 +79,8 @@ const footerGroups: FooterGroup[] = [
 const socialLinks = [
   { label: "Twitter / X", href: "https://x.com/fusioncalling", Icon: Twitter },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/fusion-calling/", Icon: Linkedin },
+  { label: "Instagram", href: "https://www.instagram.com/fusioncalling/", Icon: Instagram },
+  { label: "YouTube", href: "https://www.youtube.com/@FusionCalling_HQ", Icon: Youtube },
 ];
 
 // "Featured on" badges — small, muted, extensible. Add future launches /
