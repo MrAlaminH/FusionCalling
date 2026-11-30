@@ -3,7 +3,13 @@ import Calendar from "@/components/calendar";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 
-export default function CTA() {
+interface CTAProps {
+  /** Passthrough for the embedded booking calendar's palette; dark is the
+      site-wide default — the /whitelabel/light preview passes "light". */
+  theme?: "dark" | "light";
+}
+
+export default function CTA({ theme = "dark" }: CTAProps) {
   return (
     <section className="w-full section-rhythm pb-16 sm:pb-20 md:pb-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
@@ -16,7 +22,7 @@ export default function CTA() {
 
         {/* Calendar Section */}
         <Reveal animation="animate-fade-in-up" delay={0.15}>
-          <Calendar calUsername={"mralamin"} eventSlug={"discovery-call"} showHeader={false} />
+          <Calendar calUsername={"mralamin"} eventSlug={"discovery-call"} showHeader={false} theme={theme} />
         </Reveal>
 
         {/* Contact note */}

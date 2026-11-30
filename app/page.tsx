@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
+import ThemeInit from "@/components/theme-init";
 import Tools from "@/components/Tools";
 import Footer from "@/components/Footer";
 import type { Metadata } from "next";
@@ -199,8 +200,12 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main id="main" className="min-h-screen w-full bg-black">
-      <Navbar />
+      <main id="main" data-theme-scope suppressHydrationWarning className="min-h-screen w-full bg-black">
+      {/* Pre-paint theme boot: stored choice → system preference → dark.
+          The .theme-light class it may add activates the scoped light rules
+          at the bottom of globals.css; ThemeToggle in the navbar flips it. */}
+      <ThemeInit />
+      <Navbar themeToggle />
       <section id="home" className="scroll-mt-24">
         <Hero />
       </section>

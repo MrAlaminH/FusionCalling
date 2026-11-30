@@ -474,3 +474,366 @@ body {
   font-style: italic;
   color: #d1d5db;
 }
+
+/* ===== Light theme preview (.theme-light scope) =====
+   Scoped remap of the dark utility palette used by the homepage sections.
+   Only applies inside a .theme-light wrapper (app/light/page.tsx); every
+   dark page is untouched because no other route mounts the class.
+   ponytail: this remaps the CURRENT utility palette, not a tokenized theme —
+   any new dark utility added to homepage components needs a matching rule
+   here. Upgrade path: move components to semantic tokens (bg-surface,
+   text-ink) and delete this block. */
+.theme-light {
+  color-scheme: light;
+  background: #fafafa;
+  color: #18181b;
+}
+/* Surfaces: page base lightest, cards pop as white, insets sit darker. */
+.theme-light .bg-black {
+  background-color: #fafafa;
+}
+.theme-light .bg-zinc-950 {
+  background-color: #ffffff;
+}
+.theme-light .bg-zinc-950\/95 {
+  background-color: rgb(255 255 255 / 0.95);
+}
+.theme-light .bg-zinc-950\/70 {
+  background-color: rgb(255 255 255 / 0.8);
+}
+.theme-light .bg-zinc-900 {
+  background-color: #ffffff;
+}
+.theme-light .bg-zinc-900\/80 {
+  background-color: rgb(255 255 255 / 0.85);
+}
+.theme-light .bg-zinc-800 {
+  background-color: #f4f4f5;
+}
+.theme-light .bg-zinc-800\/80 {
+  background-color: rgb(244 244 245 / 0.8);
+}
+.theme-light .bg-zinc-700 {
+  background-color: #e4e4e7;
+}
+.theme-light .bg-zinc-700\/50 {
+  background-color: rgb(0 0 0 / 0.1);
+}
+/* Ink: white → near-black, grays step down the zinc scale (AA on white). */
+.theme-light .text-white {
+  color: #18181b;
+}
+.theme-light .text-gray-100 {
+  color: #27272a;
+}
+.theme-light .text-gray-200 {
+  color: #3f3f46;
+}
+.theme-light .text-gray-300 {
+  color: #3f3f46;
+}
+.theme-light .text-gray-400 {
+  color: #52525b;
+}
+.theme-light .text-gray-500 {
+  color: #71717a;
+}
+.theme-light .text-gray-600 {
+  color: #a1a1aa;
+}
+.theme-light .text-zinc-400 {
+  color: #52525b;
+}
+.theme-light .text-zinc-500 {
+  color: #71717a;
+}
+.theme-light .text-zinc-600 {
+  color: #a1a1aa;
+}
+.theme-light .text-green-400,
+.theme-light .text-green-500 {
+  color: #16a34a;
+}
+/* Brand text: orange-500/400 fail AA on white — link/label orange darkens
+   to orange-700 (#c2410c, ~4.8:1). Buttons (bg-brand + text-brand-foreground)
+   are unchanged. */
+.theme-light .text-brand,
+.theme-light .text-brand-strong,
+.theme-light .text-brand-light {
+  color: #c2410c;
+}
+.theme-light .hover\:text-brand:hover,
+.theme-light .hover\:text-brand-light:hover,
+.theme-light .hover\:text-brand-strong:hover {
+  color: #9a3412;
+}
+.theme-light .group\/item:hover .group-hover\/item\:text-brand {
+  color: #c2410c;
+}
+.theme-light .group\/item:hover .group-hover\/item\:text-white,
+.theme-light .group:hover .group-hover\/item\:text-white {
+  color: #18181b;
+}
+/* Borders / translucent fills: white-alpha → black-alpha. */
+.theme-light .border-white\/10 {
+  border-color: rgb(0 0 0 / 0.08);
+}
+.theme-light .border-white\/5 {
+  border-color: rgb(0 0 0 / 0.05);
+}
+.theme-light .border-white\/15 {
+  border-color: rgb(0 0 0 / 0.12);
+}
+.theme-light .border-zinc-700,
+.theme-light .border-gray-700 {
+  border-color: #d4d4d8;
+}
+.theme-light .border-zinc-800,
+.theme-light .border-gray-800 {
+  border-color: #e4e4e7;
+}
+.theme-light .border-gray-700\/60 {
+  border-color: rgb(0 0 0 / 0.12);
+}
+.theme-light .bg-white\/5 {
+  background-color: rgb(0 0 0 / 0.03);
+}
+.theme-light .bg-white\/10 {
+  background-color: rgb(0 0 0 / 0.05);
+}
+.theme-light .bg-white\/20 {
+  background-color: rgb(0 0 0 / 0.08);
+}
+/* Light hover language (dark hovers stay untouched):
+   - Fills: neutral zinc washes, ~2× the dark alphas — on white, black/3 is
+     subliminal while white/5 on black reads clearly, so hover feedback needs
+     more ink to feel equally instant.
+   - Brand text: deepens on hover (orange-700 → orange-800), the mirror of
+     the dark theme's brightening (brand → brand-light).
+   - Borders/shadows: cards warm to brand/40 with a muted brand shadow —
+     those utilities already exist site-wide and pass through unchanged. */
+.theme-light .hover\:bg-white\/5:hover {
+  background-color: rgb(0 0 0 / 0.06);
+}
+.theme-light .hover\:bg-white\/10:hover {
+  background-color: rgb(0 0 0 / 0.08);
+}
+.theme-light .hover\:bg-white\/20:hover {
+  background-color: rgb(0 0 0 / 0.12);
+}
+.theme-light .focus\:bg-white\/5:focus {
+  background-color: rgb(0 0 0 / 0.06);
+}
+.theme-light .group:hover .group-focus-within\:bg-white\/5,
+.theme-light .group:focus-within .group-focus-within\:bg-white\/5 {
+  background-color: rgb(0 0 0 / 0.06);
+}
+.theme-light .group:hover .group-focus-within\:text-white,
+.theme-light .group:focus-within .group-focus-within\:text-white {
+  color: #18181b;
+}
+.theme-light .hover\:text-white:hover {
+  color: #18181b;
+}
+/* Translucent black card fills → white glass (stats, dashboard, definition,
+   transcript boxes, hero live-call pill). Their text flips to ink under this
+   scope, so the fill must flip too. Gradient scrims over photos (from-black/60)
+   stay dark — separate utilities. */
+.theme-light .bg-black\/40 {
+  background-color: rgb(255 255 255 / 0.6);
+}
+.theme-light .bg-black\/50 {
+  background-color: rgb(255 255 255 / 0.65);
+}
+.theme-light .bg-black\/60 {
+  background-color: rgb(255 255 255 / 0.7);
+}
+/* Page-melt scrims: black→transparent becomes base→transparent so cards
+   dissolve into the light page instead of a black void. Scrims that sit OVER
+   photos (from-black/60 hover overlays) intentionally stay dark — they read
+   correctly on both themes. */
+.theme-light .from-black {
+  --tw-gradient-from: #fafafa var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(250 250 250 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.theme-light .via-black\/90 {
+  --tw-gradient-via: rgb(250 250 250 / 0.9);
+  --tw-gradient-stops: var(--tw-gradient-from),
+    var(--tw-gradient-via) var(--tw-gradient-via-position),
+    var(--tw-gradient-to);
+}
+/* Testimonial cards (slate gradient) → white → slate-50. */
+.theme-light .from-\[\#0f172a\] {
+  --tw-gradient-from: #ffffff var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.theme-light .to-\[\#1e293b\] {
+  --tw-gradient-to: #f8fafc var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+/* Shadows: neutral premium set goes soft; orange shadow tints mute. */
+.theme-light .shadow-premium {
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.06),
+    0 2px 4px -2px rgb(0 0 0 / 0.04),
+    0 20px 40px -15px rgb(0 0 0 / 0.1);
+}
+.theme-light .shadow-premium-lg {
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.08),
+    0 4px 6px -4px rgb(0 0 0 / 0.05),
+    0 30px 60px -20px rgb(0 0 0 / 0.12);
+}
+.theme-light .shadow-brand\/10 {
+  --tw-shadow-color: rgb(249 115 22 / 0.07);
+}
+/* Bare (full-alpha) brand shadows on card hovers — the alpha-suffixed
+   variants above are muted, but shadow-brand / shadow-brand-strong without a
+   modifier paint an opaque orange-600 smudge under light cards and read as
+   dirt. Mute them to the same tint family. */
+.theme-light .shadow-brand,
+.theme-light .shadow-brand-strong,
+.theme-light .hover\:shadow-brand:hover,
+.theme-light .hover\:shadow-brand-strong:hover {
+  --tw-shadow-color: rgb(249 115 22 / 0.16);
+}
+/* Whites that live ON dark media keep white in both themes — the generic
+   text-white→ink remap is for text on light surfaces. Both hooks are
+   verified unique: Try-Demo's play button is the only element combining
+   bg-black/30 + text-white; rounded-[27px] only exists on the whitelabel
+   hero video card (play icon + "Watch Demo Video" caption over its dark
+   scrim). fill-white was never remapped, so it stays white. */
+.theme-light .bg-black\/30.text-white {
+  color: #ffffff;
+}
+.theme-light .rounded-\[27px\] .text-white {
+  color: #ffffff;
+}
+.theme-light .shadow-brand\/20,
+.theme-light .shadow-brand\/25,
+.theme-light .shadow-brand\/30 {
+  --tw-shadow-color: rgb(249 115 22 / 0.14);
+}
+.theme-light .shadow-brand\/40 {
+  --tw-shadow-color: rgb(249 115 22 / 0.2);
+}
+/* Glass: dark smoke → white frost. */
+.theme-light .glass {
+  background: rgb(255 255 255 / 0.75);
+  border-color: rgb(0 0 0 / 0.08);
+}
+.theme-light .glass-light {
+  background: rgb(255 255 255 / 0.5);
+  border-color: rgb(0 0 0 / 0.06);
+}
+/* Hero demo card mounts its own `dark` class + dark:bg-neutral-900 interior —
+   flip it to white so the centerpiece reads as a light card with neon border.
+   Extra class beats Tailwind's `.dark\:bg-neutral-900:is(.dark *)` (0,2,0)
+   regardless of stylesheet order. */
+.theme-light .dark .dark\:bg-neutral-900 {
+  background-color: #ffffff;
+}
+/* Featured pricing card keeps its orange→ink gradient + white text (a
+   standard light-mode pattern: one bold colored card). Re-whiten the ink
+   remap inside it. Declared after the generic rules so it wins the tie. */
+.theme-light .to-gray-900.text-white,
+.theme-light .to-gray-900 .text-white {
+  color: #ffffff;
+}
+.theme-light
+  .to-gray-900
+  :is(.text-gray-100, .text-gray-200, .text-gray-300, .text-gray-400) {
+  color: #d1d5db;
+}
+.theme-light .to-gray-900 .text-gray-500 {
+  color: #9ca3af;
+}
+.theme-light .to-gray-900 .text-brand-light {
+  color: #fb923c;
+}
+/* Calendar embed chrome: styled-jsx injects its rules into the DOM at
+   runtime (after every stylesheet), so these overrides outrank them with an
+   extra class in the selector. The iframe palette itself follows the new
+   `theme` prop on components/calendar.tsx. */
+.theme-light div.calendar-wrapper {
+  background: transparent;
+}
+.theme-light .calendar-wrapper .calendar-container {
+  background: #ffffff;
+  border-color: rgb(0 0 0 / 0.1);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.08);
+}
+/* AI transcript bubbles (bg-brand/15 + backdrop-blur) sit over the dark
+   receptionist photo — make the tint near-opaque so ink text stays readable.
+   Scoped by backdrop-blur-sm so the hero's top glow (blur-3xl, same tint)
+   is untouched. */
+.theme-light .bg-brand\/15.backdrop-blur-sm {
+  background-color: rgb(254 247 237 / 0.92);
+}
+/* Phone input in the hero form: HeroForm styles it via arbitrary-variant
+   classes ([&_.PhoneInputInput]:bg-zinc-800) which the class remap can't
+   see — target the element instead. Extra ancestor beats the variant's
+   0,2,0 specificity regardless of order. */
+.theme-light .PhoneInput .PhoneInputInput {
+  background-color: #f4f4f5;
+  border-color: #d4d4d8;
+  color: #18181b;
+}
+/* ===== Whitelabel hub (/whitelabel/light) extras ===== */
+/* Alpha text on ink: keep the emphasis hierarchy. */
+.theme-light .text-white\/90 {
+  color: #3f3f46;
+}
+.theme-light .hover\:text-white\/90:hover {
+  color: #18181b;
+}
+.theme-light .text-white\/70 {
+  color: #52525b;
+}
+.theme-light .text-brand-light\/80 {
+  color: #c2410c;
+}
+/* Alpha-brand text tokens (orange-500 at partial opacity) wash out on white —
+   snap them to the AA-safe orange-700 like their non-alpha siblings. */
+.theme-light .text-brand\/70,
+.theme-light .text-brand-strong\/80 {
+  color: #c2410c;
+}
+/* Navbar glass (bg-black/70) + mobile dropdown (bg-black/90) → white frost. */
+.theme-light .bg-black\/70 {
+  background-color: rgb(255 255 255 / 0.75);
+}
+.theme-light .bg-black\/90 {
+  background-color: rgb(255 255 255 / 0.95);
+}
+.theme-light .bg-neutral-900 {
+  background-color: #ffffff;
+}
+/* Popular-plan card flips to light via the bg-black rule; its dark hover
+   must become a light hover or the card would flash black with ink text. */
+.theme-light .hover\:bg-neutral-900:hover {
+  background-color: #e4e4e7;
+}
+/* Hero background grid (SVG stroke) → faint ink lines. */
+.theme-light .stroke-white\/10 {
+  stroke: rgb(0 0 0 / 0.08);
+}
+.theme-light .border-white\/20 {
+  border-color: rgb(0 0 0 / 0.12);
+}
+.theme-light .border-gray-800\/50 {
+  border-color: rgb(0 0 0 / 0.1);
+}
+/* Features showcase panel (from-gray-900 → to-gray-900 gradient) and the
+   video scrims inside it stay dark on purpose — same pattern as the featured
+   pricing card; the .to-gray-900 re-whitening rules above already restore
+   light text inside it. */
+/* Footer CTA finale: its radial glow (inline style) stays black→orange — a
+   dark closing band is a standard light-page pattern. Re-whiten the heading
+   that the generic ink remap flipped. min-h-[40vh] is unique to this band
+   (verified by grep). */
+.theme-light .min-h-\[40vh\] .text-white {
+  color: #ffffff;
+}

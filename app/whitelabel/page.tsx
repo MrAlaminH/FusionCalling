@@ -2,6 +2,8 @@ import { SITE_URL } from "@/lib/site-url";
 import { breadcrumbSchema, faqSchema, webPageSchema, buildOpenGraph } from "@/lib/seo";
 import { pageUpdated } from "@/lib/page-updated";
 import WhiteLabelNavbar from "@/components/white-label-navbar";
+import ThemeInit from "@/components/theme-init";
+import Footer from "@/components/Footer";
 import Hero from "@/components/white-label/Hero";
 import ValueProp from "@/components/white-label/ValueProp";
 import Features from "@/components/white-label/Features";
@@ -127,8 +129,10 @@ export default function WhiteLabelPage() {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
           />
-      <main id="main" className="min-h-screen w-full bg-black">
-      <WhiteLabelNavbar />
+      <main id="main" data-theme-scope suppressHydrationWarning className="min-h-screen w-full bg-black">
+      {/* Pre-paint theme boot — see app/page.tsx; same scoped light rules. */}
+      <ThemeInit />
+      <WhiteLabelNavbar themeToggle />
       <section id="hero" className="scroll-mt-24">
         <Hero />
       </section>
@@ -373,6 +377,9 @@ export default function WhiteLabelPage() {
       <section id="cta" className="scroll-mt-24">
         <CTA />
       </section>
+      {/* Rendered here (inside the theme scope) so the footer follows the
+          light/dark toggle; the layout skips its shared footer on this route. */}
+      <Footer />
     </main>
     </>
   );

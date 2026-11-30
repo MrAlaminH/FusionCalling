@@ -2,14 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import type CalEmbedded from "@calcom/embed-react";
+import { THEME_EVENT, findScope, isLightOn } from "@/lib/theme";
 
 interface CalendarProps {
   calUsername: string;
   eventSlug: string;
   showHeader?: boolean;
+  /** Embed palette; defaults to the site-wide dark. The /light preview
+      passes "light" so the booking widget matches the page. */
+  theme?: "dark" | "light";
 }
 
-const Calendar = ({ calUsername, eventSlug, showHeader = true }: CalendarProps) => {
+const Calendar = ({
+  calUsername,
+  eventSlug,
+  showHeader = true,
+  theme = "dark",
+}: CalendarProps) => {
   // Lazy-load machine: idle (below viewport) → loading (near viewport) →
   // ready (embed mounted) | failed (import rejected — booking must stay
   // reachable, so the fallback links straight to cal.com).
@@ -17,6 +26,21 @@ const Calendar = ({ calUsername, eventSlug, showHeader = true }: CalendarProps) 
   const [status, setStatus] = useState<LoadStatus>("idle");
   const [Cal, setCal] = useState<typeof CalEmbedded | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Embed palette. The `theme` prop is the default for unscoped pages; when
+  // the calendar renders inside a landing page's [data-theme-scope], the
+  // live theme wins so the widget follows the light/dark toggle (the iframe
+  // remounts on flip via the `key` below — cal.com embeds don't live-swap
+  // their config palette).
+  const [embedTheme, setEmbedTheme] = useState(theme);
+  useEffect(() => {
+    const scope = findScope();
+    if (!scope) return;
+    const sync = () => setEmbedTheme(isLightOn(scope) ? "light" : "dark");
+    sync();
+    window.addEventListener(THEME_EVENT, sync);
+    return () => window.removeEventListener(THEME_EVENT, sync);
+  }, [theme]);
 
   // Defer the cal.com embed (script + iframe) until the calendar scrolls near
   // the viewport so it never competes with initial page load. The module
@@ -73,6 +97,7 @@ const Calendar = ({ calUsername, eventSlug, showHeader = true }: CalendarProps) 
       <div className="calendar-container calendar-embed" ref={containerRef}>
         {status === "ready" && Cal ? (
           <Cal
+            key={embedTheme}
             calLink={`${calUsername}/${eventSlug}`}
             style={{
               width: "100%",
@@ -83,7 +108,7 @@ const Calendar = ({ calUsername, eventSlug, showHeader = true }: CalendarProps) 
               WebkitOverflowScrolling: "touch",
             }}
             config={{
-              theme: "dark",
+              theme: embedTheme,
               layout: "month_view",
               hideEventTypeDetails: "true",
               layout_mobile: "month_view",

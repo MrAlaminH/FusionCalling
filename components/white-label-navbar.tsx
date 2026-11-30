@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
+import ThemeToggle from "@/components/theme-toggle";
 
 export type NavbarLink = { label: string; href: string };
 
@@ -14,6 +15,9 @@ interface WhiteLabelNavbarProps {
    * anchors (#features, #pricing, …) so navigation never leaves the page.
    */
   links?: NavbarLink[];
+  /** Mount the light/dark theme toggle. Only the hub has a [data-theme-scope]
+      (light palette) — provider pages stay dark, so this defaults to false. */
+  themeToggle?: boolean;
 }
 
 const DEFAULT_LINKS: NavbarLink[] = [
@@ -27,7 +31,7 @@ const DEFAULT_LINKS: NavbarLink[] = [
 const CONTACT_URL = "https://cal.com/mralamin/discovery-call";
 const APP_URL = "https://app.fusioncalling.com/";
 
-const WhiteLabelNavbar = ({ links }: WhiteLabelNavbarProps) => {
+const WhiteLabelNavbar = ({ links, themeToggle = false }: WhiteLabelNavbarProps) => {
   const navLinks = links ?? DEFAULT_LINKS;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -121,6 +125,9 @@ const WhiteLabelNavbar = ({ links }: WhiteLabelNavbarProps) => {
 
         {/* Desktop CTAs */}
         <div className="hidden items-center gap-3 lg:flex">
+          {themeToggle && (
+            <ThemeToggle className="rounded-lg text-gray-200 transition-colors duration-200 hover:bg-brand-strong/20 focus-visible:ring-2 focus-visible:ring-brand focus:outline-none" />
+          )}
           <a
             href={CONTACT_URL}
             target="_blank"
@@ -141,15 +148,19 @@ const WhiteLabelNavbar = ({ links }: WhiteLabelNavbarProps) => {
         </div>
 
         {/* Mobile toggle */}
-        <button
-          ref={toggleRef}
-          type="button"
-          className="inline-flex items-center justify-center rounded-lg p-2.5 text-gray-200 transition-colors hover:bg-brand-strong/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:hidden"
-          aria-controls="wl-mobile-menu"
-          aria-expanded={isMenuOpen}
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          onClick={toggleMenu}
-        >
+        <div className="flex items-center gap-1 lg:hidden">
+          {themeToggle && (
+            <ThemeToggle className="rounded-lg text-gray-200 transition-colors duration-200 hover:bg-brand-strong/20 focus-visible:ring-2 focus-visible:ring-brand focus:outline-none" />
+          )}
+          <button
+            ref={toggleRef}
+            type="button"
+            className="inline-flex items-center justify-center rounded-lg p-2.5 text-gray-200 transition-colors hover:bg-brand-strong/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:hidden"
+            aria-controls="wl-mobile-menu"
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            onClick={toggleMenu}
+          >
           <svg
             className="h-6 w-6"
             fill="none"
@@ -181,6 +192,7 @@ const WhiteLabelNavbar = ({ links }: WhiteLabelNavbarProps) => {
             />
           </svg>
         </button>
+        </div>
       </div>
 
       {/* Mobile dropdown — absolutely positioned under the header bar so the

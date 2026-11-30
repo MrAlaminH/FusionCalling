@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import ThemeToggle from "@/components/theme-toggle";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -59,7 +60,14 @@ const MORE_LINKS: {
 
 const CONTACT_URL = "https://cal.com/mralamin/discovery-call";
 
-const Navbar = () => {
+interface NavbarProps {
+  /** Mount the light/dark theme toggle. Only landing pages with a
+      [data-theme-scope] should enable it — other routes have no light
+      palette yet, so the control stays off by default. */
+  themeToggle?: boolean;
+}
+
+const Navbar = ({ themeToggle = false }: NavbarProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   // AT-facing mirror of the More dropdown's CSS hover/focus state: the panel
   // opens via `group-hover`/`group-focus-within` classes, and without this
@@ -138,7 +146,10 @@ const Navbar = () => {
         </div>
 
         {/* Mobile toggle */}
-        <div className="flex lg:hidden">
+        <div className="flex items-center gap-1.5 lg:hidden">
+          {themeToggle && (
+            <ThemeToggle className="rounded-full border border-white/15 text-white transition-colors duration-200 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-brand focus:outline-none" />
+          )}
           <button
             ref={toggleRef}
             type="button"
@@ -268,6 +279,9 @@ const Navbar = () => {
 
         {/* Desktop CTAs */}
         <div className="hidden md:flex items-center gap-2">
+          {themeToggle && (
+            <ThemeToggle className="rounded-full border border-white/15 text-white transition-colors duration-200 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-brand focus:outline-none" />
+          )}
           <Link
             href="/whitelabel"
             className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-transparent px-4 py-2 text-sm font-medium text-white transition duration-200 hover:bg-white/5"
