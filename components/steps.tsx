@@ -39,13 +39,13 @@ export default function HowItWorks() {
   ];
 
   return (
-    <div className="bg-black text-white py-16 px-4 sm:px-6 lg:px-8">
+    <div className="bg-black text-white section-rhythm px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col items-center mb-6">
+        <div className="flex flex-col items-center mb-10">
           <Reveal
             animation="animate-fade-in-up"
             as="h2"
-            className="text-brand-strong text-center font-bold text-3xl md:text-4xl pb-4"
+            className="text-white text-center font-bold text-3xl sm:text-4xl md:text-5xl mb-4"
           >
             How AI Phone Call Automation Works
           </Reveal>
@@ -53,7 +53,7 @@ export default function HowItWorks() {
             animation="animate-fade-in-up"
             as="p"
             delay={0.15}
-            className="text-gray-400 text-center md:text-xl mb-6"
+            className="text-gray-400 text-center text-base sm:text-lg md:text-xl"
           >
             Learn how to build, test, deploy, and monitor your voice AI agents
             with Fusion Calling.
@@ -69,13 +69,7 @@ export default function HowItWorks() {
               onMouseLeave={() => setHoveredStep(null)}
             >
               <Reveal animation="animate-fade-in-up" delay={index * 0.15}>
-                <div
-                  className={`bg-black border-brand/20 rounded-lg p-6 h-full  border-2 transition duration-300 hover:shadow-lg hover:shadow-brand-strong hover:-translate-y-1 min-h-[200px] ${
-                    hoveredStep === index
-                      ? " hover:shadow-lg hover:shadow-brand-strong hover:-translate-y-1 min-h-[200px]"
-                      : "border-brand/20"
-                  }`}
-                >
+                <div className="bg-black border border-brand/20 rounded-lg p-6 h-full transition duration-300 hover:shadow-lg hover:shadow-brand-strong hover:-translate-y-1 min-h-[200px]">
                 <div className="flex items-center mb-6">
                   <div className="w-12 h-12 rounded-full bg-brand-strong flex items-center justify-center mr-4">
                     <step.icon className="w-6 h-6 text-black" />

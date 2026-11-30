@@ -12,19 +12,17 @@ export default function EndlessUseCases() {
   );
 
   return (
-    <section className="w-full bg-black py-16">
-      <div className="container mx-auto max-w-7xl px-4">
+    <section className="w-full bg-black section-rhythm">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div className="text-center mb-10">
-          <div className="flex justify-center mb-4">
-            <span className="inline-flex items-center rounded-full glass-light border border-brand/20 px-4 py-1.5 text-xs sm:text-sm text-gray-300">
-              Use Cases
-            </span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">
+          <p className="text-brand-strong text-sm font-semibold uppercase tracking-wider mb-3">
+            Use Cases
+          </p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
             Real-world <span className="text-brand">use cases</span>
           </h2>
-          <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
+          <p className="text-gray-400 text-base sm:text-lg md:text-xl max-w-2xl mx-auto">
             One AI voice agent for every conversation — outbound outreach that
             qualifies and books, inbound support that never puts a caller on
             hold.
@@ -57,9 +55,9 @@ export default function EndlessUseCases() {
               id="usecase-tab-outbound"
               onClick={() => setActiveTab("outbound")}
               className={cn(
-                "relative flex-1 text-sm font-medium px-4 py-3 rounded-lg z-10 transition duration-200 hover:scale-[1.02] active:scale-[0.98]",
+                "relative flex-1 text-sm px-4 py-3 rounded-lg z-10 transition duration-200 active:scale-[0.98]",
                 activeTab === "outbound"
-                  ? "text-brand font-bold"
+                  ? "text-brand font-semibold"
                   : "text-gray-300 hover:text-gray-100"
               )}
               aria-selected={activeTab === "outbound"}
@@ -74,9 +72,9 @@ export default function EndlessUseCases() {
               id="usecase-tab-inbound"
               onClick={() => setActiveTab("inbound")}
               className={cn(
-                "relative flex-1 text-sm font-medium px-4 py-3 rounded-lg z-10 transition duration-200 hover:scale-[1.02] active:scale-[0.98]",
+                "relative flex-1 text-sm px-4 py-3 rounded-lg z-10 transition duration-200 active:scale-[0.98]",
                 activeTab === "inbound"
-                  ? "text-brand font-bold"
+                  ? "text-brand font-semibold"
                   : "text-gray-300 hover:text-gray-100"
               )}
               aria-selected={activeTab === "inbound"}

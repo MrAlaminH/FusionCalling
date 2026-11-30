@@ -224,7 +224,7 @@ export default function PricingPage() {
       <main id="main" className="min-h-screen w-full bg-black">
         <Navbar />
         <PricingSection headingLevel="h1" />
-        <section className="w-full bg-black pb-4">
+        <section className="w-full bg-black section-rhythm pb-4">
           <div className="container mx-auto px-4 md:px-6 max-w-3xl">
             <VideoEmbed
               videoId={PRODUCT_TUTORIAL_VIDEO.id}

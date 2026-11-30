@@ -14,11 +14,11 @@ export function BillingToggle({
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-center justify-center", className)}>
+    <div className={cn("flex items-center justify-center py-1.5", className)}>
       <div
         role="tablist"
         aria-label="Billing cycle"
-        className="relative flex w-full max-w-[360px] items-center rounded-full border border-white/10 bg-zinc-900/80 p-1.5 shadow-premium backdrop-blur"
+        className="relative flex w-full max-w-[320px] items-center rounded-full border border-white/10 bg-zinc-900/80 p-1.5 shadow-premium backdrop-blur"
       >
         {/* Sliding pill — compositor-only transform slide (rigid body, no
             overlap/squeeze). Ease-out, not the drawer curve: a tap response
@@ -33,6 +33,14 @@ export function BillingToggle({
           }}
         />
 
+        {/* Savings tag straddles the pill's top-right border instead of
+            living inside the Yearly button — it can never crowd or clip the
+            labels (the old inline badge bled past the rounded end), and it
+            stays visible whichever side is selected. */}
+        <span className="absolute -top-3 right-6 z-20 inline-flex items-center rounded-full bg-gradient-to-r from-brand to-brand-strong px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-black shadow-premium">
+          Save 10%
+        </span>
+
         {(["monthly", "yearly"] as const).map((option) => {
           const active = value === option;
           return (
@@ -43,27 +51,13 @@ export function BillingToggle({
               aria-selected={active}
               onClick={() => onChange(option)}
               className={cn(
-                "relative z-10 flex flex-1 items-center justify-center gap-2 rounded-full py-2.5 px-2 text-sm font-semibold capitalize transition-colors duration-200",
+                "relative z-10 flex flex-1 items-center justify-center rounded-full py-2.5 px-2 text-sm font-semibold capitalize transition-colors duration-200",
                 active
                   ? "text-white"
                   : "text-gray-400 hover:text-gray-200"
               )}
             >
               {option}
-              {option === "yearly" && (
-                <span
-                  className={cn(
-                    "rounded-full whitespace-nowrap px-2 py-0.5 text-[10px] font-semibold leading-none transition-colors duration-200",
-                    active
-                      ? // On the orange slider: invert to dark pill for contrast
-                        "bg-black/90 text-white"
-                      : // On the dark side: brand tint
-                        "bg-brand/15 text-brand-light"
-                  )}
-                >
-                  Save 10%
-                </span>
-              )}
             </button>
           );
         })}

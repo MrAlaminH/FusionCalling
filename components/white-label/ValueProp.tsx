@@ -90,18 +90,12 @@ export default function ValueProp() {
                 animation="animate-fade-in-up"
                 duration={0.6}
                 delay={index * 0.1}
-                className="relative group transition-transform duration-300 hover:-translate-y-2 hover:scale-[1.03]"
+                className="relative group transition-transform duration-300 hover:-translate-y-1"
               >
-                {/* Glow effect */}
-                <div className="absolute -inset-4 bg-gradient-to-br from-brand/25 via-brand-strong/10 to-transparent rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-
-                <Card className="glass-light h-full transition-premium border-gray-800/50 hover:border-brand/40 group-hover:bg-gradient-to-br group-hover:from-brand/5 group-hover:to-transparent">
+                <Card className="glass-light h-full transition-premium hover:border-brand/40 group-hover:bg-gradient-to-br group-hover:from-brand/5 group-hover:to-transparent">
                   <CardContent className="p-5 md:p-6 space-y-5 flex flex-col h-full relative overflow-hidden">
-                    {/* Decorative gradient overlay */}
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-brand/10 to-transparent rounded-full blur-2xl -z-10" />
-
                     {/* Icon */}
-                    <div className="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-gradient-to-br from-brand/20 to-brand-strong/10 border border-brand/30 flex items-center justify-center flex-shrink-0 group-hover:border-brand/60 group-hover:scale-110 transition-premium-fast shadow-premium">
+                    <div className="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-gradient-to-br from-brand/20 to-brand-strong/10 border border-brand/30 flex items-center justify-center flex-shrink-0 group-hover:border-brand/60 transition-premium-fast shadow-premium">
                       <Icon className="w-7 h-7 md:w-8 md:h-8 text-brand" />
                     </div>
 
@@ -117,7 +111,7 @@ export default function ValueProp() {
 
                     {/* Stat highlight */}
                     <div className="pt-4 border-t border-gray-800/50 group-hover:border-brand/30 transition-colors duration-300">
-                      <div className="font-display text-2xl md:text-3xl font-bold text-brand mb-1">
+                      <div className="font-display text-2xl md:text-3xl font-bold text-brand mb-1 tabular-nums">
                         {benefit.stat}
                       </div>
                       <div className="font-body text-xs md:text-sm text-gray-500">
@@ -126,7 +120,7 @@ export default function ValueProp() {
                       {index === 0 && (
                         <Link
                           href="/whitelabel/case-studies"
-                          className="font-body text-xs md:text-sm text-brand/70 hover:text-brand transition-colors underline-offset-2 hover:underline mt-2 inline-block"
+                          className="font-body text-xs md:text-sm text-brand hover:text-brand-strong transition-colors underline-offset-4 hover:underline mt-2 inline-block"
                         >
                           See partner results
                         </Link>
@@ -154,9 +148,9 @@ export default function ValueProp() {
               {stats.map((stat, idx) => (
                 <div
                   key={idx}
-                  className="text-center transition-transform duration-300 hover:scale-110 hover:-translate-y-1"
+                  className="text-center"
                 >
-                  <div className="font-display text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-brand to-brand-strong text-transparent bg-clip-text mb-2">
+                  <div className="font-display text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-brand to-brand-strong text-transparent bg-clip-text mb-2 tabular-nums">
                     {stat.value}
                   </div>
                   <div className="font-body text-xs md:text-sm text-gray-500">
@@ -169,7 +163,7 @@ export default function ValueProp() {
             <div className="text-center mt-8 md:mt-10">
               <Link
                 href="/whitelabel/case-studies"
-                className="font-body text-xs md:text-sm text-brand/70 hover:text-brand transition-colors underline-offset-2 hover:underline"
+                className="font-body text-xs md:text-sm text-brand hover:text-brand-strong transition-colors underline-offset-4 hover:underline"
               >
                 See partner results
               </Link>

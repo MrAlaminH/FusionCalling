@@ -137,8 +137,8 @@ export default function Features() {
                     duration={0.7}
                     className="space-y-5 md:space-y-6 lg:space-y-7"
                   >
-                    {/* Icon - Slightly smaller */}
-                    <div className="inline-flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-gradient-to-br from-brand/20 via-brand-strong/10 to-brand/5 border border-brand/30 shadow-premium transition-transform duration-300 hover:scale-105">
+                    {/* Icon */}
+                    <div className="inline-flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-gradient-to-br from-brand/20 via-brand-strong/10 to-brand/5 border border-brand/30 shadow-premium">
                       <Icon className="w-7 h-7 md:w-9 md:h-9 text-brand" />
                     </div>
 
@@ -167,14 +167,14 @@ export default function Features() {
                       ))}
                     </ul>
 
-                    {/* Highlights - More compact badges */}
+                    {/* Highlights */}
                     <div className="flex flex-wrap gap-2.5 md:gap-3 pt-1">
                       {feature.highlights.map((highlight, idx) => {
                         const HighlightIcon = highlight.icon;
                         return (
                           <div
                             key={idx}
-                            className="flex items-center gap-2 md:gap-2.5 px-3.5 py-1.5 md:px-4 md:py-2 rounded-xl glass-light border border-brand/20 hover:border-brand/40 hover:-translate-y-0.5 hover:scale-[1.05] transition-premium-fast"
+                            className="flex items-center gap-2 md:gap-2.5 px-3.5 py-1.5 md:px-4 md:py-2 rounded-xl glass-light border border-brand/20 hover:border-brand/40 transition-premium-fast"
                           >
                             <HighlightIcon className="w-3.5 h-3.5 md:w-4 md:h-4 text-brand" />
                             <span className="font-body text-xs md:text-sm text-gray-300 font-medium">
@@ -196,11 +196,10 @@ export default function Features() {
                     duration={0.7}
                     className="relative group"
                   >
-                    {/* Multi-layer glow system - Enhanced for larger images */}
-                    <div className="absolute -inset-6 bg-gradient-to-br from-brand/25 via-brand-strong/10 to-transparent rounded-3xl blur-3xl opacity-60 group-hover:opacity-100 transition-opacity duration-300" />
-                    <div className="absolute -inset-4 bg-gradient-to-br from-brand-light/15 via-transparent to-transparent rounded-3xl blur-2xl opacity-40 group-hover:opacity-70 transition-opacity duration-300" />
+                    {/* Ambient glow behind the frame */}
+                    <div className="absolute -inset-6 bg-gradient-to-br from-brand/25 via-brand-strong/10 to-transparent rounded-3xl blur-3xl opacity-60 pointer-events-none" />
 
-                    {/* Image Container with glassmorphism - Larger and more prominent */}
+                    {/* Image container */}
                     <div className="relative rounded-3xl overflow-hidden border border-brand/20 bg-gradient-to-br from-gray-900 via-gray-800/50 to-gray-900 shadow-premium-lg">
                       {/* Decorative top gradient bar */}
                       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand to-transparent opacity-70" />
@@ -212,7 +211,7 @@ export default function Features() {
                         <div className="w-3 h-3 rounded-full bg-green-500/90 shadow-lg" />
                       </div>
 
-                      {/* Image - Enhanced with better sizing */}
+                      {/* Image */}
                       <Image
                         src={feature.image}
                         alt={feature.imageAlt}
@@ -223,14 +222,6 @@ export default function Features() {
 
                       {/* Glass reflection overlay */}
                       <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent pointer-events-none z-20" />
-
-                      {/* Hover gradient overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30" />
-
-                      {/* Shimmer effect on hover (CSS-only) */}
-                      <div className="absolute inset-0 overflow-hidden z-40 pointer-events-none rounded-b-none">
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform [transition-duration:600ms] ease-in-out" />
-                      </div>
                     </div>
                   </Reveal>
                 </div>

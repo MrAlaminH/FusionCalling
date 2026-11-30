@@ -98,13 +98,13 @@ function PricingCard({
       className={cn(
         "relative flex h-full flex-col rounded-card p-4 md:p-6 transition duration-300 hover:-translate-y-1",
         popular
-          ? "bg-gradient-to-b from-brand to-gray-900 text-white shadow-premium-lg hover:shadow-brand/40 lg:scale-105 lg:-translate-y-1"
-          : "border-2 border-brand/20 bg-gradient-to-b from-[#0f172a] to-[#1e293b] text-white shadow-lg hover:shadow-brand/30"
+          ? "bg-gradient-to-b from-brand to-gray-900 text-white shadow-premium-lg hover:shadow-brand/40 lg:-translate-y-2"
+          : "border border-brand/20 bg-gradient-to-b from-[#0f172a] to-[#1e293b] text-white shadow-lg hover:shadow-brand/30"
       )}
     >
       {popular && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 rounded-pill bg-gradient-to-r from-brand to-brand-strong px-3 py-1 text-xs font-bold uppercase tracking-wide text-black shadow-lg">
-          <Star className="h-3 w-3 fill-current" />
+        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-brand to-brand-strong px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-black shadow-premium-lg">
+          <Star className="h-3 w-3 fill-current" aria-hidden="true" />
           Popular
         </span>
       )}
@@ -126,7 +126,7 @@ function PricingCard({
                 ${monthly}
               </span>
             )}
-            <span className="text-2xl md:text-3xl font-bold font-display">
+            <span className="text-2xl md:text-3xl font-bold font-display tabular-nums">
               ${activePrice}
             </span>
             <span className="text-xs opacity-80">/ per month</span>
@@ -145,7 +145,7 @@ function PricingCard({
       <a
         href={plan.href}
         className={cn(
-          "w-full rounded-pill py-2 md:py-2.5 text-center text-xs md:text-sm font-medium transition duration-300 hover:shadow-lg",
+          "w-full rounded-pill py-2.5 text-center text-sm font-medium transition duration-300 hover:shadow-lg",
           popular
             ? "bg-gradient-to-r from-brand to-brand-strong text-black"
             : "bg-white text-[#0f172a] hover:bg-gray-100"
@@ -168,7 +168,7 @@ function PricingCard({
               <div
                 className={cn(
                   "mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full",
-                  popular ? "bg-brand" : "bg-green-500"
+                  "bg-brand"
                 )}
               >
                 <Check className="h-2.5 w-2.5 text-white" />
@@ -198,14 +198,14 @@ export default function PricingSection({
   const cardNameLevel = headingLevel === "h1" ? "h2" : "h3";
   const featureListLevel = headingLevel === "h1" ? "h3" : "h4";
   return (
-    <section className="w-full section-spacing bg-black text-gray-200">
-      <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+    <section className="w-full section-rhythm bg-black text-gray-200">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
         {/* Title Header */}
         <div className="text-center mb-8 md:mb-10">
-          <Heading className="font-display text-2xl md:text-3xl lg:text-4xl font-bold text-brand mb-2">
+          <Heading className="text-white text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
             AI Phone Automation Pricing
           </Heading>
-          <p className="text-xs text-gray-400 md:text-sm max-w-xl mx-auto">
+          <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">
             Choose the perfect plan for your business needs. Scale effortlessly
             as you grow.
           </p>

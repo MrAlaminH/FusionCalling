@@ -110,15 +110,12 @@ export default function Benefits() {
                 animation="animate-fade-in-up"
                 duration={0.6}
                 delay={index * 0.08}
-                className="relative group transition-transform duration-300 hover:-translate-y-2 hover:scale-[1.02]"
+                className="relative group transition-transform duration-300 hover:-translate-y-1"
               >
-                {/* Glow effect on hover */}
-                <div className="absolute -inset-3 bg-gradient-to-br from-brand/20 via-transparent to-transparent rounded-2xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-
-                <Card className="glass-light h-full transition-premium border-gray-800/50 hover:border-brand/40">
+                <Card className="glass-light h-full transition-premium hover:border-brand/40">
                   <CardContent className="p-5 md:p-6 space-y-4 md:space-y-5 flex flex-col h-full">
-                    {/* Icon with enhanced styling */}
-                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br from-brand/15 to-brand-strong/5 border border-brand/25 flex items-center justify-center flex-shrink-0 group-hover:border-brand/50 group-hover:rotate-6 group-hover:scale-110 transition-premium-fast shadow-premium">
+                    {/* Icon */}
+                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br from-brand/15 to-brand-strong/5 border border-brand/25 flex items-center justify-center flex-shrink-0 group-hover:border-brand/50 transition-premium-fast shadow-premium">
                       <Icon className="w-6 h-6 md:w-7 md:h-7 text-brand" />
                     </div>
 
@@ -131,9 +128,6 @@ export default function Benefits() {
                         {benefit.description}
                       </p>
                     </div>
-
-                    {/* Subtle bottom accent — grows via transform, not width */}
-                    <div className="w-full h-1 rounded-full bg-gradient-to-r from-brand/50 to-brand-strong/50 origin-left scale-x-[0.09] group-hover:scale-x-100 transition-transform duration-300 ease-out" />
                   </CardContent>
                 </Card>
               </Reveal>

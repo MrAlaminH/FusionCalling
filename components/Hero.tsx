@@ -30,13 +30,13 @@ export default function Component() {
           <Link
             href="#show-case"
             className={cn(
-              "group inline-flex items-center rounded-full bg-white/10 px-2.5 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] xxs:text-xs sm:text-sm transition-colors hover:bg-white/20",
+              "group inline-flex items-center rounded-full bg-white/10 px-3 sm:px-4 py-1.5 text-xs sm:text-sm transition-colors hover:bg-white/20",
             )}
           >
-            <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 mr-1 sm:mr-1.5 md:mr-2 text-brand" />
+            <Sparkles className="w-3.5 h-3.5 mr-2 text-brand" />
             <span className="text-brand font-medium">
               Manage Business Call Smartly
-              <span className="ml-1 sm:ml-1.5 md:ml-2 group-hover:translate-x-0.5 transition-transform inline-block">
+              <span className="ml-1.5 group-hover:translate-x-0.5 transition-transform inline-block">
                 →
               </span>
             </span>
@@ -45,7 +45,7 @@ export default function Component() {
 
         {/* Main heading — rendered visible at first paint (LCP) */}
         <div className="text-center mb-3 sm:mb-4 md:mb-6 px-2 sm:px-4 md:px-6">
-          <h1 className="font-display text-2xl xxs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.1]">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.1]">
             <span className="block">
               AI Receptionist <span aria-hidden="true">&</span>
             </span>
@@ -57,8 +57,8 @@ export default function Component() {
         </div>
 
         {/* Subheading — rendered visible at first paint */}
-        <div className="max-w-3xl mx-auto text-center mb-6 sm:mb-8 lg:mb-8 px-2 sm:px-4 md:px-6">
-          <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-gray-400 leading-relaxed text-balance">
+        <div className="max-w-3xl mx-auto text-center mb-6 sm:mb-8 px-2 sm:px-4 md:px-6">
+          <p className="text-sm sm:text-base lg:text-lg text-gray-400 leading-relaxed text-balance">
             Fusion Calling is an AI phone call solution for businesses. AI
             call agents answer and place calls 24/7, book appointments,
             qualify leads, and catch every missed call — so no call goes
@@ -67,13 +67,13 @@ export default function Component() {
         </div>
 
         {/* CTA Button — rendered visible at first paint */}
-        <div className="flex justify-center mb-8 sm:mb-12 lg:mb-10 xl:mb-12">
+        <div className="flex justify-center mb-8 sm:mb-10 lg:mb-12">
           <Link
             href="#show-case"
-            className="inline-flex items-center rounded-md bg-brand px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-medium text-brand-foreground transition hover:bg-brand-strong hover:scale-105 active:scale-[0.98]"
+            className="inline-flex items-center rounded-md bg-brand px-5 py-2.5 text-sm md:px-6 md:py-3 md:text-base font-medium text-brand-foreground transition hover:bg-brand-strong active:scale-[0.98]"
           >
             Start creating with us
-            <span className="ml-1 sm:ml-1.5 md:ml-2">→</span>
+            <span className="ml-1.5">→</span>
           </Link>
         </div>
 
@@ -85,7 +85,7 @@ export default function Component() {
 
           <div>
             <NeonGradientCard
-              className="w-full dark mb-6 sm:mb-12 md:mb-20 lg:mb-16 relative z-0"
+              className="w-full dark mb-8 sm:mb-12 md:mb-16 relative z-0"
               borderSize={2}
               borderRadius={24}
               neonColors={{
@@ -182,7 +182,7 @@ export default function Component() {
                       <div className="absolute right-0 top-10 sm:top-12 flex w-36 flex-col gap-1 sm:gap-1.5 sm:w-44 md:w-52">
                         <Reveal delay={0.15} duration={0.4}>
                           <div className="ml-auto max-w-[92%] rounded-lg rounded-br-sm border border-white/10 bg-zinc-900/80 px-2 py-1 backdrop-blur-sm sm:px-2.5 sm:py-1.5">
-                            <p className="text-[9px] leading-tight text-gray-300 sm:text-[11px] sm:leading-snug">
+                            <p className="text-[11px] leading-snug text-gray-300 sm:text-xs">
                               <span className="font-semibold text-gray-500">
                                 Caller ·{" "}
                               </span>
@@ -192,7 +192,7 @@ export default function Component() {
                         </Reveal>
                         <Reveal delay={0.3} duration={0.4}>
                           <div className="mr-auto max-w-[92%] rounded-lg rounded-bl-sm border border-brand/25 bg-brand/15 px-2 py-1 backdrop-blur-sm sm:px-2.5 sm:py-1.5">
-                            <p className="text-[9px] leading-tight text-gray-100 sm:text-[11px] sm:leading-snug">
+                            <p className="text-[11px] leading-snug text-gray-100 sm:text-xs">
                               <span className="font-semibold text-brand-light">
                                 AI ·{" "}
                               </span>
@@ -202,7 +202,7 @@ export default function Component() {
                         </Reveal>
                         <Reveal delay={0.45} duration={0.4}>
                           <div className="ml-auto max-w-[92%] rounded-lg rounded-br-sm border border-white/10 bg-zinc-900/80 px-2 py-1 backdrop-blur-sm sm:px-2.5 sm:py-1.5">
-                            <p className="text-[9px] leading-tight text-gray-300 sm:text-[11px] sm:leading-snug">
+                            <p className="text-[11px] leading-snug text-gray-300 sm:text-xs">
                               <span className="font-semibold text-gray-500">
                                 Caller ·{" "}
                               </span>
@@ -212,7 +212,7 @@ export default function Component() {
                         </Reveal>
                         <Reveal delay={0.6} duration={0.4}>
                           <div className="mr-auto max-w-[92%] rounded-lg rounded-bl-sm border border-brand/25 bg-brand/15 px-2 py-1 backdrop-blur-sm sm:px-2.5 sm:py-1.5">
-                            <p className="text-[9px] leading-tight text-gray-100 sm:text-[11px] sm:leading-snug">
+                            <p className="text-[11px] leading-snug text-gray-100 sm:text-xs">
                               <span className="font-semibold text-brand-light">
                                 AI ·{" "}
                               </span>
@@ -229,14 +229,14 @@ export default function Component() {
                 {/* OR Divider - Only visible on mobile */}
                 <div className="md:hidden flex items-center justify-center my-6">
                   <div className="bg-zinc-700/50 h-[1px] flex-grow"></div>
-                  <span className="px-4 text-brand-strong text-xl font-medium">
+                  <span className="px-4 text-brand-strong text-sm font-medium tracking-widest">
                     OR
                   </span>
                   <div className="bg-zinc-700/50 h-[1px] flex-grow"></div>
                 </div>
 
                 {/* Right Column - Form */}
-                <div className="bg-zinc-900 z-50 rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6 border border-brand/20 relative mx-[-12px] sm:mx-0">
+                <div className="bg-zinc-900 z-50 rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6 border border-brand/20 relative">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-full flex items-center justify-center">
                       <Image

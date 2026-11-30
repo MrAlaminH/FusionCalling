@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Reveal } from "@/components/ui/reveal";
-import { Check, ArrowRight, DollarSign, Timer, LockOpen } from "lucide-react";
+import { Check, ArrowRight, DollarSign, Timer, LockOpen, Star } from "lucide-react";
 import { BillingToggle, type BillingCycle } from "@/components/ui/billing-toggle";
 import { SectionHeader } from "@/components/ui/section-header";
 import { WHOLESALE_PLANS, type WholesalePlan } from "@/lib/product-facts";
@@ -81,16 +81,18 @@ export default function Pricing() {
               className={`relative h-full ${plan.popular ? "md:-translate-y-4" : ""}`}
             >
               <div
-                className={`h-full rounded-2xl md:rounded-3xl p-5 md:p-6 border-2 transition-colors duration-300 ${
+                className={`h-full rounded-2xl md:rounded-3xl p-5 md:p-6 border transition-colors duration-300 ${
                   plan.popular
                     ? "bg-brand border-brand shadow-premium-lg"
-                    : "glass-light border-gray-800/50 hover:border-brand/30 shadow-premium"
+                    : "glass-light border-white/10 hover:border-brand/40 shadow-premium"
                 }`}
               >
-                {/* Popular marker — quiet text, the orange card carries the rest */}
+                {/* Popular marker — centered on the card's top border, big
+                    enough to read at a glance; the orange card carries the rest */}
                 {plan.popular && (
-                  <span className="absolute -top-3 right-6 rounded-full bg-black px-3 py-1 text-xs font-medium text-white">
-                    Most popular
+                  <span className="absolute -top-3.5 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-gradient-to-r from-brand to-brand-strong px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-black shadow-premium-lg">
+                    <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                    Most Popular
                   </span>
                 )}
 

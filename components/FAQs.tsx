@@ -1,7 +1,7 @@
 export default function FAQSection() {
   return (
-    <div className="w-full bg-black py-16 p-4 md:p-8 lg:p-12">
-      <div className="max-w-6xl mx-auto">
+    <div className="w-full bg-black section-rhythm">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row gap-12 items-start">
           {/* Security Section */}
           <div className="w-full md:w-1/2 space-y-8">
@@ -22,7 +22,7 @@ export default function FAQSection() {
                 </svg>
                 <span className="font-bold text-2xl">Security</span>
               </div>
-              <h2 className="text-4xl font-bold text-white">
+              <h2 className="text-3xl md:text-4xl font-bold text-white">
                 Safety and compliance for your business
               </h2>
               <p className="text-gray-400">
@@ -77,7 +77,7 @@ export default function FAQSection() {
                 </svg>
                 <span className="font-bold text-2xl">FAQ</span>
               </div>
-              <h2 className="text-4xl font-bold text-white">
+              <h2 className="text-3xl md:text-4xl font-bold text-white">
                 AI phone call FAQs
               </h2>
             </div>
@@ -86,9 +86,9 @@ export default function FAQSection() {
               {faqItems.map((item, index) => (
                 <details
                   key={index}
-                  className="group border border-gray-800 rounded-lg overflow-hidden"
+                  className="group border border-white/10 rounded-lg overflow-hidden"
                 >
-                  <summary className="px-6 py-4 hover:bg-brand-strong text-white cursor-pointer list-none flex items-center justify-between transition-colors">
+                  <summary className="px-6 py-4 hover:bg-white/5 text-white cursor-pointer list-none flex items-center justify-between transition-colors">
                     <span className="text-left text-sm sm:text-base">{item.question}</span>
                     <svg
                       className="w-4 h-4 text-brand-strong flex-shrink-0 ml-4 transition-transform duration-200 group-open:rotate-45"
@@ -112,7 +112,7 @@ export default function FAQSection() {
                 industry standards. See our{" "}
                 <a
                   href="/ai-phone-call-receptionist#sources"
-                  className="text-brand-strong hover:text-brand transition-colors underline underline-offset-2 hover:underline"
+                  className="text-brand-strong hover:text-brand transition-colors underline underline-offset-4 hover:underline"
                 >
                   Sources &amp; References
                 </a>{" "}

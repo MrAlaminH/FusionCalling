@@ -4,6 +4,7 @@ import Script from "next/script";
 import dynamic from "next/dynamic";
 import "./globals.css";
 import { PostHogProvider } from "./providers";
+import ThemeSync from "@/components/theme-sync";
 import { SITE_URL } from "@/lib/site-url";
 import { DIRECT_PLANS } from "@/lib/product-facts";
 
@@ -276,6 +277,9 @@ export default function RootLayout({
           Skip to content
         </a>
         <PostHogProvider>
+          {/* Re-applies the stored theme on client-side navigations — see
+              components/theme-sync.tsx. */}
+          <ThemeSync />
           <ChatWidget />
           {children}
         </PostHogProvider>

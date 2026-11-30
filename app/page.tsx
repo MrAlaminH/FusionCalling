@@ -236,7 +236,7 @@ export default function Home() {
       <section id="EndlessUseCases" className="scroll-mt-24">
         <EndlessUseCases />
       </section>
-      <section aria-label="AI voice agents by industry" className="w-full bg-black pb-4">
+      <section aria-label="AI voice agents by industry" className="w-full bg-black pt-16 pb-4">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           <p className="text-center text-gray-400 text-sm sm:text-base">
             Built for your vertical:{" "}
@@ -399,10 +399,10 @@ export default function Home() {
       <section id="faqs" className="scroll-mt-24">
         <FAQSection />
       </section>
-      <section id="calendar" className="w-full bg-black py-16 sm:py-20 md:py-24">
+      <section id="calendar" className="w-full bg-black section-rhythm pb-16 sm:pb-20 md:pb-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           {/* Header */}
-          <div className="text-center mb-12 sm:mb-16 md:mb-20">
+          <div className="text-center mb-10 sm:mb-12">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
               Schedule a
               <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">

@@ -5,18 +5,18 @@ import { Reveal } from "@/components/ui/reveal";
 
 export default function Features() {
   return (
-    <section className="w-full bg-black">
+    <section className="w-full bg-black section-rhythm">
       <Reveal animation="animate-fade-in-up" className="flex flex-col items-center">
-        <h2 className="text-brand-strong text-center font-bold text-3xl md:text-4xl  pb-4">
+        <h2 className="text-white text-center font-bold text-3xl sm:text-4xl md:text-5xl mb-4">
           AI Phone Call Features That Book Revenue
         </h2>
-        <p className="text-gray-400 text-center md:text-xl mb-6">
+        <p className="text-gray-400 text-center text-base sm:text-lg md:text-xl mb-10">
           Turn missed calls into revenue with <br /> AI phone call agents that
           sound and behave like real humans.
         </p>
       </Reveal>
       {/* First Feature */}
-      <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
         <Reveal animation="animate-fade-in-up" className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
           <div className="w-full md:w-1/2 space-y-4">
             <div className="inline-block rounded-lg bg-brand/10 px-3 py-1 text-sm text-brand-strong">
@@ -25,7 +25,7 @@ export default function Features() {
             <h2 className="text-3xl font-bold tracking-tighter text-white sm:text-4xl md:text-5xl">
               Automate appointment booking & reminders
             </h2>
-            <p className="text-gray-400 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+            <p className="text-gray-400 md:text-xl/relaxed">
               Let AI handle your appointment scheduling with smart calendar
               integration and automated reminders.
             </p>
@@ -61,7 +61,7 @@ export default function Features() {
       </div>
 
       {/* Second Feature */}
-      <div className="container mx-auto px-4 md:px-6 mt-20 max-w-6xl">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 mt-20 max-w-6xl">
         <Reveal animation="animate-fade-in-up" className="flex flex-col md:flex-row-reverse items-center justify-center gap-6 md:gap-12">
           <div className="w-full md:w-1/2 space-y-4">
             <div className="inline-block rounded-lg bg-brand/10 px-3 py-1 text-sm text-brand-strong">
@@ -70,7 +70,7 @@ export default function Features() {
             <h2 className="text-3xl font-bold tracking-tighter text-white sm:text-4xl md:text-5xl">
               Automate customer support inquiries
             </h2>
-            <p className="text-gray-400 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+            <p className="text-gray-400 md:text-xl/relaxed">
               Handle customer support calls instantly with zero waiting time and
               consistent service quality.
             </p>
@@ -110,7 +110,7 @@ export default function Features() {
       </div>
 
       {/* Third Feature */}
-      <div className="container mx-auto px-4 md:px-6 mt-20 max-w-6xl pb-20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 mt-20 max-w-6xl">
         <div className="grid md:grid-cols-3 gap-8 justify-center">
           {[
             { icon: BarChart3, title: "Detailed Reports", body: "Track every interaction with comprehensive call recordings, transcriptions, and customized analytics." },

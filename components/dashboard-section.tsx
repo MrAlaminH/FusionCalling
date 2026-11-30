@@ -34,9 +34,9 @@ const trustChips = [
  */
 export default function DashboardSection() {
   return (
-    <div className="w-full bg-black py-16 sm:py-20 md:py-24">
+    <div className="w-full bg-black section-rhythm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <Reveal animation="animate-fade-in-up" className="flex flex-col items-center mb-10 md:mb-14">
+        <Reveal animation="animate-fade-in-up" className="flex flex-col items-center mb-10 md:mb-12">
           <p className="text-brand-strong text-sm font-semibold uppercase tracking-wider mb-3">
             The Product
           </p>

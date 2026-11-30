@@ -42,7 +42,7 @@ const Tools = () => {
       <h2 className="text-brand-strong/80 text-center font-bold text-xl mb-12">
         Connect with 2,200+ apps from around the world!
       </h2>
-      <div className="mx-auto w-full max-w-7xl px-4 md:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           className="group relative flex gap-8 overflow-hidden"
           style={{

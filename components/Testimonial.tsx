@@ -69,11 +69,11 @@ const testimonials: Testimonial[] = [
  */
 export default function TestimonialsSection() {
   return (
-    <section className="w-full bg-black py-16 sm:py-20 md:py-24">
+    <section className="w-full bg-black section-rhythm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <Reveal
           animation="animate-fade-in-up"
-          className="flex flex-col items-center mb-10 md:mb-14"
+          className="flex flex-col items-center mb-10 md:mb-12"
         >
           <p className="text-brand-strong text-sm font-semibold uppercase tracking-wider mb-3">
             Testimonials
@@ -129,7 +129,7 @@ export default function TestimonialsSection() {
                 <blockquote className="mt-2 flex-1 text-xs md:text-sm leading-relaxed text-zinc-400">
                   &ldquo;{testimonial.content}&rdquo;
                 </blockquote>
-                <figcaption className="mt-5 flex items-center gap-3 border-t border-gray-700/60 pt-4">
+                <figcaption className="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
                   <Image
                     alt={`${testimonial.name}, ${testimonial.role}`}
                     className="h-10 w-10 rounded-full object-cover"

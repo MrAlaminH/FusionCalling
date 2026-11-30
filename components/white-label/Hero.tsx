@@ -14,7 +14,7 @@ export default function Hero() {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
   return (
-    <div className="min-h-screen bg-black text-white overflow-hidden pt-16 sm:pt-20 md:pt-24 lg:pt-28 xl:pt-32 relative">
+    <div className="min-h-screen bg-black text-white overflow-hidden pt-16 sm:pt-20 md:pt-24 relative">
       {/* Background Pattern SVG */}
       <svg
         className="absolute inset-0 h-full w-full stroke-white/10 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)] pointer-events-none"
@@ -107,13 +107,12 @@ export default function Hero() {
           </Link>
         </div>
 
-        {/* Video Section */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          {/* Outer glow container for depth */}
-          <div className="relative group">
-            {/* Enhanced glow effects */}
-            <div className="absolute -inset-2 bg-gradient-to-r from-brand/30 via-brand-light/40 to-brand/30 rounded-[32px] blur-3xl opacity-70 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div className="absolute -inset-1 bg-gradient-to-r from-brand-light/20 via-brand/30 to-brand-light/20 rounded-[32px] blur-2xl opacity-50 group-hover:opacity-80 transition-opacity duration-300"></div>
+          {/* Video Section */}
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            {/* Outer glow container for depth */}
+            <div className="relative group">
+              {/* Ambient glow behind the frame */}
+              <div className="absolute -inset-2 bg-gradient-to-r from-brand/30 via-brand-light/40 to-brand/30 rounded-[32px] blur-3xl opacity-60 pointer-events-none"></div>
 
             {/* Main container with padding for border visibility */}
             <div className="relative p-[3px] rounded-[32px] bg-gradient-to-r from-brand-light via-brand to-brand-strong shadow-premium-lg">
@@ -128,7 +127,7 @@ export default function Hero() {
                 }}
               >
                 <div className="relative aspect-video w-full bg-black rounded-[27px] overflow-hidden">
-                  {/* Border Beam Effect - Multiple layers for visibility */}
+                  {/* Border Beam Effect */}
                   <div className="absolute inset-0 rounded-[27px] z-0">
                     <BorderBeam
                       size={300}
@@ -138,20 +137,6 @@ export default function Hero() {
                       colorFrom="#ff6b35"
                       colorTo="#f7931e"
                       delay={0}
-                      className="rounded-[27px]"
-                    />
-                  </div>
-
-                  {/* Secondary border beam for depth */}
-                  <div className="absolute inset-0 rounded-[27px] z-0 opacity-60">
-                    <BorderBeam
-                      size={300}
-                      duration={20}
-                      borderWidth={2}
-                      anchor={45}
-                      colorFrom="#f7931e"
-                      colorTo="#ff6b35"
-                      delay={7.5}
                       className="rounded-[27px]"
                     />
                   </div>

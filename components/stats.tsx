@@ -98,22 +98,22 @@ const AnimatedStatistics = () => {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-black text-white flex flex-col items-center py-12"
+      className="w-full bg-black text-white flex flex-col items-center section-rhythm"
     >
-      <h2 className="text-brand-strong text-3xl md:text-4xl font-bold text-center mb-12">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white text-center mb-10">
         Our Statistics
       </h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-7xl px-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {statItems.map((item, index) => (
           <div
             key={index}
-            className="bg-black/40 border-2 border-brand/20 rounded-2xl p-8 min-h-[200px]"
+            className="bg-black/40 border border-brand/20 rounded-2xl p-8 min-h-[200px]"
           >
             <h3 className="text-lg md:text-xl font-medium mb-3">
               {item.title}
             </h3>
-            <p className="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-strong mb-4">
+            <p className="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-strong mb-4 tabular-nums">
               {item.value}
             </p>
             <p className="text-sm text-gray-400">{item.description}</p>

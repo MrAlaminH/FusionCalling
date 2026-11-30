@@ -107,14 +107,14 @@ export default function TryDemo() {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-transparent px-4 py-12 md:py-24">
-      <div className="container relative mx-auto max-w-7xl">
+    <section className="relative w-full overflow-hidden bg-transparent section-rhythm">
+      <div className="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
         <Reveal animation="animate-fade-in-up" className="flex flex-col items-center">
-          <h2 className="text-brand-strong text-center font-bold text-3xl md:text-4xl pb-2">
+          <h2 className="text-white text-center font-bold text-3xl sm:text-4xl md:text-5xl mb-4">
             Hear AI Phone Call Agents in Action
           </h2>
-          <p className="text-gray-400 text-center md:text-xl mb-12">
+          <p className="text-gray-400 text-center text-base sm:text-lg md:text-xl mb-10">
             Check out some examples of how our AI handles calls.
           </p>
         </Reveal>
@@ -122,7 +122,7 @@ export default function TryDemo() {
         {/* Feature Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {visibleFeatures.map((feature, index) => (
-            <div key={index} className="relative transition-transform duration-300 hover:scale-[1.05]">
+            <div key={index} className="relative">
               <div
                 className="group relative overflow-hidden rounded-2xl transition duration-300 
                   hover:shadow-lg hover:shadow-brand-strong hover:-translate-y-1 min-h-[200px]"
@@ -167,16 +167,10 @@ export default function TryDemo() {
                   )}
                 </div>
                 <div className="space-y-2 p-6 relative z-10">
-                  <h3
-                    className="text-xl font-semibold tracking-tight text-white 
-                    transition-transform duration-300 group-hover:translate-x-2"
-                  >
+                  <h3 className="text-xl font-semibold tracking-tight text-white">
                     {feature.title}
                   </h3>
-                  <p
-                    className="text-sm leading-relaxed text-gray-200 
-                    transition-transform duration-300 group-hover:translate-x-2"
-                  >
+                  <p className="text-sm leading-relaxed text-gray-200">
                     {feature.description}
                   </p>
                 </div>

@@ -55,7 +55,7 @@ const transcript = [
  */
 export default function CallFlowSection() {
   return (
-    <div className="w-full bg-black py-16 sm:py-20 md:py-24">
+    <div className="w-full bg-black section-rhythm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Left: explanation */}

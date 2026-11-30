@@ -69,6 +69,7 @@ const footerGroups: FooterGroup[] = [
       { label: "Contact", href: "/contact" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
+      { label: "LLM.txt", href: "/llms.txt", external: true },
     ],
   },
 ];
@@ -173,7 +174,9 @@ export default function Footer() {
       {/* Main Footer — quiet sitemap: one top brand line, one airy link
           map, one bottom sign-off. A single divider only, so the 27 SEO
           links read as back-matter instead of a wall. */}
-      <footer className="w-full bg-black border-t border-white/10 pt-12 sm:pt-14 pb-8">
+      <footer className="w-full bg-black border-t border-white/10 pt-12 sm:pt-14 pb-24">
+      {/* pb-24: keeps the copyright/badges row clear of the fixed chat
+          button (bottom-6 right-6 w-16 h-16 = 88px zone) at max scroll. */}
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {/* Top brand line — logo only, socials live under the intro copy */}
           <div className="flex flex-wrap items-center justify-between gap-4">

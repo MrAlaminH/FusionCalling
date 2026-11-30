@@ -131,7 +131,6 @@ const Calendar = ({
           <div
             aria-busy="true"
             className="calendar-placeholder"
-            style={{ minHeight: "500px" }}
           />
         )}
       </div>
@@ -177,6 +176,19 @@ const Calendar = ({
           border: 1px solid rgba(255, 255, 255, 0.1);
           margin-bottom: 1rem;
           -webkit-overflow-scrolling: touch;
+        }
+
+        /* Reserve the embed's settled height up front, per breakpoint
+           (measured: desktop month view ≈ 534px iframe, mobile ≈ 957px), so
+           the lazy mount can't shift the page — the footer used to slip out
+           of reach while a user was already scrolled to the bottom. */
+        .calendar-placeholder {
+          min-height: 534px;
+        }
+        @media (max-width: 767px) {
+          .calendar-placeholder {
+            min-height: 957px;
+          }
         }
 
         .calendar-fallback {

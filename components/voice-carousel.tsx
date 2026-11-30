@@ -7,10 +7,10 @@ import { Reveal } from "@/components/ui/reveal";
 
 export default function VoiceCarousel() {
   return (
-    <div className="bg-black p-6 md:p-8">
-      <div className="mb-12 max-w-none mx-auto">
-        <Reveal animation="animate-fade-in-up" className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-brand-strong mb-4">
+    <div className="bg-black section-rhythm">
+      <div className="max-w-none mx-auto">
+        <Reveal animation="animate-fade-in-up" className="text-center mb-10">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
             Try Our AI Voices
           </h2>
           <p className="text-gray-400">
