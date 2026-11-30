@@ -85,8 +85,11 @@ const WhiteLabelNavbar = ({ links, themeToggle = false }: WhiteLabelNavbarProps)
   }, [isMenuOpen]);
 
   return (
-    <nav className="bg-black/70 backdrop-blur-md border-b border-brand/10 fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto flex max-w-screen-xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
+    /* Floating-pill chrome — same pattern as the main Navbar so both
+       landing pages share one nav language. The pt/px wrapper leaves a
+       sliver of page visible around the pill instead of a full-width bar. */
+    <nav className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-zinc-950/70 px-4 py-2.5 shadow-premium backdrop-blur-xl sm:px-5">
         {/* Brand */}
         <Link
           href="/whitelabel"
@@ -96,9 +99,9 @@ const WhiteLabelNavbar = ({ links, themeToggle = false }: WhiteLabelNavbarProps)
           <Image
             src="/logo.webp"
             alt="Fusion Calling logo"
-            width={40}
-            height={40}
-            className="cursor-pointer sm:h-[45px] sm:w-[45px] lg:h-[50px] lg:w-[50px]"
+            width={36}
+            height={36}
+            className="cursor-pointer"
           />
           <span className="text-lg font-bold tracking-tight text-white sm:text-xl">
             Fusion{" "}
@@ -107,14 +110,16 @@ const WhiteLabelNavbar = ({ links, themeToggle = false }: WhiteLabelNavbarProps)
         </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden items-center gap-1 lg:flex xl:gap-2">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((item) => (
             <li key={item.label}>
               <Link
                 href={item.href}
                 className={cn(
-                  "block rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 hover:bg-brand-strong hover:text-white",
-                  item.label === "Home" ? "text-brand-light" : "text-gray-200"
+                  "block rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200",
+                  item.label === "Home"
+                    ? "text-brand-strong"
+                    : "text-gray-300 hover:bg-white/5 hover:text-white"
                 )}
               >
                 {item.label}
@@ -124,15 +129,15 @@ const WhiteLabelNavbar = ({ links, themeToggle = false }: WhiteLabelNavbarProps)
         </ul>
 
         {/* Desktop CTAs */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           {themeToggle && (
-            <ThemeToggle className="rounded-lg text-gray-200 transition-colors duration-200 hover:bg-brand-strong/20 focus-visible:ring-2 focus-visible:ring-brand focus:outline-none" />
+            <ThemeToggle className="rounded-full border border-white/15 text-white transition-colors duration-200 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-brand focus:outline-none" />
           )}
           <a
             href={CONTACT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center justify-center rounded-xl border border-brand-strong bg-brand-strong px-4 font-medium text-black transition duration-200 active:duration-150 hover:bg-brand active:scale-[0.98] lg:px-5"
+            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand to-brand-strong px-5 py-2 text-sm font-medium text-black shadow-lg shadow-brand/25 transition duration-200 active:duration-150 hover:from-brand-light hover:to-brand active:scale-[0.98]"
           >
             Book a Demo
           </a>
@@ -140,22 +145,22 @@ const WhiteLabelNavbar = ({ links, themeToggle = false }: WhiteLabelNavbarProps)
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border-2 border-brand-strong bg-transparent px-4 font-medium text-white transition duration-200 active:duration-150 hover:bg-brand-strong/20 active:scale-[0.98] lg:px-5"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white transition duration-200 hover:bg-white/5 active:scale-[0.98]"
           >
             Open app
-            <ExternalLink className="h-4 w-4" />
+            <ExternalLink className="h-3.5 w-3.5" />
           </Link>
         </div>
 
         {/* Mobile toggle */}
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1.5 lg:hidden">
           {themeToggle && (
-            <ThemeToggle className="rounded-lg text-gray-200 transition-colors duration-200 hover:bg-brand-strong/20 focus-visible:ring-2 focus-visible:ring-brand focus:outline-none" />
+            <ThemeToggle className="rounded-full border border-white/15 text-white transition-colors duration-200 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-brand focus:outline-none" />
           )}
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex items-center justify-center rounded-lg p-2.5 text-gray-200 transition-colors hover:bg-brand-strong/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:hidden"
+            className="inline-flex items-center justify-center rounded-full p-2.5 text-gray-200 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:hidden"
             aria-controls="wl-mobile-menu"
             aria-expanded={isMenuOpen}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
@@ -195,65 +200,63 @@ const WhiteLabelNavbar = ({ links, themeToggle = false }: WhiteLabelNavbarProps)
         </div>
       </div>
 
-      {/* Mobile dropdown — absolutely positioned under the header bar so the
-          closed (invisible, opacity-0) panel occupies zero layout space.
-          In-flow would keep its full height inside the fixed <nav>, stretching
-          the nav's bg + backdrop-blur over the hero and swallowing taps.
-          `pointer-events-none` when closed is defense-in-depth beyond
-          `invisible`; exit transition still plays because it stays mounted. */}
+      {/* Mobile dropdown — rounded panel under the pill, matching the main
+          Navbar's menu (quiet hovers, one gradient CTA, one quiet CTA).
+          Absolutely positioned so the closed panel takes zero layout space. */}
       <div
         ref={menuRef}
         id="wl-mobile-menu"
         aria-hidden={!isMenuOpen}
         className={cn(
-          "absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-brand-strong/30 bg-black/90 shadow-premium-lg backdrop-blur-md lg:hidden transition-[opacity,transform,visibility] duration-200 ease-[var(--ease-out)] origin-top",
+          "absolute inset-x-3 top-full mt-2 origin-top rounded-3xl border border-white/10 bg-zinc-950/95 p-4 shadow-premium-lg backdrop-blur-xl lg:hidden",
+          "transition-[opacity,transform,visibility] duration-200 ease-[var(--ease-out)]",
           isMenuOpen
-            ? "pointer-events-auto visible translate-y-0 scale-y-100 opacity-100"
-            : "pointer-events-none invisible -translate-y-2 scale-y-[0.98] opacity-0"
+            ? "pointer-events-auto visible translate-y-0 scale-100 opacity-100"
+            : "pointer-events-none invisible -translate-y-2 scale-[0.98] opacity-0"
         )}
       >
-          <div className="mx-auto max-w-screen-xl px-4 py-4 sm:px-6">
-            <ul className="flex flex-col space-y-1">
-              {navLinks.map((item, i) => (
-                <li key={item.label}>
-                  <Link
-                    ref={i === 0 ? firstItemRef : undefined}
-                    href={item.href}
-                    onClick={() => setIsMenuOpen(false)}
-                    className={cn(
-                      "block rounded-lg px-4 py-3 font-medium transition duration-200 active:scale-[0.98] hover:bg-brand-strong hover:text-white",
-                      item.label === "Home" ? "text-brand-light" : "text-gray-200"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-4 flex flex-col gap-3 border-t border-brand-strong/30 pt-4">
-              <a
-                href={CONTACT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMenuOpen(false)}
-                className="inline-flex items-center justify-center rounded-xl bg-brand-strong px-4 py-3 text-center font-semibold text-black shadow-lg shadow-brand-strong/30 transition duration-200 active:duration-150 hover:bg-brand active:scale-[0.98]"
-              >
-                Book a Demo
-              </a>
+        <ul className="flex flex-col space-y-1">
+          {navLinks.map((item, i) => (
+            <li key={item.label}>
               <Link
-                href={APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                ref={i === 0 ? firstItemRef : undefined}
+                href={item.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand-strong px-4 py-3 text-center font-semibold text-white transition duration-200 active:duration-150 hover:bg-brand-strong/20 active:scale-[0.98]"
+                className={cn(
+                  "block rounded-xl px-4 py-3 font-medium transition duration-200 active:scale-[0.98]",
+                  item.label === "Home"
+                    ? "bg-brand/10 text-brand-strong"
+                    : "text-gray-300 hover:bg-white/5 hover:text-white"
+                )}
               >
-                Open app
-                <ExternalLink className="h-4 w-4" />
+                {item.label}
               </Link>
-            </div>
-          </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-4 flex flex-col gap-3 border-t border-white/10 pt-4">
+          <a
+            href={CONTACT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsMenuOpen(false)}
+            className="flex items-center justify-center rounded-xl bg-gradient-to-r from-brand to-brand-strong px-4 py-3 font-medium text-black shadow-lg shadow-brand/25 transition duration-200 active:duration-150 hover:from-brand-light hover:to-brand active:scale-[0.98]"
+          >
+            Book a Demo
+          </a>
+          <Link
+            href={APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsMenuOpen(false)}
+            className="flex items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-3 font-medium text-white transition duration-200 active:duration-150 hover:bg-white/5 active:scale-[0.98]"
+          >
+            Open app
+            <ExternalLink className="h-4 w-4" />
+          </Link>
         </div>
+      </div>
     </nav>
   );
 };
