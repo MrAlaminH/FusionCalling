@@ -43,8 +43,8 @@ function FeatureCard({ icon: Icon, title, description }: UseCaseItem) {
 /** CSS-only transcript that reveals line by line, with a blinking cursor. */
 function Transcript({ lines }: { lines: TranscriptLine[] }) {
   return (
-    <div className="mt-8 rounded-xl border border-white/10 bg-black/60 p-4 sm:p-5">
-      <div className="flex items-center gap-2 mb-3">
+    <div className="mt-5 rounded-xl border border-white/10 bg-black/60 p-4">
+      <div className="flex items-center gap-2 mb-2">
         <span
           className="w-2 h-2 rounded-full bg-brand animate-pulse"
           aria-hidden="true"
@@ -53,12 +53,12 @@ function Transcript({ lines }: { lines: TranscriptLine[] }) {
           Live call transcript
         </span>
       </div>
-      <div className="space-y-2.5">
+      <div className="space-y-2">
         {lines.map((line, i) => (
           <Reveal
             key={`${line.speaker}-${i}`}
             animation="animate-fade-in-up"
-            delay={0.3 + i * 0.8}
+            delay={0.2 + i * 0.4}
             duration={0.4}
           >
             <p className="text-sm leading-relaxed">
@@ -76,7 +76,7 @@ function Transcript({ lines }: { lines: TranscriptLine[] }) {
         ))}
         <Reveal
           animation="animate-fade-in-up"
-          delay={0.3 + lines.length * 0.8}
+          delay={0.2 + lines.length * 0.4}
           duration={0.3}
         >
           <span
@@ -99,17 +99,17 @@ export default function UseCasePanel({
   items,
 }: UseCasePanelProps) {
   return (
-    <div className="py-12 space-y-12">
+    <div className="py-8 space-y-8">
       <Reveal animation="animate-fade-in-up" duration={0.5}>
         <Card className="w-full bg-black border-brand/20 relative overflow-hidden transition duration-300 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/20">
           <div className="flex flex-col lg:flex-row">
             {/* Full-bleed scene that dissolves into the card background */}
-            <div className="relative h-64 sm:h-80 lg:h-auto lg:w-2/5 flex-shrink-0">
+            <div className="relative h-56 sm:h-64 lg:h-auto lg:w-1/3 flex-shrink-0">
               <Image
                 src={image}
                 alt={imageAlt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
+                sizes="(max-width: 1024px) 100vw, 33vw"
                 loading="lazy"
                 className="object-cover"
               />
@@ -118,14 +118,14 @@ export default function UseCasePanel({
                 <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black to-transparent" />
               </div>
             </div>
-            <div className="flex-grow p-6 sm:p-8 lg:pl-10 lg:py-10">
-              <h3 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <div className="flex-grow p-5 sm:p-6 lg:pl-8 lg:py-6">
+              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2.5">
                 {title}
               </h3>
-              <p className="text-gray-300 mb-4 text-lg">{lede}</p>
-              <p className="text-gray-400">{body}</p>
+              <p className="text-gray-300 mb-2.5 text-base">{lede}</p>
+              <p className="text-gray-400 text-sm">{body}</p>
               <Transcript lines={transcript} />
-              <Link href="#calendar" className={cn("mt-8", primaryButton)}>
+              <Link href="#calendar" className={cn("mt-5", primaryButton)}>
                 Get Started
               </Link>
             </div>
