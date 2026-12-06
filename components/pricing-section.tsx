@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Check, Star } from "lucide-react";
 import { BillingToggle, type BillingCycle } from "@/components/ui/billing-toggle";
+import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
 const prices = {
@@ -96,10 +97,15 @@ function PricingCard({
   return (
     <div
       className={cn(
-        "relative flex h-full flex-col rounded-card p-4 md:p-6 transition duration-300 hover:-translate-y-1",
+        "relative flex h-full flex-col rounded-card p-4 md:p-6 transition duration-300",
         popular
-          ? "bg-gradient-to-b from-brand to-gray-900 text-white shadow-premium-lg hover:shadow-brand/40 lg:-translate-y-2"
-          : "border border-brand/20 bg-gradient-to-b from-[#0f172a] to-[#1e293b] text-white shadow-lg hover:shadow-brand/30"
+          ? // Featured card: bigger + ringed at REST so it reads "recommended",
+            // never "hovered" — side cards lift on hover instead, so the two
+            // states can't be confused. z-10 lets its shadow overlap neighbors.
+            "z-10 border-2 border-brand bg-gradient-to-b from-brand to-gray-900 text-white shadow-premium-lg lg:scale-[1.03] hover:scale-[1.04] hover:shadow-brand/40"
+          : // Regular cards: self-contained hover (lift + tight tinted shadow —
+            // no wide glow that bleeds into the neighbors' edges).
+            "border border-brand/20 bg-gradient-to-b from-[#0f172a] to-[#1e293b] text-white shadow-lg hover:-translate-y-1.5 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/10"
       )}
     >
       {popular && (
@@ -145,9 +151,9 @@ function PricingCard({
       <a
         href={plan.href}
         className={cn(
-          "w-full rounded-pill py-2.5 text-center text-sm font-medium transition duration-300 hover:shadow-lg",
+          "w-full rounded-pill py-2.5 text-center text-sm font-medium transition duration-300",
           popular
-            ? "bg-gradient-to-r from-brand to-brand-strong text-black"
+            ? "bg-gradient-to-r from-brand to-brand-strong text-black hover:brightness-110"
             : "bg-white text-[#0f172a] hover:bg-gray-100"
         )}
       >
@@ -221,14 +227,21 @@ export default function PricingSection({
 
         {/* Pricing Cards Container */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 items-stretch">
-          {PLANS.map((plan) => (
-            <PricingCard
+          {PLANS.map((plan, index) => (
+            <Reveal
               key={plan.id}
-              plan={plan}
-              billing={billing}
-              nameHeading={cardNameLevel}
-              featureListHeading={featureListLevel}
-            />
+              animation="animate-fade-in-up"
+              duration={0.5}
+              delay={index * 0.1}
+              className="h-full"
+            >
+              <PricingCard
+                plan={plan}
+                billing={billing}
+                nameHeading={cardNameLevel}
+                featureListHeading={featureListLevel}
+              />
+            </Reveal>
           ))}
         </div>
 
