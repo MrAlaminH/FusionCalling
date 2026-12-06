@@ -8,7 +8,6 @@ import Footer from "@/components/Footer";
 import type { Metadata } from "next";
 import { CONTENT_LAST_UPDATED, SITE_URL } from "@/lib/site-url";
 import { buildOpenGraph } from "@/lib/seo";
-import { comparisons } from "@/lib/comparisons";
 
 // Below-the-fold sections are code-split so their JavaScript is not part of
 // the initial page bundle. They still render server-side (default ssr:true)
@@ -343,58 +342,6 @@ export default function Home() {
       </section>
       <section id="pricing" className="scroll-mt-24">
         <PricingSection />
-        <p className="text-center text-gray-400 text-xs pb-8">
-          Want the full breakdown?{" "}
-          <Link
-            href="/pricing"
-            className="text-brand hover:text-brand-light underline underline-offset-4 hover:underline transition-colors"
-          >
-            See pricing details for every plan
-          </Link>
-          . Comparing vendors?{" "}
-          <Link
-            href="/ai-receptionist-pricing"
-            className="text-brand hover:text-brand-light underline underline-offset-4 hover:underline transition-colors"
-          >
-            See the 2026 AI receptionist pricing benchmark
-          </Link>
-          . New to the technology?{" "}
-          <Link
-            href="/ai-phone-call-receptionist"
-            className="text-brand hover:text-brand-light underline underline-offset-4 hover:underline transition-colors"
-          >
-            Learn how an AI phone call receptionist works in the 2026 guide
-          </Link>{" "}
-          or{" "}
-          <Link
-            href="/ai-phone-call-automation"
-            className="text-brand hover:text-brand-light underline underline-offset-4 hover:underline transition-colors"
-          >
-            explore the AI phone call automation platform
-          </Link>
-          . Weighing engines? Read the{" "}
-          <Link
-            href="/alternative/vapi"
-            className="text-brand hover:text-brand-light underline underline-offset-4 hover:underline transition-colors"
-          >
-            Vapi alternatives
-          </Link>{" "}
-          or{" "}
-          <Link
-            href="/alternative/bland-ai"
-            className="text-brand hover:text-brand-light underline underline-offset-4 hover:underline transition-colors"
-          >
-            Bland AI alternatives
-          </Link>{" "}
-          breakdowns, or see all{" "}
-          <Link
-            href="/alternative"
-            className="text-brand hover:text-brand-light underline underline-offset-4 hover:underline transition-colors"
-          >
-            {comparisons.length} platforms compared
-          </Link>
-          .
-        </p>
       </section>
       <section id="faqs" className="scroll-mt-24">
         <FAQSection />
