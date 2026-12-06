@@ -116,7 +116,11 @@ const AnimatedStatistics = () => {
             <h3 className="text-lg md:text-xl font-medium mb-3">
               {item.title}
             </h3>
-            <p className="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-strong mb-4 tabular-nums">
+            {/* Geist Pixel (single 500 weight — no synthetic bold): the
+                count-up animation + pixel grid reads as a live machine
+                counter. Same slots Vercel reserves Pixel for: display
+                numerals only. */}
+            <p className="text-4xl md:text-5xl lg:text-6xl font-pixel text-brand-strong mb-4">
               {item.value}
             </p>
             <p className="text-sm text-gray-400">{item.description}</p>

@@ -20,6 +20,7 @@ const config: Config = {
   			body: ['var(--font-geist-sans)', 'Geist', 'sans-serif'],
   			sans: ['var(--font-geist-sans)', 'Geist', 'sans-serif'],
   			mono: ['var(--font-geist-mono)', '"Geist Mono"', 'monospace'],
+  			pixel: ['var(--font-geist-pixel-square)', '"Geist Pixel Square"', 'monospace'],
   			accent: ['var(--font-instrument)', '"Instrument Serif"', 'serif']
   		},
   		colors: {
