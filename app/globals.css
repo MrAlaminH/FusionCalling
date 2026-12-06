@@ -741,6 +741,25 @@ body {
 .theme-light .dark .dark\:bg-neutral-900 {
   background-color: #faf9f5;
 }
+/* Hero: contained warmth (Todoist's pattern). Full-strength orange glows read
+   as premium on dark but smear into a peach wash on ivory, so in light mode
+   the page calms down while the demo card keeps a faint halo + half-strength
+   animated border — it stays the brand moment. The pseudo overrides reuse the
+   interior rule's 0,4,0 shape (the neon gradient itself arrives via inline
+   --neon-* vars, which only the pseudos consume). Dark keeps full glow.
+   Both blur-3xl blob selectors are hero-only (verified by grep). */
+.theme-light .bg-brand\/15.blur-3xl {
+  background-color: rgb(249 115 22 / 0.04);
+}
+.theme-light .bg-brand\/20.blur-3xl {
+  background-color: rgb(249 115 22 / 0.06);
+}
+.theme-light .dark .dark\:bg-neutral-900::after {
+  opacity: 0.25;
+}
+.theme-light .dark .dark\:bg-neutral-900::before {
+  opacity: 0.5;
+}
 /* Featured pricing card keeps its orange→ink gradient + white text (a
    standard light-mode pattern: one bold colored card). Re-whiten the ink
    remap inside it. Declared after the generic rules so it wins the tie. */
