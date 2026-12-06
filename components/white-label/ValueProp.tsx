@@ -135,22 +135,22 @@ export default function ValueProp() {
 
         {/* Stats Section with Enhanced Design */}
         <Reveal animation="animate-fade-in-up" delay={0.2} className="relative">
-          <div className="glass rounded-3xl p-8 md:p-12 lg:p-16 border border-brand/20 shadow-premium-lg">
+          <div className="glass rounded-3xl px-6 py-6 md:px-10 md:py-8 border border-brand/20 shadow-premium-lg">
             {/* Background gradient */}
             <div className="absolute inset-0 bg-gradient-to-br from-brand/10 via-transparent to-brand/5 rounded-3xl -z-10" />
 
-            <p className="font-body text-gray-400 text-base md:text-lg lg:text-xl text-center mb-10 md:mb-12">
+            <p className="font-body text-gray-400 text-sm md:text-base text-center mb-5 md:mb-6">
               Simple plans that grow with your agency: Starter, Growth, and
               Scale
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 lg:gap-12">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-8">
               {stats.map((stat, idx) => (
                 <div
                   key={idx}
                   className="text-center"
                 >
-                  <div className="font-display text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-brand to-brand-strong text-transparent bg-clip-text mb-2 tabular-nums">
+                  <div className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-br from-brand to-brand-strong text-transparent bg-clip-text mb-1 tabular-nums">
                     {stat.value}
                   </div>
                   <div className="font-body text-xs md:text-sm text-gray-500">
@@ -160,7 +160,7 @@ export default function ValueProp() {
               ))}
             </div>
 
-            <div className="text-center mt-8 md:mt-10">
+            <div className="text-center mt-5 md:mt-6">
               <Link
                 href="/whitelabel/case-studies"
                 className="font-body text-xs md:text-sm text-brand hover:text-brand-strong transition-colors underline-offset-4 hover:underline"
