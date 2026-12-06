@@ -16,9 +16,11 @@ const config: Config = {
   			xxs: '360px'
   		},
   		fontFamily: {
-  			display: ['var(--font-outfit)', 'Outfit', 'sans-serif'],
-  			body: ['var(--font-jakarta)', '"Plus Jakarta Sans"', 'sans-serif'],
-  			sans: ['var(--font-jakarta)', '"Plus Jakarta Sans"', 'sans-serif']
+  			display: ['var(--font-geist-sans)', 'Geist', 'sans-serif'],
+  			body: ['var(--font-geist-sans)', 'Geist', 'sans-serif'],
+  			sans: ['var(--font-geist-sans)', 'Geist', 'sans-serif'],
+  			mono: ['var(--font-geist-mono)', '"Geist Mono"', 'monospace'],
+  			accent: ['var(--font-instrument)', '"Instrument Serif"', 'serif']
   		},
   		colors: {
   			background: 'hsl(var(--background))',

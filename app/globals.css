@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 body {
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-geist-sans), "Geist", sans-serif;
 }
 
 .font-display {
-  font-family: var(--font-outfit), "Outfit", sans-serif;
+  font-family: var(--font-geist-sans), "Geist", sans-serif;
 }
 
 .font-body {
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-geist-sans), "Geist", sans-serif;
 }
 
 @layer utilities {
@@ -408,7 +408,7 @@ body {
    per-post `text-2xl`/`text-3xl` heading drift and the four competing table
    styles collapse into one consistent scale without editing every paragraph. */
 .post-body h2 {
-  font-family: var(--font-outfit), "Outfit", sans-serif;
+  font-family: var(--font-geist-sans), "Geist", sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -421,7 +421,7 @@ body {
   }
 }
 .post-body h3 {
-  font-family: var(--font-outfit), "Outfit", sans-serif;
+  font-family: var(--font-geist-sans), "Geist", sans-serif;
   font-size: 1.125rem;
   font-weight: 600;
   color: hsl(var(--brand-light));

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import Script from "next/script";
 import dynamic from "next/dynamic";
 import "./globals.css";
@@ -14,26 +16,19 @@ const ChatWidget = dynamic(() => import("@/components/chat/ChatWidget"), {
   ssr: false,
 });
 
-const outfit = Outfit({
+// Type system (2026-12): Geist Sans/Mono as the base — the de-facto AI-industry
+// face (Vercel, Factory.ai; Bland/PolyAI/Vapi all ship Geist Mono) — plus
+// Instrument Serif italic for single accent words in landing-page headlines.
+// Geist Sans is the LCP headline font, so it must stay preloaded; Instrument
+// Serif is preloaded too because its accent word renders inside that same H1.
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-outfit",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
   preload: true,
-  fallback: ["system-ui", "Arial", "sans-serif"],
-  adjustFontFallback: true,
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-  // Not preloaded: only the Outfit display font paints the LCP headline.
-  // Jakarta (body text) still loads with display:swap — same visuals, fewer
-  // competing preloads in the LCP window.
-  preload: false,
-  fallback: ["system-ui", "Arial", "sans-serif"],
+  fallback: ["Georgia", "serif"],
   adjustFontFallback: true,
 });
 
@@ -90,7 +85,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${jakarta.variable} scroll-smooth`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable} scroll-smooth`}
     >
       <head>
         {/* Search-engine verification tags. Rendered only when the matching
