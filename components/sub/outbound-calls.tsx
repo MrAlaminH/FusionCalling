@@ -14,8 +14,8 @@ export default function OutboundCalls() {
       image="/agent2.webp"
       imageAlt="AI outbound call agent illustration for sales and lead qualification"
       title="Outbound Calls"
-      lede="Automate and optimize the management of outbound calls to increase your team's efficiency and reach more customers."
-      body="With our advanced tools, you can streamline your calling processes, ensuring that your team can focus on what matters most—building relationships and closing deals. Experience a new level of productivity and customer engagement."
+      lede="Automate and optimize outbound calls to reach more customers and close more deals."
+      body="Your team focuses on building relationships while the AI qualifies leads, books meetings, and follows up automatically."
       transcript={[
         {
           speaker: "AI",

@@ -14,8 +14,8 @@ export default function InboundCalls() {
       image="/agent.webp"
       imageAlt="AI inbound call agent illustration handling customer appointments and FAQs"
       title="Inbound Calls Management"
-      lede="Automate the management of inbound calls to improve customer experience and increase operational efficiency. Our system intelligently routes calls, ensuring that customers are connected to the right department without delay."
-      body="With advanced analytics, you can track call patterns and customer interactions, allowing for continuous improvement in service delivery. Experience a seamless integration with your existing systems for a hassle-free setup."
+      lede="Automate inbound call handling so every caller reaches the right department without delay."
+      body="Track call patterns and customer interactions with built-in analytics, and integrate with your existing systems."
       transcript={[
         { speaker: "Caller", text: "Hi, I need to reschedule my appointment." },
         {

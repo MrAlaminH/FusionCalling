@@ -58,7 +58,7 @@ export default function EndlessUseCases() {
                 "relative flex-1 text-sm px-4 py-3 rounded-lg z-10 transition duration-200 active:scale-[0.98]",
                 activeTab === "outbound"
                   ? "text-brand font-semibold"
-                  : "text-gray-300 hover:text-gray-100"
+                  : "text-gray-400 hover:text-brand"
               )}
               aria-selected={activeTab === "outbound"}
               aria-controls="usecase-panel-outbound"
@@ -75,7 +75,7 @@ export default function EndlessUseCases() {
                 "relative flex-1 text-sm px-4 py-3 rounded-lg z-10 transition duration-200 active:scale-[0.98]",
                 activeTab === "inbound"
                   ? "text-brand font-semibold"
-                  : "text-gray-300 hover:text-gray-100"
+                  : "text-gray-400 hover:text-brand"
               )}
               aria-selected={activeTab === "inbound"}
               aria-controls="usecase-panel-inbound"
