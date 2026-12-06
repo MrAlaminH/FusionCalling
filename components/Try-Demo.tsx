@@ -107,12 +107,15 @@ export default function TryDemo() {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-transparent section-rhythm">
+    <section id="show-case" className="relative w-full overflow-hidden bg-transparent section-rhythm">
       <div className="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
         <Reveal animation="animate-fade-in-up" className="flex flex-col items-center">
           <h2 className="text-white text-center font-bold text-3xl sm:text-4xl md:text-5xl mb-4">
-            Hear AI Phone Call Agents in Action
+            Hear AI Phone Call Agents{" "}
+            <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
+              in Action
+            </span>
           </h2>
           <p className="text-gray-400 text-center text-base sm:text-lg md:text-xl mb-10">
             Check out some examples of how our AI handles calls.
@@ -124,7 +127,7 @@ export default function TryDemo() {
           {visibleFeatures.map((feature, index) => (
             <div key={index} className="relative">
               <div
-                className="group relative overflow-hidden rounded-2xl transition duration-300 
+                className="group relative overflow-hidden rounded-2xl border border-white/10 transition duration-300
                   hover:shadow-lg hover:shadow-brand-strong hover:-translate-y-1 min-h-[200px]"
               >
                 <div

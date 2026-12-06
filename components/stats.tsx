@@ -101,7 +101,10 @@ const AnimatedStatistics = () => {
       className="w-full bg-black text-white flex flex-col items-center section-rhythm"
     >
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white text-center mb-10">
-        Our Statistics
+        Our{" "}
+        <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
+          Statistics
+        </span>
       </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">

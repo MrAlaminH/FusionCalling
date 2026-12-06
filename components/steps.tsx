@@ -47,7 +47,11 @@ export default function HowItWorks() {
             as="h2"
             className="text-white text-center font-bold text-3xl sm:text-4xl md:text-5xl mb-4"
           >
-            How AI Phone Call Automation Works
+            How{" "}
+            <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
+              AI Phone Call Automation
+            </span>{" "}
+            Works
           </Reveal>
           <Reveal
             animation="animate-fade-in-up"

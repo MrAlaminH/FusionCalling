@@ -20,7 +20,7 @@ export default function EndlessUseCases() {
             Use Cases
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-            Real-world <span className="text-brand">use cases</span>
+            Real-world <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">use cases</span>
           </h2>
           <p className="text-gray-400 text-base sm:text-lg md:text-xl max-w-2xl mx-auto">
             One AI voice agent for every conversation — outbound outreach that

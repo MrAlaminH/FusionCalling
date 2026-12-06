@@ -14,7 +14,7 @@ export default function NotFound() {
       <div className="grain-overlay" aria-hidden />
 
       <div className="relative z-10 max-w-lg">
-        <p className="font-display text-[8rem] sm:text-[12rem] font-bold leading-none bg-gradient-to-r from-brand to-brand-strong bg-clip-text text-transparent animate-fade-in-up">
+        <p className="font-display text-[8rem] sm:text-[12rem] font-bold leading-none bg-gradient-to-r from-brand-light via-brand to-brand-strong bg-clip-text text-transparent animate-fade-in-up">
           404
         </p>
         <h1 className="font-display mt-2 text-2xl sm:text-3xl font-bold text-white animate-fade-in-up [animation-delay:100ms]">

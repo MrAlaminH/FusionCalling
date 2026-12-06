@@ -203,7 +203,10 @@ export default function PricingSection({
         {/* Title Header */}
         <div className="text-center mb-8 md:mb-10">
           <Heading className="text-white text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            AI Phone Automation Pricing
+            AI Phone Automation{" "}
+            <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
+              Pricing
+            </span>
           </Heading>
           <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">
             Choose the perfect plan for your business needs. Scale effortlessly

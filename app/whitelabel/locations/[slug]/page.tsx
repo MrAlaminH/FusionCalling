@@ -151,7 +151,7 @@ export default function LocationDetailPage({
             <div className="text-center mb-12 md:mb-16">
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
                 Why {loc.stateName} agencies choose{" "}
-                <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+                <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                   Fusion Calling
                 </span>
               </h2>

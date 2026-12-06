@@ -42,7 +42,7 @@ export default function DashboardSection() {
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white text-center mb-4 text-balance">
             Every call, transcript, and booking in{" "}
-            <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+            <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
               one dashboard
             </span>
           </h2>

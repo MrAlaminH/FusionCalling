@@ -78,7 +78,10 @@ export default function FAQSection() {
                 <span className="font-bold text-2xl">FAQ</span>
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-white">
-                AI phone call FAQs
+                AI phone call{" "}
+                <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
+                  FAQs
+                </span>
               </h2>
             </div>
 

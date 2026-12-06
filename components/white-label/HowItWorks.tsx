@@ -51,7 +51,7 @@ export default function HowItWorks() {
         {/* Header */}
         <SectionHeader
           title="How to Launch Your White-Label AI Voice Agent Business"
-          highlight="White-Label Business"
+          highlight="White-Label AI Voice Agent Business"
           subtitle="From application to first sale in as little as one week: approval within 48 hours, your branded platform live within 24 hours of that. We handle the technology, you focus on growing your agency."
         />
 

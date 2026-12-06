@@ -56,7 +56,7 @@ export default function ComparisonTableSection() {
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white text-center mb-4 text-balance">
             AI call agents vs.{" "}
-            <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+            <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
               every alternative
             </span>
           </h2>

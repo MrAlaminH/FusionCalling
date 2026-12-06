@@ -20,7 +20,7 @@ export default function ProviderCrossLinks({
         <div className="text-center mb-10 md:mb-12">
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-4">
             Comparing providers?{" "}
-            <span className="text-brand">Explore every option</span>
+            <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">Explore every option</span>
           </h2>
           <p className="text-gray-400 text-base sm:text-lg">
             Fusion Calling is provider-agnostic — import agents from any of

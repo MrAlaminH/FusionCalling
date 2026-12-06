@@ -17,7 +17,10 @@ function renderTitle(title: string, highlight: string | undefined) {
   return (
     <>
       {title.slice(0, index)}
-      <span className="text-brand">{highlight}</span>
+      {/* Same two-tone recipe as the hero H1 — ink + brand gradient. */}
+      <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
+        {highlight}
+      </span>
       {title.slice(index + highlight.length)}
     </>
   );

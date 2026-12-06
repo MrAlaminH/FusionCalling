@@ -29,7 +29,7 @@ export default function Revenue() {
         <Reveal animation="animate-fade-in-up" className="text-center mb-12 sm:mb-16 md:mb-20">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 sm:mb-6">
             Calculate Your
-            <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+            <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
               {" "}
               Revenue Potential
             </span>

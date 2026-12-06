@@ -405,7 +405,7 @@ export default function Home() {
           <div className="text-center mb-10 sm:mb-12">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
               Schedule a
-              <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+              <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                 {" "}
                 Discovery
               </span>

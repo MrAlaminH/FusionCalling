@@ -66,7 +66,7 @@ export default function CallFlowSection() {
               </p>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 text-balance">
                 What an AI call agent does,{" "}
-                <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+                <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                   minute by minute
                 </span>
               </h2>

@@ -285,7 +285,7 @@ export default function AboutPage() {
                 </p>
                 <h2 className="text-3xl sm:text-4xl font-bold text-white text-balance">
                   Started with a{" "}
-                  <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+                  <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                     missed call
                   </span>
                 </h2>
@@ -349,7 +349,7 @@ export default function AboutPage() {
               </p>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white max-w-3xl text-balance">
                 One platform,{" "}
-                <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+                <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                   three ways to use it
                 </span>
               </h2>
@@ -456,7 +456,7 @@ export default function AboutPage() {
               </p>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white max-w-3xl text-balance">
                 Principles we{" "}
-                <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+                <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                   ship by
                 </span>
               </h2>
@@ -493,7 +493,7 @@ export default function AboutPage() {
               </p>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white max-w-3xl text-balance">
                 Serious about{" "}
-                <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+                <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                   security
                 </span>
               </h2>
@@ -551,7 +551,7 @@ export default function AboutPage() {
               </p>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white max-w-3xl text-balance">
                 About Fusion Calling,{" "}
-                <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+                <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                   answered
                 </span>
               </h2>
@@ -583,7 +583,7 @@ export default function AboutPage() {
             <Reveal>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 text-balance">
                 Ready to stop{" "}
-                <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+                <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                   missing calls?
                 </span>
               </h2>

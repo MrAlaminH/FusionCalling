@@ -64,7 +64,7 @@ export default function Pricing() {
         {/* Header */}
         <SectionHeader
           title="White-Label AI Voice Agent Pricing — From $99/mo"
-          highlight="Pricing Plans"
+          highlight="Pricing"
           subtitle="Every plan includes Vapi, Retell & ElevenLabs engines. Choose the tier that fits your agency's needs and scale up as you grow."
         />
 

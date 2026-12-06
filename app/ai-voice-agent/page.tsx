@@ -175,7 +175,7 @@ export default function AiVoiceAgentPage() {
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
               What Is an{" "}
-              <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+              <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                 AI Voice Agent
               </span>
               ?

@@ -11,7 +11,10 @@ export default function VoiceCarousel() {
       <div className="max-w-none mx-auto">
         <Reveal animation="animate-fade-in-up" className="text-center mb-10">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-            Try Our AI Voices
+            Try Our{" "}
+            <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
+              AI Voices
+            </span>
           </h2>
           <p className="text-gray-400">
             We offer voices in multiple languages, with different genders and

@@ -8,7 +8,10 @@ export default function Features() {
     <section className="w-full bg-black section-rhythm">
       <Reveal animation="animate-fade-in-up" className="flex flex-col items-center">
         <h2 className="text-white text-center font-bold text-3xl sm:text-4xl md:text-5xl mb-4">
-          AI Phone Call Features That Book Revenue
+          AI Phone Call Features That{" "}
+          <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
+            Book Revenue
+          </span>
         </h2>
         <p className="text-gray-400 text-center text-base sm:text-lg md:text-xl mb-10">
           Turn missed calls into revenue with <br /> AI phone call agents that

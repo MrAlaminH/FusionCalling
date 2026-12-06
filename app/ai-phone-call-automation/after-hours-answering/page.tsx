@@ -450,7 +450,7 @@ export default function AfterHoursAnsweringPage() {
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
               After-Hours Answering{" "}
-              <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+              <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                 That Never Sleeps
               </span>
             </h1>
@@ -973,7 +973,7 @@ export default function AfterHoursAnsweringPage() {
               />
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
                 Your next customer calls{" "}
-                <span className="bg-gradient-to-r from-brand to-brand-strong text-transparent bg-clip-text">
+                <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
                   after 5pm
                 </span>
               </h2>
