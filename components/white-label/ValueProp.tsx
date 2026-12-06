@@ -114,7 +114,7 @@ export default function ValueProp() {
                       <div className="font-display text-2xl md:text-3xl font-bold text-brand mb-1 tabular-nums">
                         {benefit.stat}
                       </div>
-                      <div className="font-body text-xs md:text-sm text-gray-500">
+                      <div className="font-mono text-[11px] md:text-xs font-medium text-gray-500 tracking-wide uppercase">
                         {benefit.statLabel}
                       </div>
                       {index === 0 && (
@@ -153,7 +153,7 @@ export default function ValueProp() {
                   <div className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-br from-brand to-brand-strong text-transparent bg-clip-text mb-1 tabular-nums">
                     {stat.value}
                   </div>
-                  <div className="font-body text-xs md:text-sm text-gray-500">
+                  <div className="font-mono text-[11px] md:text-xs font-medium text-gray-500 tracking-wide uppercase">
                     {stat.label}
                   </div>
                 </div>

@@ -211,7 +211,9 @@ export default function PricingSection({
           <Heading className="text-white text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
             AI Phone Automation{" "}
             <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
-              Pricing
+              <span className="font-accent italic font-normal text-[1.05em]">
+                Pricing
+              </span>
             </span>
           </Heading>
           <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">

@@ -49,7 +49,7 @@ function Transcript({ lines }: { lines: TranscriptLine[] }) {
           className="w-2 h-2 rounded-full bg-brand animate-pulse"
           aria-hidden="true"
         />
-        <span className="text-xs font-medium text-gray-400">
+        <span className="font-mono text-[11px] font-medium text-gray-400 tracking-wide uppercase">
           Live call transcript
         </span>
       </div>
@@ -64,7 +64,7 @@ function Transcript({ lines }: { lines: TranscriptLine[] }) {
             <p className="text-sm leading-relaxed">
               <span
                 className={cn(
-                  "font-semibold",
+                  "font-mono text-xs font-semibold",
                   line.speaker === "AI" ? "text-brand" : "text-gray-300",
                 )}
               >

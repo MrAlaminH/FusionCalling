@@ -51,7 +51,10 @@ export default function Component() {
             </span>
             <span className="block">AI Phone Call Agents{" "}</span>
             <span className="block bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
-              for Your Business
+              for{" "}
+              <span className="font-accent italic font-normal text-[1.05em]">
+                Your Business
+              </span>
             </span>
           </h1>
         </div>
@@ -96,7 +99,7 @@ export default function Component() {
               <div className="grid md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 p-3 sm:p-4 md:p-6 lg:p-8 relative z-50">
                 {/* Left Column */}
                 <div className="space-y-4 sm:space-y-6">
-                  <span className="inline-block bg-brand text-brand-foreground px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium">
+                  <span className="inline-block bg-brand text-brand-foreground px-3 sm:px-4 py-1 sm:py-1.5 rounded-full font-mono text-[11px] sm:text-xs font-medium tracking-wide uppercase">
                     Live demo
                   </span>
                   <div className="space-y-2 sm:space-y-4">
@@ -117,7 +120,7 @@ export default function Component() {
                           className="w-2 h-2 rounded-full bg-green-500 animate-pulse"
                           aria-hidden="true"
                         />
-                        <span className="text-xs sm:text-sm font-medium text-gray-300">
+                        <span className="font-mono text-[11px] sm:text-xs font-medium text-gray-300">
                           Inbound AI Agent{" "}
                           <span className="text-gray-500">· live 24/7</span>
                         </span>
@@ -125,7 +128,7 @@ export default function Component() {
                       <div className="flex items-center gap-2">
                         <a
                           href="tel:+14352921249"
-                          className="flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-black transition duration-200 hover:bg-brand-strong active:scale-[0.98]"
+                          className="flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-brand px-2 font-mono text-[13px] font-semibold text-black transition duration-200 hover:bg-brand-strong active:scale-[0.98] sm:px-4 sm:text-sm"
                         >
                           <PhoneCall className="h-4 w-4" aria-hidden="true" />
                           +1 (435) 292-1249
@@ -162,7 +165,7 @@ export default function Component() {
                           className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"
                           aria-hidden="true"
                         />
-                        <span className="text-[11px] font-medium text-gray-200">
+                        <span className="font-mono text-[11px] font-medium text-gray-200">
                           Live call
                         </span>
                         <span
@@ -183,7 +186,7 @@ export default function Component() {
                         <Reveal delay={0.15} duration={0.4}>
                           <div className="ml-auto max-w-[92%] rounded-lg rounded-br-sm border border-white/10 bg-zinc-900/80 px-2 py-1 backdrop-blur-sm sm:px-2.5 sm:py-1.5">
                             <p className="text-[11px] leading-snug text-gray-300 sm:text-xs">
-                              <span className="font-semibold text-gray-500">
+                              <span className="font-mono text-[10px] font-semibold text-gray-500">
                                 Caller ·{" "}
                               </span>
                               Hi, do you have anything open on Thursday?
@@ -193,7 +196,7 @@ export default function Component() {
                         <Reveal delay={0.3} duration={0.4}>
                           <div className="mr-auto max-w-[92%] rounded-lg rounded-bl-sm border border-brand/25 bg-brand/15 px-2 py-1 backdrop-blur-sm sm:px-2.5 sm:py-1.5">
                             <p className="text-[11px] leading-snug text-gray-100 sm:text-xs">
-                              <span className="font-semibold text-brand-light">
+                              <span className="font-mono text-[10px] font-semibold text-brand-light">
                                 AI ·{" "}
                               </span>
                               Yes, we have 9:30 or 11:15 with Dr. Patel.
@@ -203,7 +206,7 @@ export default function Component() {
                         <Reveal delay={0.45} duration={0.4}>
                           <div className="ml-auto max-w-[92%] rounded-lg rounded-br-sm border border-white/10 bg-zinc-900/80 px-2 py-1 backdrop-blur-sm sm:px-2.5 sm:py-1.5">
                             <p className="text-[11px] leading-snug text-gray-300 sm:text-xs">
-                              <span className="font-semibold text-gray-500">
+                              <span className="font-mono text-[10px] font-semibold text-gray-500">
                                 Caller ·{" "}
                               </span>
                               9:30 works for me.
@@ -213,7 +216,7 @@ export default function Component() {
                         <Reveal delay={0.6} duration={0.4}>
                           <div className="mr-auto max-w-[92%] rounded-lg rounded-bl-sm border border-brand/25 bg-brand/15 px-2 py-1 backdrop-blur-sm sm:px-2.5 sm:py-1.5">
                             <p className="text-[11px] leading-snug text-gray-100 sm:text-xs">
-                              <span className="font-semibold text-brand-light">
+                              <span className="font-mono text-[10px] font-semibold text-brand-light">
                                 AI ·{" "}
                               </span>
                               Perfect, you&apos;re booked. I&apos;ll text you

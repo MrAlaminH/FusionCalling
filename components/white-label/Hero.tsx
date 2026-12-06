@@ -81,7 +81,10 @@ export default function Hero() {
             White-Label AI Receptionist{" "}
             <br className="hidden sm:block" />
             <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong text-transparent bg-clip-text">
-              &amp; Voice AI Platform for Agencies
+              &amp; Voice AI Platform{" "}
+              <span className="font-accent italic font-normal text-[1.05em]">
+                for Agencies
+              </span>
             </span>
           </h1>
         </div>

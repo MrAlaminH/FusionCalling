@@ -168,7 +168,10 @@ export default function CompareHubPage() {
           <div className="text-center mb-16 md:mb-20 pt-4 md:pt-6 relative z-10">
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6 md:mb-8 leading-[1.1]">
               Voice AI Platform
-              <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong bg-clip-text text-transparent"> Alternatives</span>
+              <span className="bg-gradient-to-r from-brand-light via-brand to-brand-strong bg-clip-text text-transparent">
+                {" "}
+                <span className="font-accent italic font-normal text-[1.05em]">Alternatives</span>
+              </span>
             </h1>
             <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed px-4">
               Looking for a voice AI alternative? {comparisons.length}{" "}
