@@ -878,3 +878,29 @@ body {
 .theme-light img[src*="neeed-badge"] {
   mix-blend-mode: multiply;
 }
+/* Hover-state text utilities escape the class remap above: group-hover:*
+   compiles to different class names (.group:hover .group-hover\:x), so on
+   hover text falls back to Tailwind's raw palette — gray-300 and white paint
+   near-invisible on ivory cards (benefit/value-prop bodies, voice cards,
+   navbar dropdown items). These hover-state remaps mirror the resting ones;
+   0,3,0 beats Tailwind's 0,2,0 regardless of order. */
+.theme-light .group:hover .group-hover\:text-gray-300 {
+  color: #403e36;
+}
+.theme-light .group:hover .group-hover\:text-white,
+.theme-light .group:hover .group-hover\:text-white\/90 {
+  color: #141413;
+}
+/* Brand titles deepen on hover in light (orange-700 → orange-800), the
+   mirror of the dark theme's brightening — same treatment as
+   .hover\:text-brand above. */
+.theme-light .group:hover .group-hover\:text-brand,
+.theme-light .group:hover .group-hover\:text-brand-light {
+  color: #9a3412;
+}
+/* Exception: text over the whitelabel hero video card hovers over a dark
+   interior, so it must LIGHTEN — keep Tailwind's raw gray-300 there
+   (mirrors the .rounded-\[27px\] .text-white rule above; extra class wins). */
+.theme-light .rounded-\[27px\] .group:hover .group-hover\:text-gray-300 {
+  color: #d1d5db;
+}
