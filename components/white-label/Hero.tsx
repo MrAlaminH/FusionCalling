@@ -67,7 +67,12 @@ export default function Hero() {
           >
             <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 mr-1.5 sm:mr-2 text-brand" />
             <AnimatedShinyText className="text-white hover:text-white/90 font-body">
-              Start Your Voice Agency Today
+              {/* States the reseller model itself (brand ownership + 100%
+                  revenue keep — both canon on this page) instead of a generic
+                  call-to-action; H1 directly below already carries the
+                  "white-label" keywords, so the badge adds novel signals
+                  rather than repeating it. */}
+              Your Brand, Your Clients, 100% Revenue
               <span className="ml-1.5 sm:ml-2 group-hover:translate-x-1 transition-transform inline-block">
                 →
               </span>

@@ -35,7 +35,12 @@ export default function Component() {
           >
             <Sparkles className="w-3.5 h-3.5 mr-2 text-brand" />
             <span className="text-brand font-medium">
-              Manage Business Call Smartly
+              {/* Carries the Organization schema slogan verbatim (see the
+                  JSON-LD in app/layout.tsx) so crawlers and AI systems match
+                  the hero to the site entity — and it states the actual
+                  service, which the old line ("Manage Business Call
+                  Smartly") never did. */}
+              No Call Goes Unanswered — AI Agents 24/7
               <span className="ml-1.5 group-hover:translate-x-0.5 transition-transform inline-block">
                 →
               </span>
