@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
-import { SectionHeader } from "@/components/ui/section-header";
+import { SectionHeader, renderTitle } from "@/components/ui/section-header";
 import { secondaryButton } from "@/components/ui/button-styles";
 import { cn } from "@/lib/utils";
 import {
@@ -18,6 +18,7 @@ export default function Features() {
     {
       icon: Palette,
       title: "Full Brand Customization",
+      highlight: "Customization",
       description:
         "Make the platform unmistakably yours before your first demo. Upload your logo, apply your color palette across the interface, connect a custom domain like app.youragency.com, and send client invitations from branded email templates. Clients never see Fusion Calling anywhere in the product. Because the entire experience reads as your agency's software, you can price it as proprietary technology rather than a resold tool, which protects both your margins and your market positioning.",
       items: [
@@ -37,6 +38,7 @@ export default function Features() {
     {
       icon: LayoutDashboard,
       title: "White-label Dashboard",
+      highlight: "Dashboard",
       description:
         "Every client gets their own login under your brand, hosted on your domain. From inside, they manage their AI agents, monitor call analytics in real time, review transcripts and recordings, and track leads without emailing your team for updates. Granular permissions let you decide exactly what each client can see. The result is fewer status meetings, a self-serve experience clients value, and a professional product surface that supports higher monthly retainers.",
       items: [
@@ -56,6 +58,7 @@ export default function Features() {
     {
       icon: Settings,
       title: "Flexible Configuration",
+      highlight: "Configuration",
       description:
         "Adapt call behavior to each client's operation instead of forcing a generic script. Build custom call flows and conversation scripts, set routing and escalation rules for handoffs to human staff, and sync qualified leads into your client's CRM automatically. A simple appointment-booking line for a local clinic and a multi-step workflow for a multi-location brand both run on the same platform, so one tool covers your entire portfolio.",
       items: [
@@ -144,7 +147,7 @@ export default function Features() {
 
                     {/* Title - Slightly reduced for better balance */}
                     <h3 className="font-display text-2xl md:text-3xl font-bold text-white leading-tight">
-                      {feature.title}
+                      {renderTitle(feature.title, feature.highlight)}
                     </h3>
 
                     {/* Description - More concise */}

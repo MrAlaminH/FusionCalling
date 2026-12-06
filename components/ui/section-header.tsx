@@ -10,7 +10,7 @@ type SectionHeaderProps = {
   className?: string;
 };
 
-function renderTitle(title: string, highlight: string | undefined) {
+export function renderTitle(title: string, highlight: string | undefined) {
   if (!highlight) return title;
   const index = title.indexOf(highlight);
   if (index === -1) return title;
