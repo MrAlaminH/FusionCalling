@@ -76,7 +76,10 @@ export default function HowItWorks() {
                   {/* Step Number Badge */}
                   <div className="relative z-10 flex-shrink-0">
                     <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-brand to-brand-strong flex items-center justify-center shadow-premium">
-                      <span className="font-display text-2xl sm:text-3xl font-bold text-white">
+                      {/* Geist Pixel (single 500 weight — no synthetic bold):
+                          the launch sequence counts itself out, matching the
+                          pixel stat treatment on this page and the homepage. */}
+                      <span className="font-pixel text-2xl sm:text-3xl text-white">
                         {step.step}
                       </span>
                     </div>
