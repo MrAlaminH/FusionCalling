@@ -111,7 +111,9 @@ export default function ValueProp() {
 
                     {/* Stat highlight */}
                     <div className="pt-4 border-t border-gray-800/50 group-hover:border-brand/30 transition-colors duration-300">
-                      <div className="font-display text-2xl md:text-3xl font-bold text-brand mb-1 tabular-nums">
+                      {/* Geist Pixel (single 500 weight — no synthetic bold),
+                          matching the homepage stats treatment. */}
+                      <div className="font-pixel text-2xl md:text-3xl text-brand mb-1">
                         {benefit.stat}
                       </div>
                       <div className="font-mono text-[11px] md:text-xs font-medium text-gray-500 tracking-wide uppercase">
@@ -150,7 +152,7 @@ export default function ValueProp() {
                   key={idx}
                   className="text-center"
                 >
-                  <div className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-br from-brand to-brand-strong text-transparent bg-clip-text mb-1 tabular-nums">
+                  <div className="font-pixel text-2xl md:text-3xl bg-gradient-to-br from-brand to-brand-strong text-transparent bg-clip-text mb-1">
                     {stat.value}
                   </div>
                   <div className="font-mono text-[11px] md:text-xs font-medium text-gray-500 tracking-wide uppercase">
