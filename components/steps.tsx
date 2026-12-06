@@ -78,8 +78,12 @@ export default function HowItWorks() {
                   <div className="w-12 h-12 rounded-full bg-brand-strong flex items-center justify-center mr-4">
                     <step.icon className="w-6 h-6 text-black" />
                   </div>
+                  {/* Pixel numeral only — the word "Step" stays Geist.
+                      font-normal on the span: Pixel ships a single 500
+                      weight, synthetic bold would distort the grid. */}
                   <div className="text-2xl font-bold text-brand-strong">
-                    Step {step.number}
+                    Step{" "}
+                    <span className="font-pixel font-normal">{step.number}</span>
                   </div>
                 </div>
                 <h3 className="text-2xl font-semibold mb-3 text-white">
