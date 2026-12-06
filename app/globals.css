@@ -479,21 +479,26 @@ body {
    Scoped remap of the dark utility palette used by the homepage sections.
    Only applies inside a .theme-light wrapper (app/light/page.tsx); every
    dark page is untouched because no other route mounts the class.
+   Palette: warm "Claude cream" (values extracted from claude.com live CSS) —
+   page and cards share one ivory tone (#faf9f5), hairlines + shadows do the
+   separating, wells go ivory-medium (#f0eee6), ink is Claude's #141413.
+   Pure white is reserved for glass/popovers (navbars, floating pills).
    ponytail: this remaps the CURRENT utility palette, not a tokenized theme —
    any new dark utility added to homepage components needs a matching rule
    here. Upgrade path: move components to semantic tokens (bg-surface,
    text-ink) and delete this block. */
 .theme-light {
   color-scheme: light;
-  background: #fafafa;
-  color: #18181b;
+  background: #faf9f5;
+  color: #141413;
 }
-/* Surfaces: page base lightest, cards pop as white, insets sit darker. */
+/* Surfaces: page and cards share the ivory base (Claude's card == page
+   pattern); wells/insets step down to ivory-medium/dark. */
 .theme-light .bg-black {
-  background-color: #fafafa;
+  background-color: #faf9f5;
 }
 .theme-light .bg-zinc-950 {
-  background-color: #ffffff;
+  background-color: #faf9f5;
 }
 .theme-light .bg-zinc-950\/95 {
   background-color: rgb(255 255 255 / 0.95);
@@ -502,53 +507,54 @@ body {
   background-color: rgb(255 255 255 / 0.8);
 }
 .theme-light .bg-zinc-900 {
-  background-color: #ffffff;
+  background-color: #faf9f5;
 }
 .theme-light .bg-zinc-900\/80 {
   background-color: rgb(255 255 255 / 0.85);
 }
 .theme-light .bg-zinc-800 {
-  background-color: #f4f4f5;
+  background-color: #f0eee6;
 }
 .theme-light .bg-zinc-800\/80 {
-  background-color: rgb(244 244 245 / 0.8);
+  background-color: rgb(240 238 230 / 0.8);
 }
 .theme-light .bg-zinc-700 {
-  background-color: #e4e4e7;
+  background-color: #e8e6dc;
 }
 .theme-light .bg-zinc-700\/50 {
   background-color: rgb(0 0 0 / 0.1);
 }
-/* Ink: white → near-black, grays step down the zinc scale (AA on white). */
+/* Ink: white → warm near-black (Claude ink #141413); grays step down warm
+   tones tuned to the cream ramp (all AA on #faf9f5 / #f0eee6). */
 .theme-light .text-white {
-  color: #18181b;
+  color: #141413;
 }
 .theme-light .text-gray-100 {
-  color: #27272a;
+  color: #26251f;
 }
 .theme-light .text-gray-200 {
-  color: #3f3f46;
+  color: #403e36;
 }
 .theme-light .text-gray-300 {
-  color: #3f3f46;
+  color: #403e36;
 }
 .theme-light .text-gray-400 {
-  color: #52525b;
+  color: #57534a;
 }
 .theme-light .text-gray-500 {
-  color: #71717a;
+  color: #6e6a60;
 }
 .theme-light .text-gray-600 {
-  color: #a1a1aa;
+  color: #99958a;
 }
 .theme-light .text-zinc-400 {
-  color: #52525b;
+  color: #57534a;
 }
 .theme-light .text-zinc-500 {
-  color: #71717a;
+  color: #6e6a60;
 }
 .theme-light .text-zinc-600 {
-  color: #a1a1aa;
+  color: #99958a;
 }
 .theme-light .text-green-400,
 .theme-light .text-green-500 {
@@ -572,7 +578,7 @@ body {
 }
 .theme-light .group\/item:hover .group-hover\/item\:text-white,
 .theme-light .group:hover .group-hover\/item\:text-white {
-  color: #18181b;
+  color: #141413;
 }
 /* Borders / translucent fills: white-alpha → black-alpha. */
 .theme-light .border-white\/10 {
@@ -586,14 +592,11 @@ body {
 }
 .theme-light .border-zinc-700,
 .theme-light .border-gray-700 {
-  border-color: #d4d4d8;
+  border-color: #d1cfc5;
 }
 .theme-light .border-zinc-800,
 .theme-light .border-gray-800 {
-  border-color: #e4e4e7;
-}
-.theme-light .border-gray-700\/60 {
-  border-color: rgb(0 0 0 / 0.12);
+  border-color: #dedcd1;
 }
 .theme-light .bg-white\/5 {
   background-color: rgb(0 0 0 / 0.03);
@@ -630,47 +633,47 @@ body {
 }
 .theme-light .group:hover .group-focus-within\:text-white,
 .theme-light .group:focus-within .group-focus-within\:text-white {
-  color: #18181b;
+  color: #141413;
 }
 .theme-light .hover\:text-white:hover {
-  color: #18181b;
+  color: #141413;
 }
-/* Translucent black card fills → white glass (stats, dashboard, definition,
+/* Translucent black card fills → ivory glass (stats, dashboard, definition,
    transcript boxes, hero live-call pill). Their text flips to ink under this
    scope, so the fill must flip too. Gradient scrims over photos (from-black/60)
    stay dark — separate utilities. */
 .theme-light .bg-black\/40 {
-  background-color: rgb(255 255 255 / 0.6);
+  background-color: rgb(250 249 245 / 0.6);
 }
 .theme-light .bg-black\/50 {
-  background-color: rgb(255 255 255 / 0.65);
+  background-color: rgb(250 249 245 / 0.65);
 }
 .theme-light .bg-black\/60 {
-  background-color: rgb(255 255 255 / 0.7);
+  background-color: rgb(250 249 245 / 0.7);
 }
 /* Page-melt scrims: black→transparent becomes base→transparent so cards
    dissolve into the light page instead of a black void. Scrims that sit OVER
    photos (from-black/60 hover overlays) intentionally stay dark — they read
    correctly on both themes. */
 .theme-light .from-black {
-  --tw-gradient-from: #fafafa var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(250 250 250 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-from: #faf9f5 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(250 249 245 / 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 .theme-light .via-black\/90 {
-  --tw-gradient-via: rgb(250 250 250 / 0.9);
+  --tw-gradient-via: rgb(250 249 245 / 0.9);
   --tw-gradient-stops: var(--tw-gradient-from),
     var(--tw-gradient-via) var(--tw-gradient-via-position),
     var(--tw-gradient-to);
 }
-/* Testimonial cards (slate gradient) → white → slate-50. */
+/* Testimonial cards (slate gradient) → ivory → ivory-100. */
 .theme-light .from-\[\#0f172a\] {
-  --tw-gradient-from: #ffffff var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-from: #faf9f5 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(250 249 245 / 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 .theme-light .to-\[\#1e293b\] {
-  --tw-gradient-to: #f8fafc var(--tw-gradient-to-position);
+  --tw-gradient-to: #f5f4ed var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 /* Shadows: neutral premium set goes soft; orange shadow tints mute. */
@@ -719,6 +722,9 @@ body {
 .theme-light .shadow-brand\/40 {
   --tw-shadow-color: rgb(249 115 22 / 0.2);
 }
+.theme-light .shadow-brand\/50 {
+  --tw-shadow-color: rgb(249 115 22 / 0.24);
+}
 /* Glass: dark smoke → white frost. */
 .theme-light .glass {
   background: rgb(255 255 255 / 0.75);
@@ -729,11 +735,11 @@ body {
   border-color: rgb(0 0 0 / 0.06);
 }
 /* Hero demo card mounts its own `dark` class + dark:bg-neutral-900 interior —
-   flip it to white so the centerpiece reads as a light card with neon border.
-   Extra class beats Tailwind's `.dark\:bg-neutral-900:is(.dark *)` (0,2,0)
-   regardless of stylesheet order. */
+   flip it to the ivory base so the centerpiece reads as a light card with
+   neon border. Extra class beats Tailwind's `.dark\:bg-neutral-900:is(.dark *)`
+   (0,2,0) regardless of stylesheet order. */
 .theme-light .dark .dark\:bg-neutral-900 {
-  background-color: #ffffff;
+  background-color: #faf9f5;
 }
 /* Featured pricing card keeps its orange→ink gradient + white text (a
    standard light-mode pattern: one bold colored card). Re-whiten the ink
@@ -761,7 +767,7 @@ body {
   background: transparent;
 }
 .theme-light .calendar-wrapper .calendar-container {
-  background: #ffffff;
+  background: #faf9f5;
   border-color: rgb(0 0 0 / 0.1);
   box-shadow: 0 8px 30px rgb(0 0 0 / 0.08);
 }
@@ -777,20 +783,20 @@ body {
    see — target the element instead. Extra ancestor beats the variant's
    0,2,0 specificity regardless of order. */
 .theme-light .PhoneInput .PhoneInputInput {
-  background-color: #f4f4f5;
-  border-color: #d4d4d8;
-  color: #18181b;
+  background-color: #f0eee6;
+  border-color: #d1cfc5;
+  color: #141413;
 }
 /* ===== Whitelabel hub (/whitelabel/light) extras ===== */
 /* Alpha text on ink: keep the emphasis hierarchy. */
 .theme-light .text-white\/90 {
-  color: #3f3f46;
+  color: #403e36;
 }
 .theme-light .hover\:text-white\/90:hover {
-  color: #18181b;
+  color: #141413;
 }
 .theme-light .text-white\/70 {
-  color: #52525b;
+  color: #57534a;
 }
 .theme-light .text-brand-light\/80 {
   color: #c2410c;
@@ -801,20 +807,19 @@ body {
 .theme-light .text-brand-strong\/80 {
   color: #c2410c;
 }
-/* Navbar glass (bg-black/70) + mobile dropdown (bg-black/90) → white frost. */
+/* Navbar/floating glass (bg-black/70) → white frost. (A bg-black/90 rule
+   used to live here; deleted 2026-12-06 — zero in-scope consumers, the
+   Navbar actually uses bg-zinc-950/95.) */
 .theme-light .bg-black\/70 {
   background-color: rgb(255 255 255 / 0.75);
 }
-.theme-light .bg-black\/90 {
-  background-color: rgb(255 255 255 / 0.95);
-}
 .theme-light .bg-neutral-900 {
-  background-color: #ffffff;
+  background-color: #faf9f5;
 }
 /* Popular-plan card flips to light via the bg-black rule; its dark hover
    must become a light hover or the card would flash black with ink text. */
 .theme-light .hover\:bg-neutral-900:hover {
-  background-color: #e4e4e7;
+  background-color: #e8e6dc;
 }
 /* Hero background grid (SVG stroke) → faint ink lines. */
 .theme-light .stroke-white\/10 {
@@ -836,4 +841,21 @@ body {
    (verified by grep). */
 .theme-light .min-h-\[40vh\] .text-white {
   color: #ffffff;
+}
+/* ===== Clash fixes: whites the class remap can't reach ===== */
+/* Bare bg-white (pricing CTA — verified only in-scope consumer): stays an
+   elevated white control on ivory (Claude's secondary-button pattern);
+   only its cool gray hover warms up. */
+.theme-light .bg-white {
+  background-color: #ffffff;
+}
+.theme-light .hover\:bg-gray-100:hover {
+  background-color: #f5f4ed;
+}
+/* Footer "Featured on" strip: Twelve Tools + neeed badges are white SVG
+   chips — multiply drops their white boxes into the ivory footer, artwork
+   survives. (Shipyard badge is dark navy; left alone.) */
+.theme-light img[src*="badge0-white"],
+.theme-light img[src*="neeed-badge"] {
+  mix-blend-mode: multiply;
 }
