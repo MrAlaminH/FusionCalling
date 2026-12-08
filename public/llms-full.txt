@@ -346,7 +346,7 @@ An AI answering service is a voice agent that answers a business's inbound phone
 ## AI Calling | AI Glossary | Fusion Calling
 URL: https://www.fusioncalling.com/glossary/ai-calling
 
-AI calling is the use of artificial intelligence to place and answer phone calls without a human on the line. An AI calling system listens with speech recognition, decides what to say with a language model, and speaks with a synthesized voice, so it can book appointments, qualify leads, and handle routine conversations end to end. AI calling turns the phone channel — the highest-intent channel most businesses miss — into an always-on operation, which is why agencies package it as their flagship white-label offer. Related: AI Voice Agent, Conversational AI, Outbound Calls
+AI calling is the use of artificial intelligence to place and answer phone calls without a human on the line. An AI calling system listens with speech recognition, decides what to say with a language model, and speaks with a synthesized voice, so it can book appointments, qualify leads, and handle routine conversations end to end. AI calling turns the phone channel — the highest-intent channel most businesses miss — into an always-on operation, which is why agencies package it as their flagship white-label offer. Related: AI Voice Agent, Conversational AI, Outbound Calls FAQs: Q: Is AI calling legal? A: Yes, with rules. In the US, outbound marketing calls need consent and must respect do-not-call lists under the TCPA, and some states require disclosure or two-party consent for recording. Inbound AI answering is generally lower risk. Check the rules for your state before launching outbound campaigns. Q: Can AI make cold calls? A: Technically yes, but compliance is the hard part: consent, do-not-call screening, calling hours and AI disclosure. Most agencies start with inbound calls or warm follow-up, then add outbound once their consent process is solid.
 
 ---
 
@@ -395,7 +395,7 @@ Natural language processing (NLP) is the branch of AI focused on interpreting an
 ## Voice AI | AI Glossary | Fusion Calling
 URL: https://www.fusioncalling.com/glossary/voice-ai
 
-Voice AI is the umbrella term for artificial intelligence that understands and generates human speech. It covers speech-to-text, natural language understanding, large language models, and text-to-speech working together — in practice, powering voice agents that answer calls, hold real-time conversations, and complete tasks like bookings and lead qualification over the phone. Voice AI is the category term buyers actually search for; knowing what sits underneath it helps agencies explain the technology credibly and position their offer within it. Related: AI Voice Agent, Conversational AI, AI Receptionist
+Voice AI is the umbrella term for artificial intelligence that understands and generates human speech. It covers speech-to-text, natural language understanding, large language models, and text-to-speech working together — in practice, powering voice agents that answer calls, hold real-time conversations, and complete tasks like bookings and lead qualification over the phone. Voice AI is the category term buyers actually search for; knowing what sits underneath it helps agencies explain the technology credibly and position their offer within it. Related: AI Voice Agent, Conversational AI, AI Receptionist FAQs: Q: What is voice AI used for? A: Voice AI handles phone work that used to require a person: answering inbound calls, booking appointments, qualifying leads, taking messages, and running follow-up or outbound campaigns. Businesses use it for 24/7 receptionist coverage, and agencies resell it as a branded service. Q: Is voice AI the same as a voice assistant? A: Not quite. A voice assistant (Siri, Alexa) is a consumer product; voice AI is the underlying technology, and a voice agent is a business application of it that connects to your phone number, calendar and CRM to complete real tasks.
 
 ---
 
@@ -458,7 +458,7 @@ Barge-in is the ability of a voice agent to detect and respond when a caller int
 ## Full-Duplex Communication | AI Glossary | Fusion Calling
 URL: https://www.fusioncalling.com/glossary/full-duplex-communication
 
-Full-duplex communication means audio can be sent and received simultaneously, so both parties can speak and be heard at the same time. This enables natural interruptions during a call. Full-duplex is what allows barge-in and overlapping speech, making agent conversations feel genuinely interactive. Related: Barge-In, Turn-Taking, WebRTC
+Full-duplex communication means audio can be sent and received simultaneously, so both parties can speak and be heard at the same time. This enables natural interruptions during a call. Full-duplex is what allows barge-in and overlapping speech, making agent conversations feel genuinely interactive. Related: Barge-In, Turn-Taking, WebRTC FAQs: Q: Is full-duplex the same as barge-in? A: Related but different. Full-duplex means the agent can listen and speak at the same time; barge-in is the behavior that lets a caller interrupt mid-sentence, which full-duplex audio makes possible. Half-duplex systems force callers to wait for the agent to finish.
 
 ---
 
@@ -612,7 +612,7 @@ Outbound calls are calls placed by a business to customers or prospects, used fo
 ## Connect Rate | AI Glossary | Fusion Calling
 URL: https://www.fusioncalling.com/glossary/connect-rate
 
-Connect rate is the percentage of outbound call attempts that successfully reach a live person. It is a key metric for outbound campaign effectiveness. Improving connect rate directly increases the ROI of outbound calling, a measurable benefit agencies can promise. Related: Outbound Calls, Call Analytics, Call Routing
+Connect rate is the percentage of outbound call attempts that successfully reach a live person. It is a key metric for outbound campaign effectiveness. Improving connect rate directly increases the ROI of outbound calling, a measurable benefit agencies can promise. Related: Outbound Calls, Call Analytics, Call Routing FAQs: Q: What is a good connect rate for outbound calling? A: It depends on list quality, time of day, caller reputation and whether you use local presence numbers, so there is no universal number. Treat your own baseline as the benchmark: measure by list and time window, change one variable at a time, and watch connect rate alongside answer-to-appointment rate so you don't optimize for calls that go nowhere.
 
 ---
 
@@ -878,7 +878,7 @@ A knowledge base is a structured set of information a voice agent can reference 
 ## Retrieval-Augmented Generation | AI Glossary | Fusion Calling
 URL: https://www.fusioncalling.com/glossary/retrieval-augmented-generation
 
-Retrieval-Augmented Generation (RAG) is a technique where a language model pulls in relevant information from a knowledge base or documents before responding, improving accuracy and reducing hallucination. RAG lets agents give accurate, up-to-date, client-specific answers grounded in real information. Related: Knowledge Base, Large Language Model, Context
+Retrieval-Augmented Generation (RAG) is a technique where a language model pulls in relevant information from a knowledge base or documents before responding, improving accuracy and reducing hallucination. RAG lets agents give accurate, up-to-date, client-specific answers grounded in real information. Related: Knowledge Base, Large Language Model, Context FAQs: Q: Does RAG stop hallucinations? A: It reduces them, it doesn't eliminate them. RAG retrieves relevant documents at answer time and gives them to the model as context, so answers are grounded in your content instead of the model's memory. The model can still misread or overstate what it retrieved, so high-stakes answers should be verified.
 
 ---
 

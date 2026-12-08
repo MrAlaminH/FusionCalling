@@ -4,7 +4,6 @@ import { PAGE_UPDATED } from "@/lib/page-updated";
 import { glossaryTerms, slugifyTerm, GLOSSARY_LAST_UPDATED } from "@/lib/glossary";
 import { blogPosts } from "@/lib/blog-posts";
 import { whitelabelCaseStudies } from "@/lib/whitelabel-case-studies";
-import { whitelabelLocations } from "@/lib/whitelabel-locations";
 import { whitelabelProviders } from "@/lib/whitelabel-providers";
 import { authors } from "@/lib/authors";
 import { comparisons } from "@/lib/comparisons";
@@ -60,7 +59,6 @@ const STATIC_PATHS: string[] = [
 
 const GLOSSARY_PATHS = glossaryTerms.map((t) => `/glossary/${slugifyTerm(t.term)}`);
 const CASE_STUDY_PATHS = whitelabelCaseStudies.map((cs) => `/whitelabel/case-studies/${cs.slug}`);
-const LOCATION_PATHS = whitelabelLocations.map((loc) => `/whitelabel/locations/${loc.slug}`);
 const BLOG_PATHS = blogPosts.map((p) => `/blog/${p.slug}`);
 
 // Real, maintained editorial dates — never `new Date()`. A lastmod that
@@ -84,7 +82,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...STATIC_PATHS,
     ...GLOSSARY_PATHS,
     ...CASE_STUDY_PATHS,
-    ...LOCATION_PATHS,
     ...BLOG_PATHS,
   ];
 
@@ -128,7 +125,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
           path === "/glossary"
         ? 0.8
         : path.startsWith("/whitelabel/case-studies/") ||
-          path.startsWith("/whitelabel/locations/") ||
           path.startsWith("/alternative/") ||
           path.startsWith("/industries/") ||
           path.startsWith("/blog/")

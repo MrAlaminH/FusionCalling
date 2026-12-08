@@ -87,6 +87,18 @@ export const glossaryTerms: GlossaryTerm[] = [
       "AI calling turns the phone channel — the highest-intent channel most businesses miss — into an always-on operation, which is why agencies package it as their flagship white-label offer.",
     related: ["AI Voice Agent", "Conversational AI", "Outbound Calls"],
     platform: { label: "How an AI phone call receptionist works", href: "/ai-phone-call-receptionist" },
+    customFaqs: [
+      {
+        question: "Is AI calling legal?",
+        answer:
+          "Yes, with rules. In the US, outbound marketing calls need consent and must respect do-not-call lists under the TCPA, and some states require disclosure or two-party consent for recording. Inbound AI answering is generally lower risk. Check the rules for your state before launching outbound campaigns.",
+      },
+      {
+        question: "Can AI make cold calls?",
+        answer:
+          "Technically yes, but compliance is the hard part: consent, do-not-call screening, calling hours and AI disclosure. Most agencies start with inbound calls or warm follow-up, then add outbound once their consent process is solid.",
+      },
+    ],
   },
   {
     term: "AI Cold Calling",
@@ -167,6 +179,18 @@ export const glossaryTerms: GlossaryTerm[] = [
     whyItMatters:
       "Voice AI is the category term buyers actually search for; knowing what sits underneath it helps agencies explain the technology credibly and position their offer within it.",
     related: ["AI Voice Agent", "Conversational AI", "AI Receptionist"],
+    customFaqs: [
+      {
+        question: "What is voice AI used for?",
+        answer:
+          "Voice AI handles phone work that used to require a person: answering inbound calls, booking appointments, qualifying leads, taking messages, and running follow-up or outbound campaigns. Businesses use it for 24/7 receptionist coverage, and agencies resell it as a branded service.",
+      },
+      {
+        question: "Is voice AI the same as a voice assistant?",
+        answer:
+          "Not quite. A voice assistant (Siri, Alexa) is a consumer product; voice AI is the underlying technology, and a voice agent is a business application of it that connects to your phone number, calendar and CRM to complete real tasks.",
+      },
+    ],
   },
   {
     term: "Voice Bot",
@@ -266,6 +290,13 @@ export const glossaryTerms: GlossaryTerm[] = [
     whyItMatters:
       "Full-duplex is what allows barge-in and overlapping speech, making agent conversations feel genuinely interactive.",
     related: ["Barge-In", "Turn-Taking", "WebRTC"],
+    customFaqs: [
+      {
+        question: "Is full-duplex the same as barge-in?",
+        answer:
+          "Related but different. Full-duplex means the agent can listen and speak at the same time; barge-in is the behavior that lets a caller interrupt mid-sentence, which full-duplex audio makes possible. Half-duplex systems force callers to wait for the agent to finish.",
+      },
+    ],
   },
   {
     term: "Endpointing",
@@ -498,6 +529,13 @@ export const glossaryTerms: GlossaryTerm[] = [
     whyItMatters:
       "Improving connect rate directly increases the ROI of outbound calling, a measurable benefit agencies can promise.",
     related: ["Outbound Calls", "Call Analytics", "Call Routing"],
+    customFaqs: [
+      {
+        question: "What is a good connect rate for outbound calling?",
+        answer:
+          "It depends on list quality, time of day, caller reputation and whether you use local presence numbers, so there is no universal number. Treat your own baseline as the benchmark: measure by list and time window, change one variable at a time, and watch connect rate alongside answer-to-appointment rate so you don't optimize for calls that go nowhere.",
+      },
+    ],
   },
   {
     term: "Call Routing",
@@ -898,6 +936,13 @@ export const glossaryTerms: GlossaryTerm[] = [
     whyItMatters:
       "RAG lets agents give accurate, up-to-date, client-specific answers grounded in real information.",
     related: ["Knowledge Base", "Large Language Model", "Context"],
+    customFaqs: [
+      {
+        question: "Does RAG stop hallucinations?",
+        answer:
+          "It reduces them, it doesn't eliminate them. RAG retrieves relevant documents at answer time and gives them to the model as context, so answers are grounded in your content instead of the model's memory. The model can still misread or overstate what it retrieved, so high-stakes answers should be verified.",
+      },
+    ],
   },
   {
     term: "Hallucination",

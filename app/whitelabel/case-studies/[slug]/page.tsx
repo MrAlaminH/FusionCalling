@@ -210,11 +210,10 @@ export default function CaseStudyDetailPage({
                       — agencies in {relatedLocation.stateName} can start from
                       the{" "}
                       <Link
-                        href={`/whitelabel/locations/${relatedLocation.slug}`}
+                        href="/whitelabel/locations"
                         className="text-brand-light hover:text-brand underline underline-offset-4 transition-colors"
                       >
-                        white-label AI voice in {relatedLocation.stateName}{" "}
-                        page
+                        white-label AI voice locations page
                       </Link>
                     </>
                   ) : (

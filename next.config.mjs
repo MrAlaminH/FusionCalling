@@ -155,6 +155,14 @@ const nextConfig = {
       // also matched the lowercase canonical URLs and produced an infinite
       // 308 loop (live on production from Sep 2026 until removed). GSC
       // impressions on capitalized variants resolve harmlessly via 404.
+      // Location pages consolidated into one hub (2026-12): the 20 templated
+      // city/state pages sat in "Discovered/Crawled - currently not indexed".
+      // One strong hub instead; permanent redirects preserve any signals.
+      {
+        source: "/whitelabel/locations/:slug",
+        destination: "/whitelabel/locations",
+        permanent: true,
+      },
       // Host canonicalization: serve one canonical host (www) so we never
       // split ranking signals across apex/www if platform config drifts.
       // Machine-readable discovery files are exempt: they carry no ranking

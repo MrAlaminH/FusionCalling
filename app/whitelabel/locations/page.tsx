@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import WhiteLabelNavbar from "@/components/white-label-navbar";
 import CTA from "@/components/white-label/CTA";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
 import { whitelabelLocations } from "@/lib/whitelabel-locations";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
-import { buildOpenGraph, itemListSchema } from "@/lib/seo";
+import { buildOpenGraph } from "@/lib/seo";
 import { truncateAtWord } from "@/lib/utils";
 
 const title = "White-Label AI Voice Agents by US State";
 const description =
-  "White-label AI voice agents for agencies in 10 states including California, Texas, Florida & New York. Resell Vapi, Retell & ElevenLabs under your brand.";
+  "White-label AI voice agents for agencies across the US: 20 states and metros with local industry and compliance notes. Resell Vapi, Retell & ElevenLabs under your brand.";
 
 export const metadata: Metadata = {
   title,
@@ -69,19 +68,10 @@ export default function WhitelabelLocationsHub() {
         name: title,
         description,
         mainEntity: whitelabelLocations.map((loc) => ({
-          "@type": "WebPage",
-          name: loc.metaTitle,
-          url: `${SITE_URL}/whitelabel/locations/${loc.slug}`,
+          "@type": "AdministrativeArea",
+          name: loc.stateName,
         })),
       },
-      itemListSchema(
-        whitelabelLocations.map((loc) => ({
-          name: loc.metaTitle,
-          path: `/whitelabel/locations/${loc.slug}`,
-        })),
-        `${SITE_URL}/whitelabel/locations#itemlist`,
-        "White-label AI voice agents by US state",
-      ),
     ],
   };
 
@@ -108,8 +98,8 @@ export default function WhitelabelLocationsHub() {
             </h1>
             <p className="mt-6 max-w-3xl mx-auto text-base sm:text-lg md:text-xl text-gray-400 leading-relaxed">
               Resell AI voice agents under your own brand — no matter where your
-              clients are. Each state page includes local industry insights,
-              compliance guidance, and market-specific strategies.
+              clients are. Open a state below for local industry insights,
+              compliance notes, and market-specific strategies.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
               <a href="#cta" className={primaryButton}>
@@ -130,16 +120,16 @@ export default function WhitelabelLocationsHub() {
                 States &amp; Metro Areas
               </h2>
               <p className="text-gray-400 text-base sm:text-lg max-w-3xl mx-auto">
-                We&apos;re expanding nationwide. Click a state or metro for
+                We&apos;re expanding nationwide. Open a state or metro for
                 localized partner information, industry insights, and
                 compliance guidance.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {whitelabelLocations.map((loc) => (
-                <Link
+                <a
                   key={loc.slug}
-                  href={`/whitelabel/locations/${loc.slug}`}
+                  href={`#state-${loc.slug}`}
                   className="group glass-light rounded-2xl p-5 sm:p-6 border border-brand/20 hover:border-brand/40 transition-premium"
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -168,7 +158,60 @@ export default function WhitelabelLocationsHub() {
                       </span>
                     )}
                   </div>
-                </Link>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* State notes: the per-state detail lives here now that the
+            individual city/state pages redirect to this hub. */}
+        <section id="state-notes" className="w-full bg-black section-spacing">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 text-center">
+              State-by-State Notes
+            </h2>
+            <p className="text-gray-400 text-base sm:text-lg text-center mb-10">
+              Industry mix, compliance considerations, and partner questions for
+              each region we cover.
+            </p>
+            <div className="space-y-3">
+              {whitelabelLocations.map((loc) => (
+                <details
+                  key={loc.slug}
+                  id={`state-${loc.slug}`}
+                  className="group glass-light rounded-2xl border border-brand/20 p-5 sm:p-6 scroll-mt-24"
+                >
+                  <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
+                    <span className="font-display text-lg font-bold text-white">
+                      {loc.stateName}{" "}
+                      <span className="text-xs font-mono text-gray-400">
+                        {loc.abbreviation}
+                      </span>
+                    </span>
+                    <span className="text-xs text-brand-light group-open:hidden">
+                      Open
+                    </span>
+                  </summary>
+                  <div className="mt-4 space-y-4 text-sm leading-relaxed text-gray-300">
+                    {loc.features.map((feature) => (
+                      <div key={feature.title}>
+                        <h3 className="font-semibold text-white">
+                          {feature.title}
+                        </h3>
+                        <p>{feature.description}</p>
+                      </div>
+                    ))}
+                    {loc.faqs.slice(0, 2).map((faq) => (
+                      <div key={faq.question}>
+                        <h3 className="font-semibold text-white">
+                          {faq.question}
+                        </h3>
+                        <p>{faq.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </details>
               ))}
             </div>
           </div>
