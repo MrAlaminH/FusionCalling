@@ -691,6 +691,10 @@ export default function AiPhoneCallReceptionistPage() {
               >
                 AI answering service guide
               </Link>
+              . For the category overview, read the{" "}
+              <Link href="/ai-receptionist" className="text-brand hover:underline">
+                AI receptionist guide
+              </Link>
               .
             </p>
           </div>

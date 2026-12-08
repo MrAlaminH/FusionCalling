@@ -18,7 +18,7 @@ import {
 } from "@/lib/whitelabel-compare";
 import { truncateAtWord } from "@/lib/utils";
 
-const title = "White-Label AI Voice Platforms Compared";
+const title = "Best White-Label Voice AI Platforms (2027)";
 const description = `Compare white-label AI voice platforms side-by-side: pricing, sub-accounts, features & multi-provider import for Vapi, Retell & ElevenLabs. From $${WHOLESALE_STARTER.price}/mo.`;
 
 // Single source of truth: the FAQPage schema and the visible FAQ list must

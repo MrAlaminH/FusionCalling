@@ -823,6 +823,10 @@ export default function AiAnsweringServicePage() {
                 >
                   AI phone call automation
                 </Link>
+                . For the broader category, see the{" "}
+                <Link href="/ai-receptionist" className="text-brand hover:underline">
+                  AI receptionist guide
+                </Link>
                 .
               </p>
             </Reveal>
