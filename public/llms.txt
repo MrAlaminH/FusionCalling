@@ -50,7 +50,7 @@ The platform integrates with leading voice-AI providers. Agencies can bring exis
 
 ## Blog (how-to guides & comparisons)
 
-- [How to Start a Voice AI Agency in 2026](https://www.fusioncalling.com/blog/how-to-start-a-voice-ai-agency): Learn how to start an AI voice agency with a white-label platform. Keep 100% of client revenue, launch in 24 hours, and scale with Vapi, Retell & ElevenLabs.
+- [How to Start an AI Receptionist Agency (2027)](https://www.fusioncalling.com/blog/how-to-start-a-voice-ai-agency): Learn how to start an AI receptionist agency with a white-label platform: what it costs, how to price clients, and how to keep 100% of client revenue.
 - [GoHighLevel Alternative for Voice AI (2026)](https://www.fusioncalling.com/blog/gohighlevel-alternative-for-voice-ai): Fusion Calling bundles AI voice agents with a built-in CRM for voice-first agencies — no GoHighLevel subscription needed to run a voice AI agency.
 - [Vapi vs Retell vs ElevenLabs: Which Wins?](https://www.fusioncalling.com/blog/vapi-vs-retell-vs-elevenlabs): A fair, neutral comparison of the three leading voice AI providers, and why you don't have to pick just one when you use Fusion Calling's multi-provider layer.
 - [AI Voice Agents for Small Business (2026)](https://www.fusioncalling.com/blog/ai-voice-agents-for-small-business): How restaurants and small businesses use AI voice agents to answer every call, book appointments, and stay open 24/7 — plus the ROI math for a first client.

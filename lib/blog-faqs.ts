@@ -212,6 +212,10 @@ export const blogFaqs: Record<string, BlogFaq[]> = {
   ],
   "how-to-start-a-voice-ai-agency": [
     {
+      "question": "How do I start an AI receptionist agency?",
+      "answer": "Start with a niche and a white-label platform instead of building your own telephony stack. Pick a vertical you can reach (dental, home services, real estate, legal), sign 2-3 pilot clients on a monthly plan, and use a platform like Fusion Calling that gives you branded client portals, sub-accounts and Stripe rebilling from $99/month. The 8 steps below cover pricing, demos, and your first 90 days."
+    },
+    {
       "question": "Do I need to know how to code to start a voice AI agency?",
       "answer": "No. With a white-label platform like Fusion Calling, you get no-code agent building plus done-with-you onboarding. You can launch a fully branded voice AI agency without writing a single line of code."
     },

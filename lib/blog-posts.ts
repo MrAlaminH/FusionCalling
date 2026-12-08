@@ -29,12 +29,12 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-start-a-voice-ai-agency",
-    title: "How to Start a Voice AI Agency in 2026: A Step-by-Step Guide",
-    metaTitle: "How to Start a Voice AI Agency in 2026",
+    title: "How to Start an AI Receptionist Agency in 2027: 8-Step Guide",
+    metaTitle: "How to Start an AI Receptionist Agency (2027)",
     description:
-      "Learn how to start an AI voice agency with a white-label platform. Keep 100% of client revenue, launch in 24 hours, and scale with Vapi, Retell & ElevenLabs.",
+      "Learn how to start an AI receptionist agency with a white-label platform: what it costs, how to price clients, and how to keep 100% of client revenue.",
     date: "2025-02-13",
-    updated: "2026-09-19",
+    updated: "2026-12-08",
     category: "Agency Growth",
     readTime: "9 min read",
     image: "/blog/blog1.webp",
