@@ -183,6 +183,24 @@ export default function WhiteLabelPage() {
             >
               White-label onboarding guide
             </Link>
+            <Link
+              href="/blog/how-to-start-a-voice-ai-agency"
+              className="text-gray-400 hover:text-brand underline-offset-4 hover:underline transition-colors"
+            >
+              How to start a voice AI agency
+            </Link>
+            <Link
+              href="/blog/ai-receptionist-cost"
+              className="text-gray-400 hover:text-brand underline-offset-4 hover:underline transition-colors"
+            >
+              AI receptionist cost breakdown
+            </Link>
+            <Link
+              href="/alternative"
+              className="text-gray-400 hover:text-brand underline-offset-4 hover:underline transition-colors"
+            >
+              White-label platform comparisons
+            </Link>
           </div>
         </div>
       </section>

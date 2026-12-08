@@ -119,4 +119,14 @@ export const whitelabelFaqs: WhitelabelFaq[] = [
     answer:
       "Real-time phone agent white-label platforms let an agency resell live conversational voice agents under its own brand: the agent listens and responds during the call with sub-second turn-taking, and the platform supplies the branding, client sub-accounts, billing, and dashboards behind it. Fusion Calling runs Vapi, Retell AI, and ElevenLabs agents this way from $99/month for 6 sub-accounts, with a 24-hour guided launch on your own domain.",
   },
+  {
+    question: "How do I start an AI receptionist agency?",
+    answer:
+      "Pick a niche you understand (dental, home services, real estate, law), choose a white-label platform instead of building telephony and LLM infrastructure yourself, and sign your first 2-3 clients on a simple monthly plan. With Fusion Calling you pay wholesale from $99/month for 6 sub-accounts, set your own client price, and keep 100% of the margin; branding, telephony, dashboards, and Stripe rebilling are handled for you. Our step-by-step guide, \"How to Start a Voice AI Agency\", covers the launch sequence in detail.",
+  },
+  {
+    question: "Is reselling AI receptionists profitable?",
+    answer:
+      "The margin is the model. A typical agency packages an AI receptionist at $197-$497/month per client while paying a wholesale platform rate, so a handful of clients can cover the subscription and each additional client is mostly margin. Fusion Calling starts at $99/month for 6 sub-accounts and you keep 100% of what you charge clients. Profitability then depends on acquisition cost and churn, not on the software fee.",
+  },
 ];

@@ -7,7 +7,7 @@ import { buildOpenGraph } from "@/lib/seo";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 import { aiVoiceAgentFaqs as faqs } from "@/lib/page-faqs";
 
-const title = "AI Voice Agent: 2026 Guide";
+const title = "AI Voice Agent: 2027 Guide";
 const description =
   "What is an AI voice agent? How speech recognition, language models, and voice synthesis hold real phone conversations — plus uses and pricing from $149/mo.";
 

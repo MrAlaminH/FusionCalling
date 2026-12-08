@@ -9,7 +9,9 @@ import { LAUNCH, PROVIDERS, WHOLESALE_STARTER } from "@/lib/product-facts";
 import { primaryButton } from "@/components/ui/button-styles";
 import PostFaq from "@/components/blog/PostFaq";
 
-const title = `Vapi Alternatives: Bland, Retell, Synthflow, Famulor`;
+// Trimmed to 4 brands: the previous title rendered 598px in SERPs and was
+// flagged as truncating. Names still follow 90-day GSC impressions.
+const title = `Vapi Alternatives: Bland, Retell, Synthflow`;
 // Alternatives-first framing — GSC queries hitting this hub are "vapi
 // alternative", "bland ai alternative", "synthflow alternative" etc., and
 // /whitelabel/compare owns the feature-matrix framing. Title leads with the
@@ -44,6 +46,10 @@ const alternativeFaqs = [
   {
     question: "What is the best alternative to Vapi for outbound voice AI?",
     answer: "For engineers building custom agents, Vapi itself is a strong engine. But if you want outbound AI calling as a product you resell — without building infrastructure — Fusion Calling runs Vapi, Retell, and ElevenLabs outbound campaigns in one white-label dashboard from $99/month with 6 client sub-accounts, Stripe rebilling, and a 24-hour guided launch once approved. The guides below compare each side by side.",
+  },
+  {
+    question: "What is the best Vapi alternative for enterprise voice agents?",
+    answer: "For enterprise deployments the deciding factors are engine choice, account structure, and control of the stack. Fusion Calling runs Vapi, Retell AI, and ElevenLabs agents in one white-label dashboard with client sub-accounts, Stripe rebilling, and a guided launch, so a team can match each workload to the engine that handles it best instead of standardizing on one. Teams that want to own the orchestration layer themselves often stay on Vapi directly with BYO model keys. Compare per-minute economics, compliance requirements, and support terms before choosing.",
   },
   {
     question: "Which AI calling platforms work for healthcare workflows like prior authorization?",
@@ -334,7 +340,7 @@ export default function CompareHubPage() {
                         </div>
                         <div className="flex items-center gap-2">
                           <div className="w-2 h-2 rounded-full bg-brand" />
-                          <span className="text-xs text-gray-400">2026 Updated</span>
+                          <span className="text-xs text-gray-400">2027 Updated</span>
                         </div>
                       </div>
 

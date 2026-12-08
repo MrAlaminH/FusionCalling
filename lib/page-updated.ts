@@ -10,7 +10,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/ai-receptionist-for-small-business": "2026-10-28",
   "/ai-phone-call-automation/after-hours-answering": "2026-09-24",
   // 2026-10-06 GSC-driven content upgrades (list-intent sections, retargets)
-  "/alternative": "2026-11-11",
+  "/alternative": "2026-12-08",
   "/alternative/chatdash": "2026-10-06",
   "/alternative/vapify": "2026-10-06",
   "/alternative/voicerr": "2026-10-06",

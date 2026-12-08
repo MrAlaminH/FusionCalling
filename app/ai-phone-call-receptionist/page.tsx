@@ -13,7 +13,7 @@ import { buildOpenGraph } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import { PAGE_UPDATED } from "@/lib/page-updated";
 
-const title = "AI Phone Call Receptionist: 2026 Guide";
+const title = "AI Phone Call Receptionist: 2027 Guide";
 const description =
   "See how an AI phone call receptionist answers, books, and routes business calls 24/7 — plus how it compares to IVR menus, answering services, and a human hire.";
 

@@ -41,7 +41,9 @@ import { buildOpenGraph } from "@/lib/seo";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 import { DIRECT_PLANS, type DirectPlan } from "@/lib/product-facts";
 
-const title = "AI Phone Answering Service: 2026 Buyer's Guide";
+// Kept under ~52 chars so the root "| Fusion Calling" template doesn't
+// truncate it in SERPs (crawl flagged the previous title at 582px).
+const title = "AI Phone Answering Service: 2027 Guide";
 // Buyer's-guide angle — leads with the switch-from-legacy-service flow (this
 // page's differentiator vs /ai-receptionist) while the title keeps the exact
 // "ai phone answering service" query phrase.
