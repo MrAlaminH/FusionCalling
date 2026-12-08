@@ -49,6 +49,10 @@ const alternativeFaqs = [
     question: "Which AI calling platforms work for healthcare workflows like prior authorization?",
     answer: "Prior-authorization calls are high-volume, repetitive outbound work — well-suited to AI agents. Compare platforms on healthcare workflow support, CRM integration, consent and recording compliance, and per-call economics. Fusion Calling supports consent-aware outbound campaigns with CRM logging from $149/month, and agencies serving clinics typically white-label it at their own pricing. Verify PHI/HIPAA handling requirements with any vendor before deploying.",
   },
+  {
+    question: "What are the best alternatives to Vapi, Bland AI, and Synthflow?",
+    answer: `It depends on what you are replacing. Vapi, Bland AI, and Synthflow are voice-agent engines; if you want the same agents resold as a product, Fusion Calling runs Vapi, Retell AI, and ElevenLabs agents in one white-label dashboard from $99/month with 6 client sub-accounts, Stripe rebilling, and a ${LAUNCH.guided} guided launch. If you only need a single proprietary engine, compare latency, per-minute pricing, and support on the individual pages below before switching.`,
+  },
 ];
 // Vertical feature-matrix rows — same layout as /whitelabel/compare: feature
 // rows down the side, platform columns across, Fusion highlighted first.

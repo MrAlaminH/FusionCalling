@@ -368,6 +368,13 @@ export const glossaryTerms: GlossaryTerm[] = [
     whyItMatters:
       "Telephony is the bridge between AI software and the real phone network; reliability here determines whether calls connect and stay connected.",
     related: ["PSTN", "SIP", "VoIP", "Twilio"],
+    customFaqs: [
+      {
+        question: "What is telephony as a service?",
+        answer:
+          "Telephony as a service delivers phone infrastructure from the cloud: numbers, call routing, voicemail, and APIs for making and receiving calls, billed monthly instead of owning a PBX or signing carrier contracts. For voice AI it means you rent the phone layer and concentrate on the agents and workflows running on top of it.",
+      },
+    ],
   },
   {
     term: "VoIP",
@@ -404,6 +411,18 @@ export const glossaryTerms: GlossaryTerm[] = [
     whyItMatters:
       "WebRTC lets agencies embed voice agents directly into websites for instant, browser-based calling without plugins.",
     related: ["VoIP", "Full-Duplex Communication", "Telephony"],
+    customFaqs: [
+      {
+        question: "What is WebRTC used for?",
+        answer:
+          "WebRTC is used wherever a browser or app needs live audio or video without a plugin: click-to-call buttons and voice-agent widgets on websites, contact-center agent softphones, telemedicine visits, and browser-to-phone calling bridged into the telephone network. For voice AI its main job is getting a caller's audio to the agent in real time with low latency.",
+      },
+      {
+        question: "Do I need a WebRTC consultant?",
+        answer:
+          "Only if you are building the media stack yourself: custom signaling, SIP interoperability, session border controllers, or scaling to thousands of concurrent calls. If you are deploying an AI receptionist or reselling voice agents, a managed platform already runs WebRTC under the hood, so there is no custom build to staff or maintain.",
+      },
+    ],
   },
   {
     term: "Twilio",
@@ -422,6 +441,18 @@ export const glossaryTerms: GlossaryTerm[] = [
     whyItMatters:
       "DTMF lets callers input information like menu choices or account numbers via keypad alongside voice.",
     related: ["Interactive Voice Response", "Telephony"],
+    customFaqs: [
+      {
+        question: "What is DTMF masking?",
+        answer:
+          "DTMF masking hides the tones a caller enters on a keypad from recordings: the IVR or payment system still receives the digits, but the stored audio holds a placeholder instead of the tones, so card numbers and other sensitive input never land in recorded files. It is a standard control for payment capture over the phone.",
+      },
+      {
+        question: "Do AI voice agents support DTMF?",
+        answer:
+          "Yes. A voice agent can send and receive DTMF alongside speech, which lets it hand a caller to a legacy keypad menu, collect an account number, or transfer to an IVR that still expects tones. Ask whether the platform exposes DTMF as an in-call action rather than only a fallback menu.",
+      },
+    ],
   },
   {
     term: "Interactive Voice Response",
@@ -782,6 +813,13 @@ export const glossaryTerms: GlossaryTerm[] = [
     whyItMatters:
       "Analytics are how agencies prove ROI and optimize agent performance for their clients.",
     related: ["Transcription", "Sentiment Analysis", "ROI Tracking"],
+    customFaqs: [
+      {
+        question: "What is the difference between call analytics and call tracking?",
+        answer:
+          "Call tracking answers where a call came from: which campaign, keyword, ad, or page drove it, usually by matching the dialed number to a marketing source. Call analytics answers what happened on the call: duration, outcome, sentiment, intent, transcript, and whether it booked. Tracking attributes the lead; analytics judges the conversation, and mature programs run both together.",
+      },
+    ],
   },
   {
     term: "ROI Tracking",
@@ -820,6 +858,18 @@ export const glossaryTerms: GlossaryTerm[] = [
       "Multi-provider support, including Retell, lets agencies match each client to the best engine.",
     related: ["Vapi", "ElevenLabs", "White-Label"],
     platform: { label: "See the Retell AI white-label program", href: "/whitelabel/retell" },
+    customFaqs: [
+      {
+        question: "What is Retell AI?",
+        answer:
+          "Retell AI is a developer-friendly voice agent platform: you build conversational agents in its API and dashboard, choose speech-recognition, language-model, and text-to-speech components, and deploy them over telephony. It is the engine rather than a business product by itself, so agencies that want to sell under their own brand usually add a white-label layer on top.",
+      },
+      {
+        question: "Can you white-label Retell AI?",
+        answer:
+          "Yes. Fusion Calling imports existing Retell agents and resells them under your brand, on your domain, with client sub-accounts and Stripe rebilling from $99/month for 6 sub-accounts. You keep 100% of what you charge clients, and the same dashboard can run Vapi and ElevenLabs agents alongside Retell ones.",
+      },
+    ],
   },
   {
     term: "GoHighLevel",

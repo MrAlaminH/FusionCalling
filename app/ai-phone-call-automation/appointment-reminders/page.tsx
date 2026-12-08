@@ -78,6 +78,11 @@ const industryLinks = [
 
 const faqs = [
   {
+    question: "What are automated appointment reminder calls?",
+    answer:
+      "Automated appointment reminder calls are outbound phone calls an AI agent places before a scheduled visit to confirm it, answer questions, and reschedule or cancel on the spot. Unlike a one-way robocall, the agent holds a two-way conversation, updates your calendar and CRM, and texts a confirmation afterward.",
+  },
+  {
     question: "Do automated reminder calls reduce no-shows?",
     answer:
       "Yes. Businesses consistently report meaningfully fewer no-shows after automated reminder calls — the size of the reduction varies by industry — because a live, conversational call is harder to ignore than a text. The AI confirms the appointment, offers to reschedule on the spot, and updates your calendar, so empty slots get refilled instead of lost.",

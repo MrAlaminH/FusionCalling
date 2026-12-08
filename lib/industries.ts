@@ -1141,6 +1141,11 @@ export const industries: Industry[] = [
         answer:
           "Yes. White-label partners deploy a branded AI agent for each retail client, set their own pricing, and keep 100% of the revenue.",
       },
+      {
+        question: "Is there an AI receptionist for ecommerce?",
+        answer:
+          "Yes. Fusion Calling's AI receptionist for ecommerce answers order-status, returns, and product questions from your store data, books appointments, and runs cart-recovery calls that text a one-tap checkout link. Plans start at $149/month with 500 included minutes, and agencies can white-label it for retail clients from $99/month.",
+      },
     ],
   },
   {
@@ -1437,6 +1442,11 @@ export const industries: Industry[] = [
         answer:
           "Yes. White-label partners deploy a branded AI agent for each venue, set their own pricing, and keep 100% of the revenue.",
       },
+      {
+        question: "Is there an AI receptionist for restaurants?",
+        answer:
+          "Yes. Fusion Calling's AI receptionist for restaurants answers every call in two rings, books tables into OpenTable, Resy, or Tock, takes takeout and catering orders into Toast, Square, or Clover, and answers hours, menu, and allergen questions around the clock. Plans start at $149/month with 500 included minutes, and agencies can white-label it for hospitality clients from $99/month.",
+      },
     ],
   },
   {
@@ -1661,6 +1671,11 @@ export const industries: Industry[] = [
         question: "Can I sell this to salon and spa clients under my brand?",
         answer:
           "Yes. White-label partners deploy a fully branded AI receptionist per venue, set their own pricing, and keep 100% of client revenue.",
+      },
+      {
+        question: "Is there an AI receptionist for salons?",
+        answer:
+          "Yes. Fusion Calling's AI receptionist for salons and beauty businesses books, reschedules, and confirms appointments, handles service-menu and pricing questions, takes deposits, and backfills cancellations from the waitlist for hair salons, nail studios, and med spas alike. Plans start at $149/month per location, and agencies can white-label it from $99/month.",
       },
     ],
   },

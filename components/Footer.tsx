@@ -54,7 +54,8 @@ const footerGroups: FooterGroup[] = [
   {
     title: "Guides",
     links: [
-      { label: "AI Receptionist Guide", href: "/ai-phone-call-receptionist" },
+      { label: "AI Receptionist", href: "/ai-receptionist" },
+      { label: "AI Phone Receptionist Guide", href: "/ai-phone-call-receptionist" },
       { label: "Alternatives", href: "/alternative" },
       { label: "Vapi Integration", href: "/blog/vapi-white-label-platform" },
       { label: "Retell AI Integration", href: "/blog/retell-ai-white-label" },

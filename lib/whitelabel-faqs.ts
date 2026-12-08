@@ -114,4 +114,9 @@ export const whitelabelFaqs: WhitelabelFaq[] = [
     answer:
       "Yes. Fusion Calling is multitenant by design: each client gets an isolated sub-account with its own agents, numbers, knowledge base, call logs, and billing, while you manage all of them from one branded dashboard. Starter includes 6 sub-accounts from $99/month, Growth includes 20, and Scale includes unlimited — with Stripe rebilling so each tenant pays you directly.",
   },
+  {
+    question: "What are real-time phone agent white-label platforms?",
+    answer:
+      "Real-time phone agent white-label platforms let an agency resell live conversational voice agents under its own brand: the agent listens and responds during the call with sub-second turn-taking, and the platform supplies the branding, client sub-accounts, billing, and dashboards behind it. Fusion Calling runs Vapi, Retell AI, and ElevenLabs agents this way from $99/month for 6 sub-accounts, with a 24-hour guided launch on your own domain.",
+  },
 ];
