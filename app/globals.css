@@ -696,6 +696,19 @@ body {
 .theme-light .to-black {
   --tw-gradient-to: #faf9f5 var(--tw-gradient-to-position);
 }
+/* Product-page hero (#1a0e08 → #0e0906 → transparent): the warm-black band
+   would stay dark over an ivory page. Melt it into the page instead. */
+.theme-light .from-\[\#1a0e08\] {
+  --tw-gradient-from: #faf9f5 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(250 249 245 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.theme-light .via-\[\#0e0906\] {
+  --tw-gradient-via: #faf9f5;
+  --tw-gradient-stops: var(--tw-gradient-from),
+    var(--tw-gradient-via) var(--tw-gradient-via-position),
+    var(--tw-gradient-to);
+}
 .theme-light .via-black\/90 {
   --tw-gradient-via: rgb(250 249 245 / 0.9);
   --tw-gradient-stops: var(--tw-gradient-from),
