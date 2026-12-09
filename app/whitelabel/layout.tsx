@@ -23,7 +23,7 @@ export default function WhiteLabelLayout({
   return (
     <>
       {children}
-      {!hubOwnsFooter && <Footer />}
+      {!hubOwnsFooter && <Footer builtByIndies />}
     </>
   );
 }

@@ -397,7 +397,7 @@ export default function WhiteLabelPage() {
       </section>
       {/* Rendered here (inside the theme scope) so the footer follows the
           light/dark toggle; the layout skips its shared footer on this route. */}
-      <Footer />
+      <Footer builtByIndies />
     </main>
     </>
   );

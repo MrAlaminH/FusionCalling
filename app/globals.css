@@ -940,3 +940,14 @@ body {
 .theme-light .rounded-\[27px\] .group:hover .group-hover\:text-gray-300 {
   color: #d1d5db;
 }
+/* BuiltByIndies badge: dark artwork by default, light artwork inside a
+   .theme-light scope (both imgs ship from components/Footer.tsx). */
+[data-badge-theme="light"] {
+  display: none;
+}
+.theme-light [data-badge-theme="dark"] {
+  display: none;
+}
+.theme-light [data-badge-theme="light"] {
+  display: inline;
+}

@@ -306,8 +306,39 @@ export default function Footer({
                   </a>
                 ))}
                 {builtByIndies && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <a href="https://builtbyindies.com/products/fusion-calling?utm_source=badge&utm_medium=embed&utm_campaign=live" target="_blank"><img src="https://builtbyindies.com/badge/12d9df18-7d08-440b-ad4c-a9d8b6eafd5c.svg?theme=dark" alt="BuiltByIndies" height="60" /></a>
+                  <a
+                    href="https://builtbyindies.com/products/fusion-calling?utm_source=badge&utm_medium=embed&utm_campaign=live"
+                    target="_blank"
+                    aria-label="BuiltByIndies — Fusion Calling listing"
+                    className="inline-flex items-center"
+                  >
+                    {/* The listing ships light and dark artwork; globals.css
+                        swaps them inside a .theme-light scope. Same h-6 size
+                        as the other featured badges. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="https://builtbyindies.com/badge/12d9df18-7d08-440b-ad4c-a9d8b6eafd5c.svg?theme=dark"
+                      alt="BuiltByIndies"
+                      width={112}
+                      height={24}
+                      loading="lazy"
+                      decoding="async"
+                      data-badge-theme="dark"
+                      className="h-6 w-auto"
+                    />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="https://builtbyindies.com/badge/12d9df18-7d08-440b-ad4c-a9d8b6eafd5c.svg?theme=light"
+                      alt=""
+                      aria-hidden="true"
+                      width={112}
+                      height={24}
+                      loading="lazy"
+                      decoding="async"
+                      data-badge-theme="light"
+                      className="h-6 w-auto"
+                    />
+                  </a>
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
