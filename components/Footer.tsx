@@ -134,7 +134,13 @@ function FooterLinkItem({ link }: { link: FooterLink }) {
   );
 }
 
-export default function Footer() {
+// Homepage-only badge: the shared footer renders it only when the page asks,
+// so every other route stays untouched.
+export default function Footer({
+  builtByIndies = false,
+}: {
+  builtByIndies?: boolean;
+}) {
   return (
     <>
       {/* CTA Section */}
@@ -299,6 +305,10 @@ export default function Footer() {
                     />
                   </a>
                 ))}
+                {builtByIndies && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <a href="https://builtbyindies.com/products/fusion-calling?utm_source=badge&utm_medium=embed&utm_campaign=live" target="_blank"><img src="https://builtbyindies.com/badge/12d9df18-7d08-440b-ad4c-a9d8b6eafd5c.svg?theme=dark" alt="BuiltByIndies" height="60" /></a>
+                )}
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 {/* Google Preferred Sources button — lets visitors pick Fusion

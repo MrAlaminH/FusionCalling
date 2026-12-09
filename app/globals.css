@@ -497,6 +497,15 @@ body {
 .theme-light .bg-black {
   background-color: #faf9f5;
 }
+/* Product-page shell (warm near-black #0b0705) → ivory page. */
+.theme-light .bg-\[\#0b0705\] {
+  background-color: #faf9f5;
+}
+/* Sticky mobile CTA bar: near-solid black → white frost (its button keeps
+   the brand fill, so no ink remap is needed inside). */
+.theme-light .bg-black\/95 {
+  background-color: rgb(255 255 255 / 0.95);
+}
 .theme-light .bg-zinc-950 {
   background-color: #faf9f5;
 }
@@ -601,6 +610,17 @@ body {
 .theme-light .bg-white\/5 {
   background-color: rgb(0 0 0 / 0.03);
 }
+/* Sub-5% white card fills (product pages, call demo, sources): invisible on
+   ivory, so map them to the same faint ink wash. */
+.theme-light .bg-white\/\[0\.02\] {
+  background-color: rgb(0 0 0 / 0.015);
+}
+.theme-light .bg-white\/\[0\.03\] {
+  background-color: rgb(0 0 0 / 0.02);
+}
+.theme-light .bg-white\/\[0\.04\] {
+  background-color: rgb(0 0 0 / 0.025);
+}
 .theme-light .bg-white\/10 {
   background-color: rgb(0 0 0 / 0.05);
 }
@@ -659,6 +679,22 @@ body {
   --tw-gradient-from: #faf9f5 var(--tw-gradient-from-position);
   --tw-gradient-to: rgb(250 249 245 / 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+/* Hero fade on the product pages: from-zinc-950 via-black to-black is one
+   dark band in both themes; light melts it into the page. */
+.theme-light .from-zinc-950 {
+  --tw-gradient-from: #faf9f5 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(250 249 245 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.theme-light .via-black {
+  --tw-gradient-via: #faf9f5;
+  --tw-gradient-stops: var(--tw-gradient-from),
+    var(--tw-gradient-via) var(--tw-gradient-via-position),
+    var(--tw-gradient-to);
+}
+.theme-light .to-black {
+  --tw-gradient-to: #faf9f5 var(--tw-gradient-to-position);
 }
 .theme-light .via-black\/90 {
   --tw-gradient-via: rgb(250 249 245 / 0.9);

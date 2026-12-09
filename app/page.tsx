@@ -381,7 +381,7 @@ export default function Home() {
       {/* Featured-on badges live inside the footer bottom strip so future
           launches / press logos have one compact, extensible home. */}
 
-      <Footer />
+      <Footer builtByIndies />
     </main>
     </>
   );

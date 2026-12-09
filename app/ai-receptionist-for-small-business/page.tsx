@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import AmbientBackground from "@/components/ambient-background";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ThemeInit from "@/components/theme-init";
 import Sources from "@/components/sources";
 import CallDemo, { type CallDemoTurn } from "@/components/call-demo";
 import { Reveal } from "@/components/ui/reveal";
@@ -397,8 +398,14 @@ export default function AiReceptionistForSmallBusinessPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main id="main" className="relative isolate min-h-screen w-full bg-[#0b0705]">
-        <Navbar />
+      <main
+        id="main"
+        data-theme-scope
+        suppressHydrationWarning
+        className="relative isolate min-h-screen w-full bg-[#0b0705]"
+      >
+        <ThemeInit />
+        <Navbar themeToggle />
 
         <AmbientBackground />
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ThemeInit from "@/components/theme-init";
 import Sources from "@/components/sources";
 import { buildOpenGraph } from "@/lib/seo";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
@@ -209,8 +210,14 @@ export default function AiReceptionistPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main id="main" className="min-h-screen w-full bg-black">
-        <Navbar />
+      <main
+        id="main"
+        data-theme-scope
+        suppressHydrationWarning
+        className="min-h-screen w-full bg-black"
+      >
+        <ThemeInit />
+        <Navbar themeToggle />
 
         <section
           id="overview"

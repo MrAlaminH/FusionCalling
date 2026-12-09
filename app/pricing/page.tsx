@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ThemeInit from "@/components/theme-init";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 import { DIRECT_PLANS, OFFER, type DirectPlan } from "@/lib/product-facts";
 import {
@@ -221,8 +222,14 @@ export default function PricingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingJsonLd) }}
       />
-      <main id="main" className="min-h-screen w-full bg-black">
-        <Navbar />
+      <main
+        id="main"
+        data-theme-scope
+        suppressHydrationWarning
+        className="min-h-screen w-full bg-black"
+      >
+        <ThemeInit />
+        <Navbar themeToggle />
         <PricingSection headingLevel="h1" />
         <section className="w-full bg-black section-rhythm pb-4">
           <div className="container mx-auto px-4 md:px-6 max-w-3xl">
