@@ -1,5 +1,6 @@
 // Extract all JSON-LD blocks from target pages and write a normalized snapshot.
 // Usage: node scripts/schema-snapshot.mjs <outfile> [baseUrl]
+// Needs a running server (default http://localhost:3111); manual only, not part of build/CI.
 import { writeFileSync } from "node:fs";
 
 const BASE = process.argv[3] || "http://localhost:3111";

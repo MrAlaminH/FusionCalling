@@ -16,6 +16,7 @@ npm run openapi:gen  # generate OpenAPI spec (scripts/generate-openapi.ts)
 npm run indexnow:submit  # submit IndexNow (scripts/indexnow-submit.ts)
 npm run verify       # full gate: lint → typecheck → all check:* → build
 npm run check:*      # invariant asserts (data/machine/faq/demo-call/gesture/vapi); all also in CI
+npm run audit:seo    # SEO/GEO audit of a built output (run npm run build first; manual, not in CI)
 ```
 
 **Order matters**: `lint → typecheck → build` before deploy.
@@ -30,7 +31,7 @@ app/                    # App Router pages (route segments = folders)
   blog/ docs/ about/ ...# Marketing pages
 components/             # Shared UI components (Radix + custom)
 lib/                    # Utilities, helpers, constants
-scripts/                # Build-time / CI scripts (analyze, optimize-images, openapi, indexnow)
+scripts/                # Build-time / CI scripts (analyze, optimize-images, openapi, indexnow); manual one-offs: schema-snapshot.mjs (needs served build), build-bimi-logo.py (BIMI SVG)
 public/                 # Static assets (opengraph-image.png at root)
 styles/                 # globals.css only (Tailwind imports)
 ```

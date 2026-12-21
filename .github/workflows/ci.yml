@@ -47,5 +47,8 @@ jobs:
       - name: Check Vapi agent flow
         run: npm run check:vapi
 
+      - name: Check meta tags
+        run: npm run check:metatags
+
       - name: Build
         run: npm run build
