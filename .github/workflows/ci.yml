@@ -47,5 +47,8 @@ jobs:
       - name: Check meta tags
         run: npm run check:metatags
 
+      - name: Check schema builders
+        run: npm run check:schema
+
       - name: Build
         run: npm run build

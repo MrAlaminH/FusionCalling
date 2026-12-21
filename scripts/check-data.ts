@@ -20,6 +20,7 @@ import {
   FEATURE_UPDATES,
   LAUNCH,
   WHOLESALE_PLANS,
+  wholesalePricingSummary,
 } from "../lib/product-facts";
 import { industries } from "../lib/industries";
 
@@ -300,6 +301,27 @@ for (const p of DIRECT_PLANS) {
     `pricing-section.tsx: monthly price ${p.price} (${p.name}) drifted from DIRECT_PLANS`
   );
 }
+
+// llms.txt/llms-full.txt ship at build time, and AI assistants quote them for
+// "what does it cost". The committed output must carry the live DIRECT_PLANS
+// prices and the wholesale summary verbatim — a stale or hand-edited file
+// here means the generator skipped lib/product-facts. Assert on the generated
+// output (not the generator source), mirroring the pricing-card guard above.
+const llmsFull = readFileSync(
+  new URL("../public/llms-full.txt", import.meta.url),
+  "utf8"
+);
+const homePricingLine = `Pricing: ${DIRECT_PLANS.map(
+  (p) => `${p.name} $${p.price}/mo (${p.includedMinutes} min)`
+).join(", ")}.`;
+assert(
+  llmsFull.includes(homePricingLine),
+  "llms-full.txt: homepage pricing line drifted from DIRECT_PLANS — regenerate with npm run llms:gen"
+);
+assert(
+  llmsFull.includes(wholesalePricingSummary()),
+  "llms-full.txt: wholesale pricing summary drifted from product-facts — regenerate with npm run llms:gen"
+);
 
 // Industry pages render missed-call math with the assumption lines and the
 // result side by side, so the result must equal the product of the line
