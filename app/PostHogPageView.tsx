@@ -11,10 +11,14 @@ function PostHogPageView(): null {
 
   useEffect(() => {
     if (pathname && posthog) {
-      let url = window.origin + pathname;
-      if (searchParams.toString()) {
-        url = url + `?${searchParams.toString()}`;
+      const ALLOWED_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
+      const kept = new URLSearchParams();
+      for (const key of ALLOWED_PARAMS) {
+        const value = searchParams.get(key);
+        if (value) kept.set(key, value);
       }
+      const qs = kept.toString();
+      const url = window.origin + pathname + (qs ? `?${qs}` : "");
 
       posthog.capture("$pageview", { $current_url: url });
     }
