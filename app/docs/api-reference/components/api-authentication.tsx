@@ -1,4 +1,5 @@
 import CodeBlock from "@/components/docs/code-block";
+import { HighlightedCode } from "@/components/docs/code-block";
 import Callout from "@/components/docs/callout";
 import CodeTabs from "@/components/docs/code-tabs";
 
@@ -84,6 +85,13 @@ export default function ApiAuthentication() {
             label: "cURL",
             code: `curl -X GET "https://app.fusioncalling.com/api/calendar/external/v1/events" \\
   -H "Authorization: Bearer your-api-key-here"`,
+            panel: (
+              <HighlightedCode
+                code={`curl -X GET "https://app.fusioncalling.com/api/calendar/external/v1/events" \\
+  -H "Authorization: Bearer your-api-key-here"`}
+                language="bash"
+              />
+            ),
           },
           {
             language: "javascript",
@@ -93,6 +101,16 @@ export default function ApiAuthentication() {
     'Authorization': 'Bearer your-api-key-here'
   }
 });`,
+            panel: (
+              <HighlightedCode
+                code={`const response = await fetch('https://app.fusioncalling.com/api/calendar/external/v1/events', {
+  headers: {
+    'Authorization': 'Bearer your-api-key-here'
+  }
+});`}
+                language="javascript"
+              />
+            ),
           },
           {
             language: "python",
@@ -107,6 +125,21 @@ response = requests.get(
     'https://app.fusioncalling.com/api/calendar/external/v1/events',
     headers=headers
 )`,
+            panel: (
+              <HighlightedCode
+                code={`import requests
+
+headers = {
+    'Authorization': 'Bearer your-api-key-here'
+}
+
+response = requests.get(
+    'https://app.fusioncalling.com/api/calendar/external/v1/events',
+    headers=headers
+)`}
+                language="python"
+              />
+            ),
           },
         ]}
       />

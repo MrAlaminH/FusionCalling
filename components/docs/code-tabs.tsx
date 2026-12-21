@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { SyntaxHighlighter, vscDarkPlus } from "./highlighter";
+import { useState, useEffect, type ReactNode } from "react";
 import { Copy, Check } from "lucide-react";
 import { useLanguage } from "./language-context";
 import { useCopied } from "@/lib/use-copied";
@@ -10,6 +9,8 @@ interface CodeExample {
   language: string;
   label: string;
   code: string;
+  /** Pre-rendered (server) highlighted panel for this example. */
+  panel: ReactNode;
 }
 
 interface CodeTabsProps {
@@ -88,20 +89,7 @@ export default function CodeTabs({ examples, filename }: CodeTabsProps) {
 
       {/* Code content — keyed remount replays a quick fade on tab switch */}
       <div key={activeTab} className="relative animate-fade-in [animation-duration:150ms]">
-        <SyntaxHighlighter
-          language={activeExample.language}
-          style={vscDarkPlus}
-          customStyle={{
-            margin: 0,
-            borderRadius: 0,
-            padding: "1.5rem",
-            fontSize: "0.875rem",
-            lineHeight: "1.6",
-          }}
-          showLineNumbers={activeExample.code.split("\n").length > 5}
-        >
-          {activeExample.code}
-        </SyntaxHighlighter>
+        {activeExample.panel}
 
         {/* Language badge */}
         <div

@@ -22,7 +22,7 @@ import { useLanguage } from "./language-context";
 import LanguageTabs from "./language-tabs";
 import CopyButton from "./copy-button";
 import ParamTable from "./param-table";
-import CodeBlock from "./code-block";
+import CodeBlock from "./code-block-client";
 import { useCopied } from "@/lib/use-copied";
 
 type Tab = "params" | "try" | "response";
