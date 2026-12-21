@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import { GeistPixelSquare } from "geist/font/pixel/square";
+import localFont from "next/font/local";
 import Script from "next/script";
 import dynamic from "next/dynamic";
 import "./globals.css";
@@ -28,12 +27,32 @@ const WhatsAppLauncher = dynamic(
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
+  style: ["italic"],
   variable: "--font-instrument",
   display: "swap",
   preload: true,
   fallback: ["Georgia", "serif"],
   adjustFontFallback: true,
+});
+
+// Mono/Pixel sit below the fold on most pages; defined locally (verbatim from
+// geist/dist) with preload off so they don't compete with the LCP headline font.
+const geistMono = localFont({
+  src: "../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  adjustFontFallback: false,
+  preload: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Roboto Mono", "Menlo", "Monaco", "Liberation Mono", "DejaVu Sans Mono", "Courier New", "monospace"],
+});
+
+const geistPixelSquare = localFont({
+  src: "../node_modules/geist/dist/fonts/geist-pixel/GeistPixel-Square.woff2",
+  variable: "--font-geist-pixel-square",
+  weight: "500",
+  adjustFontFallback: false,
+  preload: false,
+  fallback: ["Geist Mono", "ui-monospace", "SFMono-Regular", "Roboto Mono", "Menlo", "Monaco", "Liberation Mono", "DejaVu Sans Mono", "Courier New", "monospace"],
 });
 
 export const viewport: Viewport = {
@@ -89,7 +108,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixelSquare.variable} ${instrumentSerif.variable} scroll-smooth`}
+      className={`${GeistSans.variable} ${geistMono.variable} ${geistPixelSquare.variable} ${instrumentSerif.variable} scroll-smooth`}
     >
       <head>
         {/* Search-engine verification tags. Rendered only when the matching
