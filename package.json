@@ -50,12 +50,10 @@
     "posthog-js": "^1.239.1",
     "react": "^18",
     "react-dom": "^18",
-    "react-hook-form": "^7.53.2",
     "react-phone-number-input": "^3.4.9",
     "react-syntax-highlighter": "^16.1.0",
     "tailwind-merge": "^2.5.4",
-    "tailwindcss-animate": "^1.0.7",
-    "typecheck": "^0.1.2"
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "14.2.35",
