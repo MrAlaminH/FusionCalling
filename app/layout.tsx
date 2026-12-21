@@ -11,11 +11,14 @@ import ThemeSync from "@/components/theme-sync";
 import { SITE_URL } from "@/lib/site-url";
 import { DIRECT_PLANS } from "@/lib/product-facts";
 
-// Chat widget is below-the-fold UI (fixed button) with its own client JS.
+// WhatsApp launcher is below-the-fold UI (fixed button) with its own client JS.
 // Loaded client-only and deferred so it never competes with LCP/hydration.
-const ChatWidget = dynamic(() => import("@/components/chat/ChatWidget"), {
-  ssr: false,
-});
+const WhatsAppLauncher = dynamic(
+  () => import("@/components/WhatsAppLauncher"),
+  {
+    ssr: false,
+  }
+);
 
 // Type system (2026-12): Geist Sans/Mono as the base — the de-facto AI-industry
 // face (Vercel, Factory.ai; Bland/PolyAI/Vapi all ship Geist Mono) — plus
@@ -276,7 +279,7 @@ export default function RootLayout({
           {/* Re-applies the stored theme on client-side navigations — see
               components/theme-sync.tsx. */}
           <ThemeSync />
-          <ChatWidget />
+          <WhatsAppLauncher />
           {children}
         </PostHogProvider>
       </body>

@@ -9,9 +9,8 @@ type WhatsAppBubbleProps = {
  * Floating WhatsApp human-handoff button — icon + "Chat with us" label
  * (always visible: touch devices have no hover, and the bare glyph alone
  * doesn't say what the button does).
- * Static anchor, zero own JS. Rendered inside ChatWidget (global via
- * app/layout.tsx) so it unmounts while the chat window is open — no overlap
- * with the 600px chat window, not focusable behind it.
+ * Static anchor, zero own JS. Rendered globally via WhatsAppLauncher
+ * (mounted in app/layout.tsx) except on the fullscreen /deck presentation.
  * Green + glyph per https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/
  * (verify #25D366 against the current official asset if Meta refreshes it).
  */
