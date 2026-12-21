@@ -32,6 +32,9 @@ jobs:
       - name: Check data invariants
         run: npm run check:data
 
+      - name: Check search catalog
+        run: npm run check:search
+
       - name: Check slide-to-call machine
         run: npm run check:machine
 

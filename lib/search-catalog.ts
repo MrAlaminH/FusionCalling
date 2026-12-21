@@ -1,9 +1,19 @@
 import { glossaryTerms, slugifyTerm } from "@/lib/glossary";
 import { industries } from "@/lib/industries";
 import { comparisons } from "@/lib/comparisons";
+import { blogPosts } from "@/lib/blog-posts";
+import { whitelabelProviders } from "@/lib/whitelabel-providers";
+import { docSections } from "@/app/docs/doc-sections";
 
 export type Result = {
-  type: "Glossary" | "Industry" | "Comparison" | "Page";
+  type:
+    | "Glossary"
+    | "Industry"
+    | "Comparison"
+    | "Page"
+    | "Blog"
+    | "Provider"
+    | "Docs";
   title: string;
   description: string;
   href: string;
@@ -79,6 +89,34 @@ export const CATALOG: Result[] = [
     description: c.subtitle,
     href: `/alternative/${c.slug}`,
   })),
+  ...blogPosts.map((p) => ({
+    type: "Blog" as const,
+    title: p.title,
+    description: p.description,
+    href: `/blog/${p.slug}`,
+  })),
+  ...whitelabelProviders.map((p) => ({
+    type: "Provider" as const,
+    title: p.title,
+    description: p.description,
+    href: `/whitelabel/${p.slug}`,
+  })),
+  // Both levels: section pages, plus each highlight's deep link (its href
+  // already carries the #anchor — never append another).
+  ...docSections.map((s) => ({
+    type: "Docs" as const,
+    title: s.title,
+    description: s.description,
+    href: s.href,
+  })),
+  ...docSections.flatMap((s) =>
+    s.highlights.map((h) => ({
+      type: "Docs" as const,
+      title: h.label,
+      description: s.description,
+      href: h.href,
+    })),
+  ),
 ];
 
 export const TYPE_BADGE: Record<Result["type"], string> = {
@@ -86,4 +124,7 @@ export const TYPE_BADGE: Record<Result["type"], string> = {
   Industry: "bg-blue-500/10 text-blue-300 border-blue-500/30",
   Comparison: "bg-purple-500/10 text-purple-300 border-purple-500/30",
   Page: "bg-gray-500/10 text-gray-300 border-gray-500/30",
+  Blog: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30",
+  Provider: "bg-amber-500/10 text-amber-300 border-amber-500/30",
+  Docs: "bg-cyan-500/10 text-cyan-300 border-cyan-500/30",
 };
