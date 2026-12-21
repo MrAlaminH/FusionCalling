@@ -1,13 +1,15 @@
 /**
  * Characterization asserts for lib/markdown-negotiation.ts — the Edge-runtime
  * HTML→Markdown converter behind Accept: text/markdown (middleware.ts). Pins
- * current behavior, including two known gaps, so regex edits fail loudly:
- *   - wantsMarkdown ignores q=0: any Accept containing "text/markdown" wins.
+ * current behavior, including known gaps, so regex edits fail loudly:
  *   - decodeEntities replaces &amp; first, so &amp;lt; double-decodes to "<".
+ *   - converter rule order drops tables/blockquote prefixes/list bullets and
+ *     strips escaped tags inside <pre>.
  * middleware.ts itself is not unit-testable here (Edge runtime, no test
  * runner); its gating calls wantsMarkdown/decodeEntities, covered below.
  * Run: npm run check:markdown
- * Plan 014 will flip the q=0 assert — update deliberately.
+ * Plan 014 fixed wantsMarkdown q-parsing (q=0 refusal, wildcards never
+ * match) — its asserts now pin the fixed behavior.
  */
 import assert from "node:assert/strict";
 import {
@@ -18,14 +20,20 @@ import {
   wantsMarkdown,
 } from "../lib/markdown-negotiation";
 
-// --- wantsMarkdown (lib/markdown-negotiation.ts:23-26, substring match) ---
+// --- wantsMarkdown (lib/markdown-negotiation.ts:23-34; q-aware media-range
+// match. Plan 014 fixed q-parsing: was substring match that accepted q=0) ---
 assert.equal(wantsMarkdown(null), false);
 assert.equal(wantsMarkdown("text/html"), false);
 assert.equal(wantsMarkdown("text/markdown"), true);
 assert.equal(wantsMarkdown("text/html, text/markdown;q=0.9"), true);
 assert.equal(wantsMarkdown("Text/Markdown"), true); // case-insensitive
-// BUG?: q=0 should mean refusal — fixed by Plan 014; update this assert there.
-assert.equal(wantsMarkdown("text/markdown;q=0"), true);
+// q=0 / q=0.0 are refusals (Plan 014; previously pinned as known gap).
+assert.equal(wantsMarkdown("text/markdown;q=0"), false);
+assert.equal(wantsMarkdown("text/markdown;q=0.0"), false);
+assert.equal(wantsMarkdown("text/markdown; q=0.5"), true); // space before params
+// Wildcards must NOT imply markdown — browsers send */*;q=0.8 on navigation.
+assert.equal(wantsMarkdown("text/html,application/xhtml+xml,*/*;q=0.8"), false);
+assert.equal(wantsMarkdown("text/plain;q=1"), false);
 
 // --- decodeEntities (:91-107; &amp; replaced first) ---
 assert.equal(decodeEntities("&amp;"), "&");
