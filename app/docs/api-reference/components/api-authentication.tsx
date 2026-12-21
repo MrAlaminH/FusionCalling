@@ -83,14 +83,14 @@ export default function ApiAuthentication() {
             language: "bash",
             label: "cURL",
             code: `curl -X GET "https://app.fusioncalling.com/api/calendar/external/v1/events" \\
-  -H "Authorization: Bearer bf207bcf-c0de-4067-bd28-45728bd305aa"`,
+  -H "Authorization: Bearer your-api-key-here"`,
           },
           {
             language: "javascript",
             label: "JavaScript",
             code: `const response = await fetch('https://app.fusioncalling.com/api/calendar/external/v1/events', {
   headers: {
-    'Authorization': 'Bearer bf207bcf-c0de-4067-bd28-45728bd305aa'
+    'Authorization': 'Bearer your-api-key-here'
   }
 });`,
           },
@@ -100,7 +100,7 @@ export default function ApiAuthentication() {
             code: `import requests
 
 headers = {
-    'Authorization': 'Bearer bf207bcf-c0de-4067-bd28-45728bd305aa'
+    'Authorization': 'Bearer your-api-key-here'
 }
 
 response = requests.get(
