@@ -23,6 +23,7 @@ import {
   wholesalePricingSummary,
 } from "../lib/product-facts";
 import { industries } from "../lib/industries";
+import * as pageFaqs from "../lib/page-faqs";
 
 /** All .tsx file paths under a top-level repo dir, as "../app/..."-style relative strings. */
 function tsxFilesUnder(dir: "app" | "components"): string[] {
@@ -120,6 +121,19 @@ for (const slug of Object.keys(blogFaqs)) {
     blogPosts.some((p) => p.slug === slug),
     `blogFaqs: key "${slug}" has no matching blog post`
   );
+}
+
+// FAQ registries in lib/page-faqs power page JSON-LD and the AI feed; an
+// empty answer would ship a blank <Answer> to crawlers. One generic sweep over
+// every export so new registries are covered without touching this file.
+for (const [name, faqs] of Object.entries(pageFaqs)) {
+  if (!Array.isArray(faqs)) continue;
+  faqs.forEach((faq, i) => {
+    assert.ok(
+      faq.answer.trim().length > 0,
+      `page-faqs: ${name}[${i}] ("${faq.question}") has an empty answer`
+    );
+  });
 }
 
 // Whitelabel registry: gohighlevel included (drives sitemap + cross-links).
