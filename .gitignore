@@ -44,3 +44,6 @@ next-env.d.ts
 BingSiteAuth.xml
 /plans
 skills-lock.json
+
+# audit:seo output artifact
+/audit-summary.json
