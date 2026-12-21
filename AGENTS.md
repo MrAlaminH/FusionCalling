@@ -17,7 +17,7 @@ npm run indexnow:submit  # submit IndexNow (scripts/indexnow-submit.ts)
 npm run llms:gen     # regenerate public/llms.txt + llms-full.txt (also runs in build)
 npm run geo:check    # GEO readiness check (manual)
 npm run verify       # full gate: lint → typecheck → all check:* → build
-npm run check:*      # invariant asserts (data/machine/faq/demo-call/gesture/vapi/metatags); all also in CI
+npm run check:*      # invariant asserts (data/machine/demo-call/gesture/vapi/metatags); all also in CI
 npm run audit:seo    # SEO/GEO audit of a built output (run npm run build first; manual, not in CI)
 ```
 

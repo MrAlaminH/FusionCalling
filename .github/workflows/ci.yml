@@ -35,9 +35,6 @@ jobs:
       - name: Check slide-to-call machine
         run: npm run check:machine
 
-      - name: Check FAQ sync
-        run: npm run check:faq
-
       - name: Check demo call wiring
         run: npm run check:demo-call
 

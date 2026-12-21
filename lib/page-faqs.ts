@@ -1,7 +1,8 @@
 // Single source for the FAQ arrays that live in lib (not inside page files)
 // so BOTH the rendered pages and the AI feed (scripts/generate-llms.ts) can
 // consume the same verbatim text — page JSON-LD and llms-full.txt can never
-// drift apart. Pages import these aliased as `faqs`.
+// drift apart. Pages import these aliased as `faqs`; `homepageFaqs` powers
+// the homepage accordion and its FAQPage JSON-LD (not part of the AI feed).
 export type PageFaq = { question: string; answer: string };
 
 export const aiPhoneCallAutomationFaqs: PageFaq[] = [
@@ -161,5 +162,59 @@ export const aiReceptionistFaqs: PageFaq[] = [
     question: "Do I need a new phone number for an AI receptionist?",
     answer:
       "No. Your existing business number and carrier stay exactly as they are — calls route to the AI receptionist with forwarding you control, and porting is optional, never required.",
+  },
+];
+
+export const homepageFaqs: PageFaq[] = [
+  {
+    question: "What is AI phone call automation?",
+    answer:
+      "AI phone call automation uses artificial intelligence to handle inbound and outbound voice calls without human intervention. It combines speech recognition, natural language processing, and text-to-speech technology to conduct natural conversations that can book appointments, answer questions, qualify leads, and provide customer service 24/7. In practice it works like a phone answering service staffed by AI: every inbound call gets picked up automatically, routine questions get answered end to end, and anything that needs human judgment gets transferred to your team.",
+  },
+  {
+    question: "How much does Fusion Calling cost?",
+    answer:
+      "Fusion Calling offers three business plans: Starter at $149/month (500 minutes), Pro at $249/month (1,050 minutes), and Enterprise at $497/month (2,100 minutes). Every plan includes calendar integrations, SMS follow-ups, and full portal access; Pro adds inbound/outbound call handling and private Slack support; Enterprise adds a custom trained voice plus dedicated support and a developer. Every plan starts with a 3-day free trial, and you can hear a live demo call on this page before you commit.",
+  },
+  {
+    question: "How realistic do AI voice agents sound?",
+    answer:
+      "The voices come from advanced text-to-speech engines like ElevenLabs, with natural pacing, interruption handling, and voice customization options — Enterprise plans can add a custom voice clone built in your own ElevenLabs account, or choose from our library of natural-sounding voices in multiple languages and accents. Judge the quality yourself: hear a live demo call on this page.",
+  },
+  {
+    question: "How long does deployment take?",
+    answer:
+      "Launch is guided and fast: your agent goes live within 24 hours of kickoff, and most workflows are live within days. Setup covers connecting your number, loading your business knowledge, setting greetings and handoff rules, and running test calls before you switch it on. Complex multi-system workflows take longer, but a single inbound or outbound workflow is typically live in under a week.",
+  },
+  {
+    question: "Can AI agents handle complex conversations?",
+    answer:
+      "Yes, our AI agents can handle multi-turn conversations, context switching, and complex scenarios. They're trained on your specific business knowledge, can access information in real-time (like checking calendars or databases), and know when to transfer to a human agent for situations requiring human judgment or empathy.",
+  },
+  {
+    question: "What happens to missed calls?",
+    answer:
+      "Missed calls get answered, not lost. Your AI phone call agent picks up 24/7 — nights, weekends, and holidays — takes a message or books the caller straight into your calendar, then follows up by SMS. Every call-back, transcript, and recording lands in one dashboard so no lead slips through.",
+  },
+  {
+    question: "Can AI phone call agents do outbound and cold calling?",
+    answer:
+      "Yes. Import your lead list and your AI call agent runs outbound campaigns automatically: it dials, qualifies prospects with natural conversation, books interested leads into your calendar, and logs every outcome to your CRM. Inbound answering and outbound calling run on the same platform, 24/7.",
+  },
+  {
+    question:
+      "Is there a tool that automatically calls leads and books appointments without human intervention?",
+    answer:
+      "Yes — that is exactly what Fusion Calling does. The AI calls your leads, holds a natural conversation, books appointments directly into your calendar, sends automated reminders, and logs everything to your CRM. Try it yourself with the live demo call on this page.",
+  },
+  {
+    question: "How does Fusion Calling compare to other AI calling platforms?",
+    answer:
+      "Fusion Calling is provider-agnostic across Vapi, Retell, and ElevenLabs, so each call runs on the best engine instead of locking you into one. If you're shortlisting other platforms — AionCalls, Synthflow, Bland AI, Smith.ai, GoodCall — we've published side-by-side comparisons with each of them. Plans from $149/month include minutes, calendar and CRM integrations, SMS follow-ups, and a live demo before you commit — compare side by side in the table above.",
+  },
+  {
+    question: "Do you work with businesses in my area?",
+    answer:
+      "Yes. Fusion Calling is fully remote and cloud-hosted, serving businesses across the US and internationally. Your existing business number and carrier stay exactly as they are — calls route to the AI agent with forwarding you control, and porting is never required. Setup, testing, and support all happen over calls and email, so there's nothing to install on-site.",
   },
 ];
