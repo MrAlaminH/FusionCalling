@@ -14,6 +14,8 @@ npm run analyze      # bundle analyzer (ANALYZE=true npm run build)
 npm run optimize-images  # scripts/optimize-images.mjs
 npm run openapi:gen  # generate OpenAPI spec (scripts/generate-openapi.ts)
 npm run indexnow:submit  # submit IndexNow (scripts/indexnow-submit.ts)
+npm run verify       # full gate: lint → typecheck → all check:* → build
+npm run check:*      # invariant asserts (data/machine/faq/demo-call/gesture/vapi); all also in CI
 ```
 
 **Order matters**: `lint → typecheck → build` before deploy.
