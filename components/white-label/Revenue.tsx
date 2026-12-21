@@ -8,7 +8,11 @@ import { Input } from "@/components/ui/input";
 
 export default function Revenue() {
   const [clients, setClients] = useState(10);
+  const [clientsText, setClientsText] = useState(String(clients));
   const [avgPrice, setAvgPrice] = useState(299);
+  const [avgPriceText, setAvgPriceText] = useState(String(avgPrice));
+  const clientsValid = /^\d+$/.test(clientsText.trim());
+  const avgPriceValid = /^\d+$/.test(avgPriceText.trim());
 
   const calculateRevenue = () => {
     const monthlyRevenue = clients * avgPrice;
@@ -73,8 +77,18 @@ export default function Revenue() {
                       type="number"
                       min="1"
                       max="1000"
-                      value={clients}
-                      onChange={(e) => setClients(parseInt(e.target.value) || 0)}
+                      value={clientsText}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        setClientsText(raw);
+                        const n = parseInt(raw, 10);
+                        if (/^\d+$/.test(raw.trim()) && !Number.isNaN(n)) {
+                          setClients(n);
+                        }
+                      }}
+                      onBlur={() => {
+                        if (!clientsValid) setClientsText(String(clients));
+                      }}
                       className="bg-zinc-800 border-zinc-700 text-white"
                     />
                     <input
@@ -82,7 +96,11 @@ export default function Revenue() {
                       min="1"
                       max="1000"
                       value={clients}
-                      onChange={(e) => setClients(parseInt(e.target.value))}
+                      onChange={(e) => {
+                        const n = parseInt(e.target.value, 10);
+                        setClients(n);
+                        setClientsText(String(n));
+                      }}
                       className="w-full mt-2 h-2 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-brand"
                     />
                   </div>
@@ -101,8 +119,18 @@ export default function Revenue() {
                       min="99"
                       max="10000"
                       step="10"
-                      value={avgPrice}
-                      onChange={(e) => setAvgPrice(parseInt(e.target.value) || 0)}
+                      value={avgPriceText}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        setAvgPriceText(raw);
+                        const n = parseInt(raw, 10);
+                        if (/^\d+$/.test(raw.trim()) && !Number.isNaN(n)) {
+                          setAvgPrice(n);
+                        }
+                      }}
+                      onBlur={() => {
+                        if (!avgPriceValid) setAvgPriceText(String(avgPrice));
+                      }}
                       className="bg-zinc-800 border-zinc-700 text-white"
                     />
                     <input
@@ -111,7 +139,11 @@ export default function Revenue() {
                       max="10000"
                       step="10"
                       value={avgPrice}
-                      onChange={(e) => setAvgPrice(parseInt(e.target.value))}
+                      onChange={(e) => {
+                        const n = parseInt(e.target.value, 10);
+                        setAvgPrice(n);
+                        setAvgPriceText(String(n));
+                      }}
                       className="w-full mt-2 h-2 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-brand"
                     />
                   </div>
@@ -159,7 +191,11 @@ export default function Revenue() {
                       ${revenue.monthlyRevenue.toLocaleString()}
                     </div>
                     <p className="text-gray-500 text-xs sm:text-sm mt-1">
-                      Total from {clients} client{clients !== 1 ? "s" : ""}
+                      {clientsValid && avgPriceValid ? (
+                        `Total from ${clients} client${clients !== 1 ? "s" : ""}`
+                      ) : (
+                        "Enter clients and average price to estimate revenue."
+                      )}
                     </p>
                   </div>
 

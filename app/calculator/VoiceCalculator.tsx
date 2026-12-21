@@ -20,6 +20,7 @@ export default function VoiceCalculator() {
   const [concurrency, setConcurrency] = useState(10);
   const [duration, setDuration] = useState(1);
   const [accounts, setAccounts] = useState(1);
+  const [accountsText, setAccountsText] = useState(String(accounts));
   const [cronInterval, setCronInterval] = useState(3); // Minutes
 
   // Stats count up once on first view, then render instantly — numbers the
@@ -44,6 +45,8 @@ export default function VoiceCalculator() {
     setProvider(p);
     setConcurrency(p === "vapi" ? 10 : 20);
   };
+
+  const accountsValid = /^\d+$/.test(accountsText.trim());
 
   // Calculations
   const calculations = useMemo(() => {
@@ -263,16 +266,24 @@ export default function VoiceCalculator() {
                       Total Accounts
                     </label>
                     <span className="text-xs font-black px-2 py-0.5 bg-brand/20 rounded text-brand-light">
-                      {accounts}
+                      {accountsValid ? accounts : "—"}
                     </span>
                   </div>
                   <input
                     type="number"
                     min="1"
-                    value={accounts}
-                    onChange={(e) =>
-                      setAccounts(Math.max(1, Number(e.target.value)))
-                    }
+                    value={accountsText}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setAccountsText(raw);
+                      const n = parseInt(raw, 10);
+                      if (/^\d+$/.test(raw.trim()) && !Number.isNaN(n)) {
+                        setAccounts(n);
+                      }
+                    }}
+                    onBlur={() => {
+                      if (!accountsValid) setAccountsText(String(accounts));
+                    }}
                     className="w-full px-4 py-3 bg-zinc-800 border-2 border-zinc-700 rounded-xl font-bold text-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none text-white"
                   />
                 </div>
