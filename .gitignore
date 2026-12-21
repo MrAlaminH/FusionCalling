@@ -14,6 +14,7 @@
 /out/
 /.kilo/
 /.agents/
+/.opencode/
 /.zcode/
 
 # production
@@ -42,5 +43,7 @@ next-env.d.ts
 
 # Bing site verification (keep local only)
 BingSiteAuth.xml
+# Master plans folder — local only, never commit advisor/audit plans
+# (each run lives in plans/improve-YYYY-MM-DD/ with its own README index)
 /plans
 skills-lock.json
