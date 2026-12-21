@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
+import { coldCallingFaqs as faqs } from "@/lib/page-faqs";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 
 const title = "AI Cold Calling Software";
@@ -74,39 +75,6 @@ const useCases = [
   },
 ];
 
-const faqs = [
-  {
-    question: "Is AI cold calling legal?",
-    answer:
-      "Outbound calling rules depend on your jurisdiction — in the US, the TCPA governs consent, calling hours, and do-not-call obligations. AI cold calling software does not exempt you from those rules. Fusion Calling supports TCPA-conscious workflows like time-of-day windows and opt-out handling, but compliance decisions and list consent remain your responsibility. Consult counsel for your specific program.",
-  },
-  {
-    question: "Does cold calling still work?",
-    answer:
-      "It works when speed and consistency are on your side — the two things AI improves most. The agent dials every lead, follows up on time, and never tires of the tenth objection. Most teams use it for re-engagement, follow-up, and appointment setting rather than top-of-funnel cold lists.",
-  },
-  {
-    question: "Can prospects tell the caller is an AI?",
-    answer:
-      "The conversation sounds natural: sub-second replies, realistic pacing, and it handles interruptions. Many businesses introduce the agent by name. What matters to prospects is getting useful answers quickly — and a warm transfer to a human the moment they ask for one.",
-  },
-  {
-    question: "How many calls can an AI agent make at once?",
-    answer:
-      "AI agents run many calls in parallel — capacity scales with your plan's included minutes rather than headcount; plans start at $149/month, details on /pricing.",
-  },
-  {
-    question: "How much does AI cold calling software cost?",
-    answer:
-      "Plans start at $149/month with 500 included minutes — compare tiers on /pricing or model your numbers with the ROI calculator.",
-  },
-  {
-    question: "What happens when a prospect wants a human?",
-    answer:
-      "The agent warm-transfers instantly to you or your team with the full transcript, the prospect's details, and the reason for the handoff. Hot prospects reach a closer while they are still interested — the AI handles the dialing; your people close.",
-  },
-];
-
 export const metadata: Metadata = {
   title,
   description,
@@ -154,15 +122,10 @@ export default function AiColdCallingPage() {
           "@id": `${SITE_URL}/ai-phone-call-automation/cold-calling#breadcrumb`,
         },
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/ai-phone-call-automation/cold-calling#faqpage`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(
+        faqs,
+        `${SITE_URL}/ai-phone-call-automation/cold-calling#faqpage`
+      ),
     ],
   };
 

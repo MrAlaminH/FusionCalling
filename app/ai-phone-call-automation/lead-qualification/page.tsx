@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
+import { leadQualificationFaqs as faqs } from "@/lib/page-faqs";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 
 const title = "AI Lead Qualification Calls";
@@ -70,34 +71,6 @@ const industryLinks = [
   },
 ];
 
-const faqs = [
-  {
-    question: "How fast should leads be called after they come in?",
-    answer:
-      "Within minutes. Contacting a lead within minutes instead of hours is one of the biggest levers on contact and conversion rates — prospects called back hours later have often already gone cold or chosen a competitor. An AI qualifier calls every new lead in minutes, around the clock.",
-  },
-  {
-    question: "Can AI qualification calls sync to my CRM?",
-    answer:
-      "Yes. Every call is logged to your CRM with the transcript, the qualification score, and the tags. Fusion Calling integrates with GoHighLevel via API and webhooks, with HubSpot, and with 2,200+ more apps through Zapier, so qualified leads land in the right pipeline without manual data entry.",
-  },
-  {
-    question: "What questions should an AI lead qualifier ask?",
-    answer:
-      "Stick to a short, consistent set: budget and readiness to move forward, timeline and urgency, fit and location, and whether the person you are speaking with makes the buying decision. The AI asks your questions in natural conversation, scores the answers, and tags the lead before anyone picks up.",
-  },
-  {
-    question: "How much do AI lead qualification calls cost?",
-    answer:
-      "Qualification calls run on the same business plans, starting at $149/month — most teams recover it from leads that used to go cold; full tiers on /pricing.",
-  },
-  {
-    question: "What happens to qualified leads?",
-    answer:
-      "Qualified leads are booked straight into a connected calendar or routed in your CRM with the transcript, score, and tags attached, so a salesperson follows up with full context instead of a cold callback. Unqualified leads are politely declined or tagged for nurture, so your team only works real opportunities.",
-  },
-];
-
 export const metadata: Metadata = {
   title,
   description,
@@ -149,15 +122,10 @@ export default function LeadQualificationPage() {
           "@id": `${SITE_URL}/ai-phone-call-automation/lead-qualification#breadcrumb`,
         },
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/ai-phone-call-automation/lead-qualification#faqpage`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(
+        faqs,
+        `${SITE_URL}/ai-phone-call-automation/lead-qualification#faqpage`
+      ),
     ],
   };
 

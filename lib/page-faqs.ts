@@ -218,3 +218,192 @@ export const homepageFaqs: PageFaq[] = [
       "Yes. Fusion Calling is fully remote and cloud-hosted, serving businesses across the US and internationally. Your existing business number and carrier stay exactly as they are — calls route to the AI agent with forwarding you control, and porting is never required. Setup, testing, and support all happen over calls and email, so there's nothing to install on-site.",
   },
 ];
+export const appointmentSettingFaqs: PageFaq[] = [
+  {
+    question: "What is AI appointment setting?",
+    answer:
+      "AI appointment setting uses voice agents to call new leads within minutes of inquiry, qualify them in natural conversation, and book the sales-ready ones directly into your calendar. It combines speed-to-lead on inbound inquiries with proactive outbound campaigns over stalled or dormant leads.",
+  },
+  {
+    question: "How is this different from AI cold calling?",
+    answer:
+      "Cold calling dials broad prospect lists to create interest from scratch; appointment setting works warm demand — fresh inquiries, quotes, and follow-ups — where speed decides who wins. Fusion Calling runs both on the same platform: read the AI cold calling software guide for the outbound side.",
+  },
+  {
+    question: "How fast does it contact new leads?",
+    answer:
+      "Minutes. Web forms, ad leads, and missed calls route to the agent automatically, and outreach starts while intent is highest. Teams typically see contact rates far above next-day manual callbacks.",
+  },
+  {
+    question: "What does AI appointment setting cost?",
+    answer:
+      "Plans start at $149/month with 500 included minutes — one extra booked job a month usually covers it; full tiers on /pricing.",
+  },
+  {
+    question: "Does it integrate with my CRM and calendar?",
+    answer:
+      "Yes. Bookings land in your real calendar availability, and every call writes outcomes, transcripts, and contact records to your CRM — plus Zapier links to 2,200+ apps. Nothing lives in a rep's notebook.",
+  },
+  {
+    question: "What happens to unqualified or uninterested leads?",
+    answer:
+      "They're tagged with the reason and recycled correctly: nurture sequences, future campaigns, or suppression. Your closers only spend time on prospects worth calling — and the data shows exactly why the rest didn't convert.",
+  },
+];
+
+export const coldCallingFaqs: PageFaq[] = [
+  {
+    question: "Is AI cold calling legal?",
+    answer:
+      "Outbound calling rules depend on your jurisdiction — in the US, the TCPA governs consent, calling hours, and do-not-call obligations. AI cold calling software does not exempt you from those rules. Fusion Calling supports TCPA-conscious workflows like time-of-day windows and opt-out handling, but compliance decisions and list consent remain your responsibility. Consult counsel for your specific program.",
+  },
+  {
+    question: "Does cold calling still work?",
+    answer:
+      "It works when speed and consistency are on your side — the two things AI improves most. The agent dials every lead, follows up on time, and never tires of the tenth objection. Most teams use it for re-engagement, follow-up, and appointment setting rather than top-of-funnel cold lists.",
+  },
+  {
+    question: "Can prospects tell the caller is an AI?",
+    answer:
+      "The conversation sounds natural: sub-second replies, realistic pacing, and it handles interruptions. Many businesses introduce the agent by name. What matters to prospects is getting useful answers quickly — and a warm transfer to a human the moment they ask for one.",
+  },
+  {
+    question: "How many calls can an AI agent make at once?",
+    answer:
+      "AI agents run many calls in parallel — capacity scales with your plan's included minutes rather than headcount; plans start at $149/month, details on /pricing.",
+  },
+  {
+    question: "How much does AI cold calling software cost?",
+    answer:
+      "Plans start at $149/month with 500 included minutes — compare tiers on /pricing or model your numbers with the ROI calculator.",
+  },
+  {
+    question: "What happens when a prospect wants a human?",
+    answer:
+      "The agent warm-transfers instantly to you or your team with the full transcript, the prospect's details, and the reason for the handoff. Hot prospects reach a closer while they are still interested — the AI handles the dialing; your people close.",
+  },
+];
+
+export const leadQualificationFaqs: PageFaq[] = [
+  {
+    question: "How fast should leads be called after they come in?",
+    answer:
+      "Within minutes. Contacting a lead within minutes instead of hours is one of the biggest levers on contact and conversion rates — prospects called back hours later have often already gone cold or chosen a competitor. An AI qualifier calls every new lead in minutes, around the clock.",
+  },
+  {
+    question: "Can AI qualification calls sync to my CRM?",
+    answer:
+      "Yes. Every call is logged to your CRM with the transcript, the qualification score, and the tags. Fusion Calling integrates with GoHighLevel via API and webhooks, with HubSpot, and with 2,200+ more apps through Zapier, so qualified leads land in the right pipeline without manual data entry.",
+  },
+  {
+    question: "What questions should an AI lead qualifier ask?",
+    answer:
+      "Stick to a short, consistent set: budget and readiness to move forward, timeline and urgency, fit and location, and whether the person you are speaking with makes the buying decision. The AI asks your questions in natural conversation, scores the answers, and tags the lead before anyone picks up.",
+  },
+  {
+    question: "How much do AI lead qualification calls cost?",
+    answer:
+      "Qualification calls run on the same business plans, starting at $149/month — most teams recover it from leads that used to go cold; full tiers on /pricing.",
+  },
+  {
+    question: "What happens to qualified leads?",
+    answer:
+      "Qualified leads are booked straight into a connected calendar or routed in your CRM with the transcript, score, and tags attached, so a salesperson follows up with full context instead of a cold callback. Unqualified leads are politely declined or tagged for nurture, so your team only works real opportunities.",
+  },
+];
+
+export const appointmentRemindersFaqs: PageFaq[] = [
+  {
+    question: "What are automated appointment reminder calls?",
+    answer:
+      "Automated appointment reminder calls are outbound phone calls an AI agent places before a scheduled visit to confirm it, answer questions, and reschedule or cancel on the spot. Unlike a one-way robocall, the agent holds a two-way conversation, updates your calendar and CRM, and texts a confirmation afterward.",
+  },
+  {
+    question: "Do automated reminder calls reduce no-shows?",
+    answer:
+      "Yes. Businesses consistently report meaningfully fewer no-shows after automated reminder calls — the size of the reduction varies by industry — because a live, conversational call is harder to ignore than a text. The AI confirms the appointment, offers to reschedule on the spot, and updates your calendar, so empty slots get refilled instead of lost.",
+  },
+  {
+    question: "Can the AI reschedule a missed appointment on the call?",
+    answer:
+      "Yes. When a caller wants to cancel, the AI offers the next available slots from your connected calendar, books the new time during the same call, and sends an SMS confirmation with the updated details. Your calendar and CRM are updated automatically, and the freed slot can be offered to your waitlist.",
+  },
+  {
+    question: "Do reminder calls work better than SMS alone?",
+    answer:
+      "For most businesses, yes. Calls reach people who miss or ignore texts, allow two-way confirmation, and handle rescheduling without an app. The strongest results usually come from combining the two: an AI reminder call for the conversation, with an SMS backup carrying the address, link, or intake form in writing.",
+  },
+  {
+    question: "How much do automated reminder calls cost?",
+    answer:
+      "Reminder calls draw from the same minute pool as inbound answering — plans start at $149/month; full tiers on /pricing.",
+  },
+  {
+    question: "Will callers know it is an AI calling?",
+    answer:
+      "Most businesses introduce the assistant by name in the greeting, so callers understand they are talking to an AI. What they notice is that the call is instant, polite, and gets the task done. An accurate reminder that respects their time beats a missed text or a busy front desk.",
+  },
+];
+
+export const afterHoursAnsweringFaqs: PageFaq[] = [
+  {
+    question: "What is an after-hours answering service?",
+    answer:
+      "An after-hours answering service picks up your business calls outside working hours — nights, weekends, and holidays. An AI version answers within two rings, triages emergencies to on-call staff, books routine callers into the next day, and delivers complete messages by morning.",
+  },
+  {
+    question: "How is this different from a 24/7 AI receptionist?",
+    answer:
+      "Same technology, narrower job: after-hours coverage focuses on nights and weekends with urgency triage as the centerpiece. A full AI phone call receptionist also handles daytime volume, sales conversations, and deeper workflows. Many businesses start with after-hours, then expand to 24/7 once they see the transcripts.",
+  },
+  {
+    question: "Will emergencies actually reach a human?",
+    answer:
+      "Yes — that's the core of the setup. You define what counts as urgent and who gets contacted; matching calls warm-transfer immediately with the transcript and caller details. Everything else becomes a booking or message, so on-call staff only get woken for real emergencies.",
+  },
+  {
+    question: "What does an AI after-hours service cost?",
+    answer:
+      "Plans start at $149/month with 500 included minutes — full tiers on /pricing; human after-hours services typically bill per minute plus base fees.",
+  },
+  {
+    question: "Can it book appointments overnight?",
+    answer:
+      "Yes. Non-urgent callers book into your next available slots on the call, with SMS confirmations in writing. Your morning starts with a fuller diary instead of a voicemail backlog.",
+  },
+  {
+    question: "How quickly can after-hours coverage go live?",
+    answer:
+      "Most deployments go live within days: forward the number after hours, set urgency rules and greetings, run test calls, and switch on. Because every overnight call is transcribed, you verify quality from the first morning.",
+  },
+  {
+    question: "Do I need a second phone number for after-hours coverage?",
+    answer:
+      "No. You keep your existing business number and set conditional forwarding so calls outside your hours route to the service. Callers dial the same number they always have, and daytime calls keep ringing your team exactly as before.",
+  },
+  {
+    question: "What is a warm transfer?",
+    answer:
+      "A live handoff instead of a cold patch-through: the AI connects the caller to your on-call staff member and passes the transcript, caller details, and reason for the transfer along — so nobody repeats themselves at 2am.",
+  },
+  {
+    question: "Will callers know they're talking to an AI?",
+    answer:
+      "The greeting can state the time context — 'you've reached our after-hours line' — and callers accept it readily; the alternative at 2am was voicemail. Conversations stay natural: callers can interrupt, change topics, and ask follow-up questions.",
+  },
+  {
+    question: "Can it answer more than one call at a time overnight?",
+    answer:
+      "Yes. Calls are answered in parallel, so a Friday-night surge or a storm-day spike never produces a busy signal — and your on-call staff only see the calls that match your urgency rules.",
+  },
+  {
+    question: "How do urgency rules decide what wakes a human?",
+    answer:
+      "You define them at setup: what counts as an emergency — an active leak, a pet in distress, post-op pain — who gets contacted for each, and how routine calls should end. Every call is classified against those rules, and you can tighten or relax them after reviewing the overnight transcripts.",
+  },
+  {
+    question: "Is an after-hours answering service worth the cost?",
+    answer:
+      "Compare it to the alternative: emergency callers rarely wait until morning — they call the next provider on the list. Plans start at $149/month with no after-hours premium, so a single saved job or booked appointment typically covers the month. Run your own numbers in the ROI calculator.",
+  },
+];

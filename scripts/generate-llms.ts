@@ -20,6 +20,11 @@ import {
   aiPhoneCallAutomationFaqs,
   aiVoiceAgentFaqs,
   aiReceptionistFaqs,
+  appointmentSettingFaqs,
+  coldCallingFaqs,
+  leadQualificationFaqs,
+  appointmentRemindersFaqs,
+  afterHoursAnsweringFaqs,
 } from "../lib/page-faqs";
 import { DIRECT_PLANS, WHOLESALE_PLANS } from "../lib/product-facts";
 
@@ -192,7 +197,27 @@ Compliance: call audio is encrypted in transit (TLS/SRTP) and at rest (AES-256).
   {
     path: "/ai-phone-call-automation/after-hours-answering",
     title: "After-Hours Answering Service with AI",
-    content: `AI after-hours answering service for nights, weekends, and holidays: every caller reaches a live answer in two rings instead of voicemail. Urgency rules decide what can't wait — emergencies warm-transfer to on-call staff instantly with transcript and caller details, routine callers book into tomorrow's real availability with SMS confirmations, and every overnight call arrives transcribed and tagged by morning. Covers overflow at peak hours with unlimited parallel calls. Works with your existing phone number via conditional forwarding; greetings state the time context. One workflow of AI phone call automation and the starting point before full 24/7 coverage with an AI receptionist. Pricing: same plans as everything else, from $149/mo with 500 included minutes — no night or weekend premium. FAQs: Q: Will emergencies reach a human? A: Yes — matching calls warm-transfer immediately with the transcript and caller details; everything else becomes a booking or message. Q: Can it book appointments overnight? A: Yes, into your next available slots with SMS confirmations. Q: How fast can it go live? A: Most deployments launch within days: forward the number, set urgency rules and greetings, run test calls, switch on.`,
+    content: `AI after-hours answering service for nights, weekends, and holidays: every caller reaches a live answer in two rings instead of voicemail. Urgency rules decide what can't wait — emergencies warm-transfer to on-call staff instantly with transcript and caller details, routine callers book into tomorrow's real availability with SMS confirmations, and every overnight call arrives transcribed and tagged by morning. Covers overflow at peak hours with unlimited parallel calls. Works with your existing phone number via conditional forwarding; greetings state the time context. One workflow of AI phone call automation and the starting point before full 24/7 coverage with an AI receptionist. Pricing: same plans as everything else, from $149/mo with 500 included minutes — no night or weekend premium. FAQs: ${afterHoursAnsweringFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
+  },
+  {
+    path: "/ai-phone-call-automation/appointment-setting",
+    title: "AI Appointment Setting Services",
+    content: `FAQs: ${appointmentSettingFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
+  },
+  {
+    path: "/ai-phone-call-automation/cold-calling",
+    title: "AI Cold Calling Software",
+    content: `FAQs: ${coldCallingFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
+  },
+  {
+    path: "/ai-phone-call-automation/lead-qualification",
+    title: "AI Lead Qualification Calls",
+    content: `FAQs: ${leadQualificationFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
+  },
+  {
+    path: "/ai-phone-call-automation/appointment-reminders",
+    title: "Automated Appointment Reminder Calls",
+    content: `FAQs: ${appointmentRemindersFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
   },
   {
     path: "/privacy",

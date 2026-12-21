@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
+import { appointmentSettingFaqs as faqs } from "@/lib/page-faqs";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 
 const title = "AI Appointment Setting Services";
@@ -74,39 +75,6 @@ const useCases = [
   },
 ];
 
-const faqs = [
-  {
-    question: "What is AI appointment setting?",
-    answer:
-      "AI appointment setting uses voice agents to call new leads within minutes of inquiry, qualify them in natural conversation, and book the sales-ready ones directly into your calendar. It combines speed-to-lead on inbound inquiries with proactive outbound campaigns over stalled or dormant leads.",
-  },
-  {
-    question: "How is this different from AI cold calling?",
-    answer:
-      "Cold calling dials broad prospect lists to create interest from scratch; appointment setting works warm demand — fresh inquiries, quotes, and follow-ups — where speed decides who wins. Fusion Calling runs both on the same platform: read the AI cold calling software guide for the outbound side.",
-  },
-  {
-    question: "How fast does it contact new leads?",
-    answer:
-      "Minutes. Web forms, ad leads, and missed calls route to the agent automatically, and outreach starts while intent is highest. Teams typically see contact rates far above next-day manual callbacks.",
-  },
-  {
-    question: "What does AI appointment setting cost?",
-    answer:
-      "Plans start at $149/month with 500 included minutes — one extra booked job a month usually covers it; full tiers on /pricing.",
-  },
-  {
-    question: "Does it integrate with my CRM and calendar?",
-    answer:
-      "Yes. Bookings land in your real calendar availability, and every call writes outcomes, transcripts, and contact records to your CRM — plus Zapier links to 2,200+ apps. Nothing lives in a rep's notebook.",
-  },
-  {
-    question: "What happens to unqualified or uninterested leads?",
-    answer:
-      "They're tagged with the reason and recycled correctly: nurture sequences, future campaigns, or suppression. Your closers only spend time on prospects worth calling — and the data shows exactly why the rest didn't convert.",
-  },
-];
-
 export const metadata: Metadata = {
   title,
   description,
@@ -158,15 +126,10 @@ export default function AiAppointmentSettingPage() {
           "@id": `${SITE_URL}/ai-phone-call-automation/appointment-setting#breadcrumb`,
         },
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/ai-phone-call-automation/appointment-setting#faqpage`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(
+        faqs,
+        `${SITE_URL}/ai-phone-call-automation/appointment-setting#faqpage`
+      ),
     ],
   };
 

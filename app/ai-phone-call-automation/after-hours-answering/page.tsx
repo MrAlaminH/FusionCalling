@@ -25,7 +25,8 @@ import {
   primaryButton,
   secondaryButton,
 } from "@/components/ui/button-styles";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
+import { afterHoursAnsweringFaqs as faqs } from "@/lib/page-faqs";
 import { SITE_URL } from "@/lib/site-url";
 import { PAGE_UPDATED } from "@/lib/page-updated";
 
@@ -286,69 +287,6 @@ const workflows = [
 
 const pricingChips = ["From $149/mo", "500 minutes included", "No night premium", "Live in days"];
 
-const faqs = [
-  {
-    question: "What is an after-hours answering service?",
-    answer:
-      "An after-hours answering service picks up your business calls outside working hours — nights, weekends, and holidays. An AI version answers within two rings, triages emergencies to on-call staff, books routine callers into the next day, and delivers complete messages by morning.",
-  },
-  {
-    question: "How is this different from a 24/7 AI receptionist?",
-    answer:
-      "Same technology, narrower job: after-hours coverage focuses on nights and weekends with urgency triage as the centerpiece. A full AI phone call receptionist also handles daytime volume, sales conversations, and deeper workflows. Many businesses start with after-hours, then expand to 24/7 once they see the transcripts.",
-  },
-  {
-    question: "Will emergencies actually reach a human?",
-    answer:
-      "Yes — that's the core of the setup. You define what counts as urgent and who gets contacted; matching calls warm-transfer immediately with the transcript and caller details. Everything else becomes a booking or message, so on-call staff only get woken for real emergencies.",
-  },
-  {
-    question: "What does an AI after-hours service cost?",
-    answer:
-      "Plans start at $149/month with 500 included minutes — full tiers on /pricing; human after-hours services typically bill per minute plus base fees.",
-  },
-  {
-    question: "Can it book appointments overnight?",
-    answer:
-      "Yes. Non-urgent callers book into your next available slots on the call, with SMS confirmations in writing. Your morning starts with a fuller diary instead of a voicemail backlog.",
-  },
-  {
-    question: "How quickly can after-hours coverage go live?",
-    answer:
-      "Most deployments go live within days: forward the number after hours, set urgency rules and greetings, run test calls, and switch on. Because every overnight call is transcribed, you verify quality from the first morning.",
-  },
-  {
-    question: "Do I need a second phone number for after-hours coverage?",
-    answer:
-      "No. You keep your existing business number and set conditional forwarding so calls outside your hours route to the service. Callers dial the same number they always have, and daytime calls keep ringing your team exactly as before.",
-  },
-  {
-    question: "What is a warm transfer?",
-    answer:
-      "A live handoff instead of a cold patch-through: the AI connects the caller to your on-call staff member and passes the transcript, caller details, and reason for the transfer along — so nobody repeats themselves at 2am.",
-  },
-  {
-    question: "Will callers know they're talking to an AI?",
-    answer:
-      "The greeting can state the time context — 'you've reached our after-hours line' — and callers accept it readily; the alternative at 2am was voicemail. Conversations stay natural: callers can interrupt, change topics, and ask follow-up questions.",
-  },
-  {
-    question: "Can it answer more than one call at a time overnight?",
-    answer:
-      "Yes. Calls are answered in parallel, so a Friday-night surge or a storm-day spike never produces a busy signal — and your on-call staff only see the calls that match your urgency rules.",
-  },
-  {
-    question: "How do urgency rules decide what wakes a human?",
-    answer:
-      "You define them at setup: what counts as an emergency — an active leak, a pet in distress, post-op pain — who gets contacted for each, and how routine calls should end. Every call is classified against those rules, and you can tighten or relax them after reviewing the overnight transcripts.",
-  },
-  {
-    question: "Is an after-hours answering service worth the cost?",
-    answer:
-      "Compare it to the alternative: emergency callers rarely wait until morning — they call the next provider on the list. Plans start at $149/month with no after-hours premium, so a single saved job or booked appointment typically covers the month. Run your own numbers in the ROI calculator.",
-  },
-];
-
 export const metadata: Metadata = {
   title,
   description,
@@ -413,15 +351,10 @@ export default function AfterHoursAnsweringPage() {
           text: s.text,
         })),
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/ai-phone-call-automation/after-hours-answering#faqpage`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(
+        faqs,
+        `${SITE_URL}/ai-phone-call-automation/after-hours-answering#faqpage`
+      ),
     ],
   };
 
