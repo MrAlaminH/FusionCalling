@@ -21,6 +21,12 @@ import {
   aiVoiceAgentFaqs,
   aiReceptionistFaqs,
 } from "../lib/page-faqs";
+import { DIRECT_PLANS, WHOLESALE_PLANS } from "../lib/product-facts";
+
+// Destructured for the prose blocks below that render plan prices verbatim,
+// so a price change in lib/product-facts flows through without edits here.
+const [directStarter, directPro, directEnterprise] = DIRECT_PLANS;
+const [wholesaleStarter, wholesaleGrowth, wholesaleScale] = WHOLESALE_PLANS;
 
 const PAGES: { path: string; title: string; content: string }[] = [
   {
@@ -37,7 +43,7 @@ Key features:
 - CRM integrations (HubSpot, GoHighLevel, 2,200+ apps)
 - SMS automation and calendar booking
 
-Pricing: Starter $149/mo (500 min), Pro $249/mo (1050 min), Enterprise $497/mo (2100 min). Every plan includes calendar integrations, SMS follow-ups, and full portal access; Pro adds inbound/outbound handling and private Slack support; Enterprise adds a custom trained voice plus dedicated support and a developer.`,
+Pricing: ${DIRECT_PLANS.map((p) => `${p.name} $${p.price}/mo (${p.includedMinutes} min)`).join(", ")}. Every plan includes calendar integrations, SMS follow-ups, and full portal access; Pro adds inbound/outbound handling and private Slack support; Enterprise adds a custom trained voice plus dedicated support and a developer.`,
   },
   {
     path: "/whitelabel",
@@ -45,9 +51,7 @@ Pricing: Starter $149/mo (500 min), Pro $249/mo (1050 min), Enterprise $497/mo (
     content: `Fusion Calling White-Label Partner Program: Resell AI voice agents under your own brand. Full brand control, custom domain (app.youragency.com), white-label dashboard, and API access.
 
 Partner tiers:
-- Starter: $99/mo for 6 sub-accounts
-- Growth: $299/mo for 20 sub-accounts
-- Scale: $499/mo for unlimited sub-accounts
+${WHOLESALE_PLANS.map((p) => `- ${p.name}: $${p.price}/mo for ${p.subAccounts} sub-accounts`).join("\n")}
 
 Benefits:
 - Keep 100% of what you charge clients
@@ -132,7 +136,7 @@ Comparison criteria: starting price, sub-accounts included, voice providers supp
   {
     path: "/pricing",
     title: "Pricing | AI Phone Call Automation | Fusion Calling",
-    content: `Simple, fair pricing for AI phone call automation. Starter $149/mo (500 min, 0 setup fee, full portal, all integrations), Pro $249/mo (1050 min, $799 setup, inbound/outbound handling, Slack support, custom LLM), Enterprise $497/mo (2100 min, $1250 setup, custom voice, dedicated support). All plans month-to-month with a 3-day free trial. Additional minutes: Starter $0.30, Pro $0.25, Enterprise $0.20. 99.9% uptime guarantee. FAQs: What is included in each plan, setup fee, overage, plan changes, contract, free trial. Compare at https://www.fusioncalling.com/pricing.`,
+    content: `Simple, fair pricing for AI phone call automation. ${directStarter.name} $${directStarter.price}/mo (${directStarter.includedMinutes} min, ${directStarter.setupFee} setup fee, full portal, all integrations), ${directPro.name} $${directPro.price}/mo (${directPro.includedMinutes} min, $${directPro.setupFee} setup, inbound/outbound handling, Slack support, custom LLM), ${directEnterprise.name} $${directEnterprise.price}/mo (${directEnterprise.includedMinutes} min, $${directEnterprise.setupFee} setup, custom voice, dedicated support). All plans month-to-month with a 3-day free trial. Additional minutes: ${DIRECT_PLANS.map((p) => `${p.name} ${p.overageRate.split("/")[0]}`).join(", ")}. 99.9% uptime guarantee. FAQs: What is included in each plan, setup fee, overage, plan changes, contract, free trial. Compare at https://www.fusioncalling.com/pricing.`,
   },
   {
     path: "/about",
@@ -146,7 +150,7 @@ Comparison criteria: starting price, sub-accounts included, voice providers supp
 
 Platform: Fusion Calling is a white-label AI voice automation platform. It deploys human-like AI phone agents that handle inbound and outbound calls 24/7 — answering questions, booking appointments, qualifying leads, taking voicemails — and lets agencies resell the entire platform under their own brand. Supported voice providers: Vapi, Retell AI, and ElevenLabs. Integrations: HubSpot, GoHighLevel, Google/Outlook calendars, Cal.com, and 2,200+ apps via Zapier. Uptime guarantee: 99.9% on every plan; customer satisfaction 4.8/5.
 
-Pricing: business plans are Starter $149/mo (500 included minutes), Pro $249/mo (1050 minutes), Enterprise $497/mo (2100 minutes) — month-to-month, 3-day free trial, $0 setup on Starter. Wholesale partner tiers: Starter $99/mo (6 sub-accounts), Growth $299/mo (20 sub-accounts), Scale $499/mo (unlimited). Partners keep 100% of what they charge clients. Guided launch: about 24 hours once approved; applications reviewed within 48 hours.
+Pricing: business plans are ${directStarter.name} $${directStarter.price}/mo (${directStarter.includedMinutes} included minutes), ${directPro.name} $${directPro.price}/mo (${directPro.includedMinutes} minutes), ${directEnterprise.name} $${directEnterprise.price}/mo (${directEnterprise.includedMinutes} minutes) — month-to-month, 3-day free trial, $0 setup on Starter. Wholesale partner tiers: ${wholesaleStarter.name} $${wholesaleStarter.price}/mo (${wholesaleStarter.subAccounts} sub-accounts), ${wholesaleGrowth.name} $${wholesaleGrowth.price}/mo (${wholesaleGrowth.subAccounts} sub-accounts), ${wholesaleScale.name} $${wholesaleScale.price}/mo (${wholesaleScale.subAccounts}). Partners keep 100% of what they charge clients. Guided launch: about 24 hours once approved; applications reviewed within 48 hours.
 
 Compliance: call audio is encrypted in transit (TLS/SRTP) and at rest (AES-256). US outbound dialing follows the TCPA; recording consent rules vary by state and country.`,
   },
@@ -275,7 +279,7 @@ function generateLLMS(): string {
     `## White-Label Partner Program`,
     ``,
     `- [Partner Program](${SITE_URL}/whitelabel): Resell AI voice agents under your own agency brand. Full brand control, custom domain (e.g. app.youragency.com), white-label dashboard, and API access.`,
-    `- [Partner Pricing & Tiers](${SITE_URL}/whitelabel#pricing): Starter, Growth, and Scale partner tiers from $99 to $499/month based on the number of sub-accounts. Partners keep 100% of what they charge clients.`,
+    `- [Partner Pricing & Tiers](${SITE_URL}/whitelabel#pricing): Starter, Growth, and Scale partner tiers from $${wholesaleStarter.price} to $${wholesaleScale.price}/month based on the number of sub-accounts. Partners keep 100% of what they charge clients.`,
     `- [Revenue Calculator](${SITE_URL}/calculator): Estimate your recurring revenue based on number of clients and your per-client pricing.`,
     `- [Partner Benefits](${SITE_URL}/whitelabel#benefits): How It Works, onboarding, support levels, and earnings model.`,
     `- [Onboarding Guide](${SITE_URL}/whitelabel/onboarding): Step-by-step partner launch — 3-day free trial, branding, telephony, resale pricing, and first client sub-account, with links into the docs.`,
@@ -290,7 +294,7 @@ function generateLLMS(): string {
   `## Product`,
 
     `- [Home](${SITE_URL}/): AI phone call automation overview with a live demo.`,
-    `- [Pricing](${SITE_URL}/pricing): Starter $149/mo, Pro $249/mo, Enterprise $497/mo — month-to-month, 14-day guarantee.`,
+    `- [Pricing](${SITE_URL}/pricing): ${DIRECT_PLANS.map((p) => `${p.name} $${p.price}/mo`).join(", ")} — month-to-month, 14-day guarantee.`,
     `- [Live Demo](${SITE_URL}/#show-case): Try an outbound or inbound AI call instantly.`,
     `- [After-Hours Answering Service with AI](${SITE_URL}/ai-phone-call-automation/after-hours-answering): AI coverage for nights, weekends, and holidays — emergency triage with warm transfers, next-day booking, morning transcripts. From $149/mo.`,
     `- [AI Phone Answering Service Buyer's Guide](${SITE_URL}/ai-phone-answering-service): What an AI phone answering service includes, what it costs ($149/mo flat, no per-minute billing), and how it beats voicemail, human services, and in-house hires.`,
@@ -322,7 +326,7 @@ function generateLLMS(): string {
     ``,
     `## Help & Contact`,
     ``,
-    `- [FAQ](${SITE_URL}/faq): Direct answers to the most-asked questions — pricing ($149–$497/mo business, $99/mo+ wholesale), launch time (24 hours once approved; applications reviewed within 48 hours), supported providers, and compliance.`,
+    `- [FAQ](${SITE_URL}/faq): Direct answers to the most-asked questions — pricing ($${directStarter.price}–$${directEnterprise.price}/mo business, $${wholesaleStarter.price}/mo+ wholesale), launch time (24 hours once approved; applications reviewed within 48 hours), supported providers, and compliance.`,
     `- [Contact](${SITE_URL}/contact): Email hello@fusioncalling.com, phone +1 (914) 639-4069, or book a discovery call.`,
     `- [About](${SITE_URL}/about): Who builds Fusion Calling — founded 2025 by Alamin, serving 100+ agencies and businesses.`,
     ``,
