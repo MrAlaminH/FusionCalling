@@ -25,7 +25,7 @@ import {
   primaryButton,
   secondaryButton,
 } from "@/components/ui/button-styles";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import { PAGE_UPDATED } from "@/lib/page-updated";
 
@@ -430,7 +430,7 @@ export default function AfterHoursAnsweringPage() {
       <script
         id="after-hours-answering-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
       <main id="main" className="min-h-screen w-full bg-black">
         <Navbar />

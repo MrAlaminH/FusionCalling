@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GEO_SOURCES } from "@/lib/seo";
+import { GEO_SOURCES, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import {
   PRODUCT_TUTORIAL_VIDEO,
@@ -63,7 +63,7 @@ export default function DocsHub() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
               {

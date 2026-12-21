@@ -6,7 +6,7 @@ import Pricing from "@/components/white-label/Pricing";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
 import PostFaq from "@/components/blog/PostFaq";
 import CTA from "@/components/white-label/CTA";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { WHOLESALE_PLANS } from "@/lib/product-facts";
 import {
   AGENCY_WHITE_LABEL_VIDEO,
@@ -209,7 +209,7 @@ export default function ResellerProgramPage() {
       <script
         id="reseller-program-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(rpSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(rpSchema) }}
       />
       <WhiteLabelNavbar />
       <main id="main" className="min-h-screen w-full bg-black">

@@ -10,7 +10,7 @@ import {
   Store,
 } from "lucide-react";
 import { SITE_URL } from "@/lib/site-url";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Reveal } from "@/components/ui/reveal";
@@ -221,7 +221,7 @@ export default function AboutPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(aboutJsonLd) }}
       />
       <main id="main" className="min-h-screen w-full bg-black text-white">
         <Navbar />

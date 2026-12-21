@@ -5,7 +5,7 @@ import CTA from "@/components/white-label/CTA";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
 import { whitelabelCaseStudies } from "@/lib/whitelabel-case-studies";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 
 const title = "White-Label AI Voice Partner Case Studies";
 const description =
@@ -82,7 +82,7 @@ export default function WhitelabelCaseStudiesHub() {
       <script
         id="case-studies-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(schema) }}
       />
       <WhiteLabelNavbar />
       <main id="main" className="min-h-screen w-full bg-black">

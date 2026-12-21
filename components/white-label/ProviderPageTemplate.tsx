@@ -31,6 +31,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 import AmbientBackground from "@/components/ambient-background";
 import { whitelabelCaseStudies } from "@/lib/whitelabel-case-studies";
+import { jsonLdStringify } from "@/lib/seo";
 
 export type CompareLink = { href: string; title: string; note: string };
 
@@ -134,7 +135,7 @@ export default function ProviderPageTemplate({
       <script
         id={`${slug}-schema`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(schema) }}
       />
       <WhiteLabelNavbar links={navbarLinks} />
       <main id="main" className="relative isolate min-h-screen w-full bg-[#0b0705]">

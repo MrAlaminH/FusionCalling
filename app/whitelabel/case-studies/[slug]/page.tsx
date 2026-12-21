@@ -10,7 +10,7 @@ import {
 import { whitelabelProviders } from "@/lib/whitelabel-providers";
 import { whitelabelLocations } from "@/lib/whitelabel-locations";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { truncateAtWord } from "@/lib/utils";
 
 
@@ -66,7 +66,7 @@ export default function CaseStudyDetailPage({
       <script
         id="case-study-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSchema(cs)) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(buildSchema(cs)) }}
       />
       <WhiteLabelNavbar />
       <main id="main" className="min-h-screen w-full bg-black">

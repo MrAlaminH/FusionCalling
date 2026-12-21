@@ -10,7 +10,7 @@ import Sources from "@/components/sources";
 import CallDemo from "@/components/call-demo";
 import { Reveal } from "@/components/ui/reveal";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import { PAGE_UPDATED } from "@/lib/page-updated";
 
@@ -308,7 +308,7 @@ export default function AiPhoneCallReceptionistPage() {
       <script
         id="ai-phone-call-receptionist-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
       <main
         id="main"

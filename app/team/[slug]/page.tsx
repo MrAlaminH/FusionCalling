@@ -6,6 +6,7 @@ import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 import { authors, getAuthor } from "@/lib/authors";
 import { blogPosts } from "@/lib/blog-posts";
 import Navbar from "@/components/Navbar";
+import { jsonLdStringify } from "@/lib/seo";
 
 // Bylines live on the BlogPost record (post.author, lib/blog-posts.ts);
 // voice-team owns everything not explicitly attributed.
@@ -133,7 +134,7 @@ export default function TeamMemberPage({
       <script
         id={`${author.slug}-schema`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
 
       <Navbar />

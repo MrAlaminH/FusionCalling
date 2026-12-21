@@ -8,7 +8,7 @@ import { BestPracticesSection } from "./components/best-practices";
 import { CommonUseCasesSection } from "./components/common-use-cases";
 import { TroubleshootingSection } from "./components/troubleshooting";
 import { QuickReferenceSection } from "./components/quick-reference";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import {
   PRODUCT_TUTORIAL_VIDEO,
@@ -48,7 +48,7 @@ export default function AgentConfigurationPage() {
         id="agent-config-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
               {

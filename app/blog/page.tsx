@@ -2,7 +2,7 @@ import { SITE_URL } from "@/lib/site-url";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { breadcrumbSchema, buildOpenGraph, itemListSchema } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, itemListSchema, jsonLdStringify } from "@/lib/seo";
 import { blogPostsByDate, getFeaturedPost } from "@/lib/blog-posts";
 import BlogGrid from "@/components/blog/BlogGrid";
 
@@ -34,7 +34,7 @@ export default function BlogPage() {
         id="blog-index-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
               breadcrumbSchema([

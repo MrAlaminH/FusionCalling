@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ThemeInit from "@/components/theme-init";
 import Sources from "@/components/sources";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 import { aiVoiceAgentFaqs as faqs } from "@/lib/page-faqs";
 
@@ -160,7 +160,7 @@ export default function AiVoiceAgentPage() {
       <script
         id="ai-voice-agent-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
       <main
         id="main"
