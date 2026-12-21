@@ -4,7 +4,7 @@ import CTA from "@/components/white-label/CTA";
 import PostFaq from "@/components/blog/PostFaq";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
 import { SITE_URL } from "@/lib/site-url";
-import { breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, jsonLdStringify, webPageSchema } from "@/lib/seo";
 import { buildOpenGraph } from "@/lib/seo";
 import { WHOLESALE_STARTER } from "@/lib/product-facts";
 import {
@@ -86,7 +86,7 @@ export default function WhitelabelComparePage() {
       <script
         id="compare-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(schema) }}
       />
       <WhiteLabelNavbar />
       <main id="main" className="min-h-screen w-full bg-black">

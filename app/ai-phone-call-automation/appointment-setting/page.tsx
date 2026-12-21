@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 
 const title = "AI Appointment Setting Services";
@@ -175,7 +175,7 @@ export default function AiAppointmentSettingPage() {
       <script
         id="ai-appointment-setting-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
       <main id="main" className="min-h-screen w-full bg-black">
         <Navbar />

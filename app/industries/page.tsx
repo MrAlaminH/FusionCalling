@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { industries } from "@/lib/industries";
 import { SITE_URL } from "@/lib/site-url";
-import { buildOpenGraph, itemListSchema } from "@/lib/seo";
+import { buildOpenGraph, itemListSchema, jsonLdStringify } from "@/lib/seo";
 import PostFaq from "@/components/blog/PostFaq";
 
 // Single source for the hub FAQ: the FAQPage schema node and the visible
@@ -44,7 +44,7 @@ export default function IndustriesHubPage() {
         id="industries-index-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
               {

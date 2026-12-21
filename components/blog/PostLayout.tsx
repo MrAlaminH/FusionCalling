@@ -11,6 +11,7 @@ import PostFaq from "@/components/blog/PostFaq";
 import PostToc from "@/components/blog/PostToc";
 import ReadingProgress from "@/components/docs/reading-progress";
 import { getRelatedPosts } from "@/lib/blog-posts";
+import { jsonLdStringify } from "@/lib/seo";
 
 export type PostTocItem = { id: string; title: string };
 
@@ -94,7 +95,7 @@ export default function PostLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: jsonLdStringify({
               "@context": "https://schema.org",
               "@graph": [videoObjectSchema(heroVideo, `/blog/${post.slug}`)],
             }),

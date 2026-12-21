@@ -3,7 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Sources from "@/components/sources";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 
 const title = "Automated Appointment Reminder Calls";
@@ -177,7 +177,7 @@ export default function AppointmentRemindersPage() {
       <script
         id="appointment-reminders-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
       <main id="main" className="min-h-screen w-full bg-black">
         <Navbar />

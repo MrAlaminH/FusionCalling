@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/site-url";
 import { pageUpdated } from "@/lib/page-updated";
 import { generateIndustryStats, generateIndustryExpertQuote } from "@/lib/industry-seo";
 import { LAUNCH, SATISFACTION, UPTIME_SLA } from "@/lib/product-facts";
+import { jsonLdStringify } from "@/lib/seo";
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -90,7 +91,7 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

@@ -7,7 +7,7 @@ import Tools from "@/components/Tools";
 import Footer from "@/components/Footer";
 import type { Metadata } from "next";
 import { CONTENT_LAST_UPDATED, SITE_URL } from "@/lib/site-url";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 
 // Below-the-fold sections are code-split so their JavaScript is not part of
 // the initial page bundle. They still render server-side (default ssr:true)
@@ -197,7 +197,7 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
       <main id="main" data-theme-scope suppressHydrationWarning className="min-h-screen w-full bg-black">
       {/* Pre-paint theme boot: stored choice → system preference → dark.

@@ -10,7 +10,7 @@ import { SmsCampaignsSection } from "./components/sms-campaigns";
 import { QuickReferenceSection } from "./components/quick-reference";
 import { FaqSection } from "./components/faq";
 import { ComplianceSection, GettingHelpSection } from "./components/compliance";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 
 const title = "AI Voice SMS & Messaging Guide";
@@ -60,7 +60,7 @@ export default function SmsMessagingDocsPage() {
         id="sms-messaging-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
               {

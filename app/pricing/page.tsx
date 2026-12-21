@@ -11,6 +11,7 @@ import {
   videoObjectSchema,
 } from "@/lib/videos";
 import VideoEmbed from "@/components/video-embed";
+import { jsonLdStringify } from "@/lib/seo";
 
 const PricingSection = dynamic(() => import("@/components/pricing-section"), { ssr: true });
 
@@ -220,7 +221,7 @@ export default function PricingPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(pricingJsonLd) }}
       />
       <main
         id="main"

@@ -38,7 +38,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 import { DIRECT_PLANS, type DirectPlan } from "@/lib/product-facts";
 
@@ -448,7 +448,7 @@ export default function AiAnsweringServicePage() {
       <script
         id="ai-phone-answering-service-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
       <main
         id="main"

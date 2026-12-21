@@ -7,6 +7,7 @@ import {
   GLOSSARY_LAST_UPDATED,
 } from "@/lib/glossary";
 import { SITE_URL } from "@/lib/site-url";
+import { jsonLdStringify } from "@/lib/seo";
 
 function hashSlug(s: string): number {
   let h = 0;
@@ -157,7 +158,7 @@ export default function GlossaryTermPage({ term }: { term: GlossaryTerm }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
 
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Sources from "@/components/sources";
 import { comparisons } from "@/lib/comparisons";
 import { WHOLESALE_STARTER } from "@/lib/product-facts";
-import { breadcrumbSchema, articleSchema, faqSchema, buildOpenGraph } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import { PAGE_UPDATED } from "@/lib/page-updated";
 
@@ -140,7 +140,7 @@ export default function PricingBenchmarkPage() {
       <script
         id="ai-receptionist-pricing-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
       <main id="main" className="min-h-screen w-full bg-black">
         <Navbar />

@@ -4,7 +4,7 @@ import CTA from "@/components/white-label/CTA";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
 import { whitelabelLocations } from "@/lib/whitelabel-locations";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { truncateAtWord } from "@/lib/utils";
 
 const title = "White-Label AI Voice Agents by US State";
@@ -80,7 +80,7 @@ export default function WhitelabelLocationsHub() {
       <script
         id="locations-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(schema) }}
       />
       <WhiteLabelNavbar />
       <main id="main" className="min-h-screen w-full bg-black">

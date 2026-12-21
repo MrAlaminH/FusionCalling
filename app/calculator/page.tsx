@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import VoiceCalculator from "./VoiceCalculator";
-import { buildOpenGraph, GEO_SOURCES } from "@/lib/seo";
+import { GEO_SOURCES, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/site-url";
@@ -85,7 +85,7 @@ export default function CalculatorPage() {
       <script
         id="calculator-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(calculatorJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(calculatorJsonLd) }}
       />
       <Navbar />
       <section className="bg-black text-white border-b border-brand/20">

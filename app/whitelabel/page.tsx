@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/lib/site-url";
-import { breadcrumbSchema, faqSchema, webPageSchema, buildOpenGraph } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify, webPageSchema } from "@/lib/seo";
 import { pageUpdated } from "@/lib/page-updated";
 import WhiteLabelNavbar from "@/components/white-label-navbar";
 import ThemeInit from "@/components/theme-init";
@@ -127,7 +127,7 @@ export default function WhiteLabelPage() {
           <script
             id="whitelabel-schema"
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+            dangerouslySetInnerHTML={{ __html: jsonLdStringify(schema) }}
           />
       <main id="main" data-theme-scope suppressHydrationWarning className="min-h-screen w-full bg-black">
       {/* Pre-paint theme boot — see app/page.tsx; same scoped light rules. */}

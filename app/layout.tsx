@@ -9,6 +9,7 @@ import { PostHogProvider } from "./providers";
 import ThemeSync from "@/components/theme-sync";
 import { SITE_URL } from "@/lib/site-url";
 import { DIRECT_PLANS } from "@/lib/product-facts";
+import { jsonLdStringify } from "@/lib/seo";
 
 // WhatsApp launcher is below-the-fold UI (fixed button) with its own client JS.
 // Loaded client-only and deferred so it never competes with LCP/hydration.
@@ -147,7 +148,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: jsonLdStringify({
               "@context": "https://schema.org",
               "@graph": [
                 {
