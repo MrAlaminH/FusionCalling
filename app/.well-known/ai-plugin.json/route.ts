@@ -17,7 +17,7 @@ const manifest = {
   auth: { type: "none" },
   api: {
     type: "openapi",
-    url: `${SITE_URL}/api/docs/openapi.json`,
+    url: `${SITE_URL}/openapi.json`,
     is_user_authenticated: false,
   },
   logo_url: `${SITE_URL}/logo.webp`,
