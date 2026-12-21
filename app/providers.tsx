@@ -39,7 +39,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
       if (cancelled) return;
       const posthog = posthogModule.default;
       posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY, {
-        api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "",
+        api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
         capture_pageleave: true,
         capture_pageview: false, // Disabled; we capture pageviews manually
       });
