@@ -20,6 +20,7 @@ const AnimatedStatistics = () => {
 
   const sectionRef = useRef<HTMLElement>(null);
   const animationTriggered = useRef(false);
+  const rafRef = useRef(0);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -42,10 +43,12 @@ const AnimatedStatistics = () => {
       if (section) {
         observer.unobserve(section);
       }
+      cancelAnimationFrame(rafRef.current);
     };
   }, []);
 
   const startAnimation = () => {
+    cancelAnimationFrame(rafRef.current);
     // Reset to zero so the count-up animation still plays on first view.
     setCounters({ projects: 0, hours: 0, calls: 0 });
     const duration = 1500;
@@ -64,11 +67,11 @@ const AnimatedStatistics = () => {
       });
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        rafRef.current = requestAnimationFrame(animate);
       }
     };
 
-    requestAnimationFrame(animate);
+    rafRef.current = requestAnimationFrame(animate);
   };
 
   const statItems = [

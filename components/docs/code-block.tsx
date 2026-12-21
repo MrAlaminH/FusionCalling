@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { SyntaxHighlighter, vscDarkPlus } from "./highlighter";
+import { useCopied } from "@/lib/use-copied";
 import { Copy, Check } from "lucide-react";
 
 interface CodeBlockProps {
@@ -15,16 +15,10 @@ export default function CodeBlock({
   language,
   filename,
 }: CodeBlockProps) {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopied();
 
   const copyToClipboard = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy code:", err);
-    }
+    if (!(await copy(code))) console.error("Failed to copy code");
   };
 
   return (
