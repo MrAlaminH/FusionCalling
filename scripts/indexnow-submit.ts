@@ -13,6 +13,8 @@ import {
   indexNowKeyLocation,
 } from "../lib/indexnow";
 
+const resolvedIndexNowKey = process.env.INDEXNOW_KEY ?? INDEXNOW_KEY;
+
 const SITE_URL = (
   process.env.SITE_URL ||
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -21,7 +23,7 @@ const SITE_URL = (
   .trim()
   .replace(/\/+$/, "");
 
-const KEY_LOCATION = indexNowKeyLocation(SITE_URL);
+const KEY_LOCATION = indexNowKeyLocation(SITE_URL, resolvedIndexNowKey);
 
 // Single shared timeout so a stalled peer can never hang the deploy step.
 function withTimeout(ms = 15_000): AbortSignal {
@@ -56,7 +58,7 @@ async function submitToEndpoint(
 ): Promise<void> {
   const body = {
     host: new URL(SITE_URL).host,
-    key: INDEXNOW_KEY,
+    key: resolvedIndexNowKey,
     keyLocation: KEY_LOCATION,
     urlList: urls,
   };
@@ -87,7 +89,9 @@ async function submitToEndpoint(
 
 async function main() {
   console.log(`IndexNow submit for ${SITE_URL}`);
-  console.log(`Key: ${INDEXNOW_KEY}`);
+  console.log(
+    `Key configured: yes (${resolvedIndexNowKey.length} chars, source: ${process.env.INDEXNOW_KEY ? "env" : "lib fallback"})`,
+  );
   console.log(`Key location: ${KEY_LOCATION}\n`);
 
   const urls = await fetchSitemapUrls();
