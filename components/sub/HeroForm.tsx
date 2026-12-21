@@ -1,7 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { usePostHog } from "posthog-js/react";
 import { Input } from "@/components/ui/input";
 
 const PhoneInputComponent = dynamic(
@@ -26,7 +25,6 @@ export default function HeroForm() {
     phone: boolean;
     agent: boolean;
   }>({ name: false, email: false, phone: false, agent: false });
-  const posthog = usePostHog();
   const markTouched = (field: keyof typeof touched) =>
     setTouched((t) => ({ ...t, [field]: true }));
 
@@ -53,11 +51,17 @@ export default function HeroForm() {
     );
   };
 
-  const handleCallComplete = () => {
-    // First analytics on the site's highest-intent action.
-    posthog?.capture("demo_call_placed", {
-      selectedAgent: selectedAgent || null,
-    });
+  // First analytics on the site's highest-intent action, fetched only when the
+  // slider completes so posthog-js never ships in the initial bundle.
+  const handleCallComplete = async () => {
+    try {
+      const { default: posthog } = await import("posthog-js");
+      posthog.capture("demo_call_placed", {
+        selectedAgent: selectedAgent || null,
+      });
+    } catch {
+      // analytics must never break the demo-call success path
+    }
     setStatus("success");
     resetInputs();
   };
