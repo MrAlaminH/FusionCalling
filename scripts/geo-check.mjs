@@ -109,7 +109,10 @@ await check("ai-plugin.json: valid manifest", () => {
   assert.equal(plugin.status, 200);
   const json = JSON.parse(plugin.text);
   assert.equal(json.schema_version, "v1");
-  assert.ok(json.api?.url?.endsWith("/api/docs/openapi.json"), "api.url must point at the OpenAPI spec");
+  // Manifest moved to the canonical static spec URL (advisor/integration 5ec4434).
+  // endsWith keeps the legacy /api/docs/openapi.json path passing during the
+  // transition window (it 301s to the canonical file).
+  assert.ok(json.api?.url?.endsWith("/openapi.json"), "api.url must point at the canonical /openapi.json spec");
 });
 
 // -- sitemap ------------------------------------------------------------------

@@ -202,22 +202,22 @@ Compliance: call audio is encrypted in transit (TLS/SRTP) and at rest (AES-256).
   {
     path: "/ai-phone-call-automation/appointment-setting",
     title: "AI Appointment Setting Services",
-    content: `FAQs: ${appointmentSettingFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
+    content: `AI appointment setting that calls new leads within minutes, qualifies them in natural conversation, and books sales-ready prospects straight into your calendar — with unqualified leads tagged and recycled into nurture. FAQs: ${appointmentSettingFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
   },
   {
     path: "/ai-phone-call-automation/cold-calling",
     title: "AI Cold Calling Software",
-    content: `FAQs: ${coldCallingFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
+    content: `AI cold calling software for outbound campaigns: natural conversational dialing with TCPA-conscious controls, instant warm transfer the moment a prospect wants a human, and every outcome logged to your CRM. FAQs: ${coldCallingFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
   },
   {
     path: "/ai-phone-call-automation/lead-qualification",
     title: "AI Lead Qualification Calls",
-    content: `FAQs: ${leadQualificationFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
+    content: `AI lead qualification calls that reach every new lead within minutes, score them against your criteria in natural conversation, and sync transcripts, scores, and tags to your CRM. FAQs: ${leadQualificationFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
   },
   {
     path: "/ai-phone-call-automation/appointment-reminders",
     title: "Automated Appointment Reminder Calls",
-    content: `FAQs: ${appointmentRemindersFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
+    content: `Automated appointment reminder calls that cut no-shows: a two-way conversational call that confirms, reschedules, or cancels on the spot and updates your calendar and CRM automatically. FAQs: ${appointmentRemindersFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
   },
   {
     path: "/privacy",
