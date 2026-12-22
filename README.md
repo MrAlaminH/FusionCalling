@@ -125,12 +125,13 @@ Custom APIs       → External Calendar API, External Leads API, webhooks
 
 ### Run the website locally
 
-Prerequisites: Node.js 18+, npm.
+Prerequisites: Node.js 20+, npm.
 
 ```bash
 git clone https://github.com/MrAlaminH/FusionCalling.git
 cd FusionCalling
 npm install
+cp .env.example .env.local   # then fill in the values
 npm run dev
 ```
 
@@ -142,6 +143,8 @@ Open [http://localhost:3000](http://localhost:3000).
 npm run build
 npm start
 ```
+
+`npm run build` regenerates the tracked `public/llms.txt` and `public/llms-full.txt`, so seeing them modified after a local build is expected.
 
 ---
 

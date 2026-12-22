@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site-url";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -71,7 +71,7 @@ export default function ContactPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(contactJsonLd) }}
       />
       <main id="main" className="min-h-screen w-full bg-black text-white">
         <Navbar />

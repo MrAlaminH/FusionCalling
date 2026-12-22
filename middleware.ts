@@ -33,6 +33,8 @@ async function handleMarkdown(request: NextRequest) {
   const target = new URL(request.url);
   let origin: Response;
   try {
+    // 5s cap: the origin is this same deployment's prerendered pages, so p95
+    // is far below it; a timeout still falls back to correct HTML below.
     origin = await fetch(target.toString(), {
       headers: {
         accept: "text/html",
@@ -40,6 +42,7 @@ async function handleMarkdown(request: NextRequest) {
         "user-agent":
           request.headers.get("user-agent") ?? "markdown-negotiation",
       },
+      signal: AbortSignal.timeout(5_000),
     });
   } catch {
     return NextResponse.next();
@@ -50,16 +53,39 @@ async function handleMarkdown(request: NextRequest) {
   if (!origin.ok || !contentType.includes("text/html")) {
     return NextResponse.next();
   }
+  // Fast path: content-length pre-check (absent on compressed responses).
   const lengthHeader = origin.headers.get("content-length");
   if (lengthHeader && Number(lengthHeader) > MAX_ORIGIN_BYTES) {
     return NextResponse.next();
   }
-
-  const html = await origin.text();
-  if (html.length > MAX_ORIGIN_BYTES) {
+  if (!origin.body) {
     return NextResponse.next();
   }
+
+  // Stream with a running BYTE cap: string .length counts UTF-16 code units,
+  // so a pre-buffered check undercounts multibyte pages (and explodes memory
+  // buffering oversized bodies first). Decode incrementally with
+  // { stream: true } + final flush so multibyte chars split across chunks
+  // aren't corrupted.
+  const reader = origin.body.getReader();
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let html = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    bytes += value.byteLength;
+    if (bytes > MAX_ORIGIN_BYTES) {
+      await reader.cancel();
+      return NextResponse.next();
+    }
+    html += decoder.decode(value, { stream: true });
+  }
+  html += decoder.decode();
+
   const markdown = htmlToMarkdownDocument(html);
+  // HEAD converts too (body discarded): x-markdown-tokens/x-original-tokens
+  // are the feature's contract, so agents probing with HEAD still get them.
   const body = request.method === "HEAD" ? "" : markdown;
 
   return new Response(body, {

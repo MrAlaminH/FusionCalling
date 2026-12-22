@@ -1,4 +1,5 @@
 import CodeBlock from "@/components/docs/code-block";
+import { HighlightedCode } from "@/components/docs/code-block";
 import Callout from "@/components/docs/callout";
 import CodeTabs from "@/components/docs/code-tabs";
 
@@ -83,16 +84,33 @@ export default function ApiAuthentication() {
             language: "bash",
             label: "cURL",
             code: `curl -X GET "https://app.fusioncalling.com/api/calendar/external/v1/events" \\
-  -H "Authorization: Bearer bf207bcf-c0de-4067-bd28-45728bd305aa"`,
+  -H "Authorization: Bearer your-api-key-here"`,
+            panel: (
+              <HighlightedCode
+                code={`curl -X GET "https://app.fusioncalling.com/api/calendar/external/v1/events" \\
+  -H "Authorization: Bearer your-api-key-here"`}
+                language="bash"
+              />
+            ),
           },
           {
             language: "javascript",
             label: "JavaScript",
             code: `const response = await fetch('https://app.fusioncalling.com/api/calendar/external/v1/events', {
   headers: {
-    'Authorization': 'Bearer bf207bcf-c0de-4067-bd28-45728bd305aa'
+    'Authorization': 'Bearer your-api-key-here'
   }
 });`,
+            panel: (
+              <HighlightedCode
+                code={`const response = await fetch('https://app.fusioncalling.com/api/calendar/external/v1/events', {
+  headers: {
+    'Authorization': 'Bearer your-api-key-here'
+  }
+});`}
+                language="javascript"
+              />
+            ),
           },
           {
             language: "python",
@@ -100,13 +118,28 @@ export default function ApiAuthentication() {
             code: `import requests
 
 headers = {
-    'Authorization': 'Bearer bf207bcf-c0de-4067-bd28-45728bd305aa'
+    'Authorization': 'Bearer your-api-key-here'
 }
 
 response = requests.get(
     'https://app.fusioncalling.com/api/calendar/external/v1/events',
     headers=headers
 )`,
+            panel: (
+              <HighlightedCode
+                code={`import requests
+
+headers = {
+    'Authorization': 'Bearer your-api-key-here'
+}
+
+response = requests.get(
+    'https://app.fusioncalling.com/api/calendar/external/v1/events',
+    headers=headers
+)`}
+                language="python"
+              />
+            ),
           },
         ]}
       />

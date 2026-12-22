@@ -20,8 +20,10 @@ import {
   FEATURE_UPDATES,
   LAUNCH,
   WHOLESALE_PLANS,
+  wholesalePricingSummary,
 } from "../lib/product-facts";
 import { industries } from "../lib/industries";
+import * as pageFaqs from "../lib/page-faqs";
 
 /** All .tsx file paths under a top-level repo dir, as "../app/..."-style relative strings. */
 function tsxFilesUnder(dir: "app" | "components"): string[] {
@@ -119,6 +121,19 @@ for (const slug of Object.keys(blogFaqs)) {
     blogPosts.some((p) => p.slug === slug),
     `blogFaqs: key "${slug}" has no matching blog post`
   );
+}
+
+// FAQ registries in lib/page-faqs power page JSON-LD and the AI feed; an
+// empty answer would ship a blank <Answer> to crawlers. One generic sweep over
+// every export so new registries are covered without touching this file.
+for (const [name, faqs] of Object.entries(pageFaqs)) {
+  if (!Array.isArray(faqs)) continue;
+  faqs.forEach((faq, i) => {
+    assert.ok(
+      faq.answer.trim().length > 0,
+      `page-faqs: ${name}[${i}] ("${faq.question}") has an empty answer`
+    );
+  });
 }
 
 // Whitelabel registry: gohighlevel included (drives sitemap + cross-links).
@@ -300,6 +315,27 @@ for (const p of DIRECT_PLANS) {
     `pricing-section.tsx: monthly price ${p.price} (${p.name}) drifted from DIRECT_PLANS`
   );
 }
+
+// llms.txt/llms-full.txt ship at build time, and AI assistants quote them for
+// "what does it cost". The committed output must carry the live DIRECT_PLANS
+// prices and the wholesale summary verbatim — a stale or hand-edited file
+// here means the generator skipped lib/product-facts. Assert on the generated
+// output (not the generator source), mirroring the pricing-card guard above.
+const llmsFull = readFileSync(
+  new URL("../public/llms-full.txt", import.meta.url),
+  "utf8"
+);
+const homePricingLine = `Pricing: ${DIRECT_PLANS.map(
+  (p) => `${p.name} $${p.price}/mo (${p.includedMinutes} min)`
+).join(", ")}.`;
+assert(
+  llmsFull.includes(homePricingLine),
+  "llms-full.txt: homepage pricing line drifted from DIRECT_PLANS — regenerate with npm run llms:gen"
+);
+assert(
+  llmsFull.includes(wholesalePricingSummary()),
+  "llms-full.txt: wholesale pricing summary drifted from product-facts — regenerate with npm run llms:gen"
+);
 
 // Industry pages render missed-call math with the assumption lines and the
 // result side by side, so the result must equal the product of the line

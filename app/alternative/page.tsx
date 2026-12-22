@@ -4,7 +4,7 @@ import Image from "next/image";
 import { comparisons } from "@/lib/comparisons";
 import { whitelabelPlatforms } from "@/lib/whitelabel-compare";
 import { SITE_URL } from "@/lib/site-url";
-import { breadcrumbSchema, buildOpenGraph, faqSchema, itemListSchema } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, itemListSchema, jsonLdStringify } from "@/lib/seo";
 import { LAUNCH, PROVIDERS, WHOLESALE_STARTER } from "@/lib/product-facts";
 import { primaryButton } from "@/components/ui/button-styles";
 import PostFaq from "@/components/blog/PostFaq";
@@ -169,7 +169,7 @@ export default function CompareHubPage() {
 <script
         id="alternative-index-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(schema) }}
       />
 
       <div className="min-h-screen bg-gradient-to-b from-black via-black to-gray-900 text-white py-8 md:py-16">

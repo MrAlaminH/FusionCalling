@@ -19,10 +19,18 @@ export function estimateTokens(text: string): number {
   return Math.max(1, Math.ceil(text.length / 4));
 }
 
-// True when the Accept header expresses a preference for text/markdown.
+// True when the Accept header explicitly prefers text/markdown (q > 0).
+// Media-range parsing: only an explicit `text/markdown` entry matches —
+// wildcards (*/*, text/*) never do (browsers send */*;q=0.8 on navigation),
+// and q=0/q=0.0 is a refusal (RFC 9110 §12.5.1).
 export function wantsMarkdown(accept: string | null): boolean {
   if (!accept) return false;
-  return accept.toLowerCase().includes("text/markdown");
+  return accept.split(",").some((range) => {
+    const [type, ...params] = range.split(";").map((p) => p.trim().toLowerCase());
+    if (type !== "text/markdown") return false;
+    const q = params.find((p) => p.startsWith("q="));
+    return !q || Number(q.slice(2)) > 0;
+  });
 }
 
 type PageMeta = {

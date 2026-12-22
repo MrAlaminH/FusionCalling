@@ -14,6 +14,11 @@ npm run analyze      # bundle analyzer (ANALYZE=true npm run build)
 npm run optimize-images  # scripts/optimize-images.mjs
 npm run openapi:gen  # generate OpenAPI spec (scripts/generate-openapi.ts)
 npm run indexnow:submit  # submit IndexNow (scripts/indexnow-submit.ts)
+npm run llms:gen     # regenerate public/llms.txt + llms-full.txt (also runs in build)
+npm run geo:check    # GEO readiness check (manual)
+npm run verify       # full gate: lint → typecheck → all check:* → build
+npm run check:*      # invariant asserts (data/machine/demo-call/gesture/vapi/metatags); all also in CI
+npm run audit:seo    # SEO/GEO audit of a built output (run npm run build first; manual, not in CI)
 ```
 
 **Order matters**: `lint → typecheck → build` before deploy.
@@ -23,14 +28,13 @@ npm run indexnow:submit  # submit IndexNow (scripts/indexnow-submit.ts)
 ```
 app/                    # App Router pages (route segments = folders)
   page.tsx              # Home page
-  layout.tsx            # Root layout (providers, fonts, globals.css)
-  api/                  # API routes (if any)
+  layout.tsx            # Root layout (imports app/globals.css; providers, fonts)
+  api/                  # API routes: webhook (Vapi demo call), docs/openapi.json
   blog/ docs/ about/ ...# Marketing pages
 components/             # Shared UI components (Radix + custom)
 lib/                    # Utilities, helpers, constants
-scripts/                # Build-time / CI scripts (analyze, optimize-images, openapi, indexnow)
+scripts/                # Build-time / CI scripts (analyze, optimize-images, openapi, indexnow); manual one-offs: schema-snapshot.mjs (needs served build), build-bimi-logo.py (BIMI SVG)
 public/                 # Static assets (opengraph-image.png at root)
-styles/                 # globals.css only (Tailwind imports)
 ```
 
 **Path alias**: `@/*` maps to project root (see tsconfig.json).
@@ -63,15 +67,13 @@ styles/                 # globals.css only (Tailwind imports)
 - **PostHog** key loaded from env (`NEXT_PUBLIC_POSTHOG_KEY`) — required for analytics
 - **Cal.com embed** via `@calcom/embed-react` — configured in components using it
 - **No test runner configured** — add Vitest/Jest if needed
-- **Node 18+** required (per README)
+- **Node 20+** required (see `engines` in package.json)
 
-## Env Vars (create `.env.local`)
+## Env Vars
 
-```
-NEXT_PUBLIC_POSTHOG_KEY=phc_xxx
-NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
-# Cal.com, API keys, etc. as needed
-```
+Copy `.env.example` to `.env.local` and fill in the values — it documents every
+variable the site consumes (analytics, site identity, search-engine
+verification tags, server-only `VAPI_API_KEY`, IndexNow script vars).
 
 ## Deploy
 

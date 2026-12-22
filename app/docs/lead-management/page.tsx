@@ -12,7 +12,7 @@ import { BestPracticesSection } from "./components/best-practices";
 import { TroubleshootingSection } from "./components/troubleshooting";
 import { QuickReferenceSection } from "./components/quick-reference";
 import { ErrorClassificationSection } from "./components/error-classification";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 
 const title = "AI Voice Lead Management Guide";
@@ -58,7 +58,7 @@ export default function LeadManagementDocsPage() {
         id="lead-management-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
               {

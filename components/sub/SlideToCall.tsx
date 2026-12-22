@@ -242,10 +242,11 @@ export default function SlideToCall({
     [drag.isDragging, handleDrag]
   );
 
-  const progressWidth = Math.min(
-    (drag.position / getEffectiveWidth()) * 100,
-    100
-  );
+  const effectiveWidth = getEffectiveWidth();
+  const progressWidth =
+    effectiveWidth > 0
+      ? Math.min((drag.position / effectiveWidth) * 100, 100)
+      : 0;
 
   return (
     <div className="relative">

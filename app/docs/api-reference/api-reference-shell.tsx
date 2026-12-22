@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 import DocsLayoutWrapper from "@/components/docs/docs-layout-wrapper";
 import { LanguageProvider } from "@/components/docs/language-context";
 import { SITE_URL } from "@/lib/site-url";
+import { jsonLdStringify } from "@/lib/seo";
 interface NavItem {
   id: string;
   label: string;
@@ -28,7 +29,7 @@ export default function ApiReferenceShell({
         id="api-reference-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
               {

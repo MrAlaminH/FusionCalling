@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { Comparison } from "@/lib/comparisons";
 import { getRelatedComparisons } from "@/lib/comparisons";
 import { pageUpdated } from "@/lib/page-updated";
-import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { LAUNCH, WHOLESALE_STARTER } from "@/lib/product-facts";
 import { BenchmarkTable } from "@/components/compare/BenchmarkTable";
 import { primaryButton } from "@/components/ui/button-styles";
@@ -88,7 +88,7 @@ export default function ComparisonPage({ comparison }: { comparison: Comparison 
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

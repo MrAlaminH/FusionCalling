@@ -3,7 +3,8 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Sources from "@/components/sources";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
+import { appointmentRemindersFaqs as faqs } from "@/lib/page-faqs";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 
 const title = "Automated Appointment Reminder Calls";
@@ -76,39 +77,6 @@ const industryLinks = [
   },
 ];
 
-const faqs = [
-  {
-    question: "What are automated appointment reminder calls?",
-    answer:
-      "Automated appointment reminder calls are outbound phone calls an AI agent places before a scheduled visit to confirm it, answer questions, and reschedule or cancel on the spot. Unlike a one-way robocall, the agent holds a two-way conversation, updates your calendar and CRM, and texts a confirmation afterward.",
-  },
-  {
-    question: "Do automated reminder calls reduce no-shows?",
-    answer:
-      "Yes. Businesses consistently report meaningfully fewer no-shows after automated reminder calls — the size of the reduction varies by industry — because a live, conversational call is harder to ignore than a text. The AI confirms the appointment, offers to reschedule on the spot, and updates your calendar, so empty slots get refilled instead of lost.",
-  },
-  {
-    question: "Can the AI reschedule a missed appointment on the call?",
-    answer:
-      "Yes. When a caller wants to cancel, the AI offers the next available slots from your connected calendar, books the new time during the same call, and sends an SMS confirmation with the updated details. Your calendar and CRM are updated automatically, and the freed slot can be offered to your waitlist.",
-  },
-  {
-    question: "Do reminder calls work better than SMS alone?",
-    answer:
-      "For most businesses, yes. Calls reach people who miss or ignore texts, allow two-way confirmation, and handle rescheduling without an app. The strongest results usually come from combining the two: an AI reminder call for the conversation, with an SMS backup carrying the address, link, or intake form in writing.",
-  },
-  {
-    question: "How much do automated reminder calls cost?",
-    answer:
-      "Reminder calls draw from the same minute pool as inbound answering — plans start at $149/month; full tiers on /pricing.",
-  },
-  {
-    question: "Will callers know it is an AI calling?",
-    answer:
-      "Most businesses introduce the assistant by name in the greeting, so callers understand they are talking to an AI. What they notice is that the call is instant, polite, and gets the task done. An accurate reminder that respects their time beats a missed text or a busy front desk.",
-  },
-];
-
 export const metadata: Metadata = {
   title,
   description,
@@ -160,15 +128,10 @@ export default function AppointmentRemindersPage() {
           "@id": `${SITE_URL}/ai-phone-call-automation/appointment-reminders#breadcrumb`,
         },
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/ai-phone-call-automation/appointment-reminders#faqpage`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(
+        faqs,
+        `${SITE_URL}/ai-phone-call-automation/appointment-reminders#faqpage`
+      ),
     ],
   };
 
@@ -177,7 +140,7 @@ export default function AppointmentRemindersPage() {
       <script
         id="appointment-reminders-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
       <main id="main" className="min-h-screen w-full bg-black">
         <Navbar />

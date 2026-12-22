@@ -8,6 +8,10 @@
  *
  * Ownership is proven by serving the key file; we then POST our URLs to the
  * IndexNow API (see `scripts/indexnow-submit.ts`).
+ *
+ * The submit script prefers `process.env.INDEXNOW_KEY` (the CI secret) and
+ * uses this constant only as a local fallback; they must stay equal or
+ * submissions are rejected.
  */
 export const INDEXNOW_KEY = "fc9b2a4e7d1c8350a6e9f2b4c7d8e1a3";
 
@@ -24,8 +28,11 @@ export const INDEXNOW_ENDPOINTS = [
  * derived from the actual deployment SITE_URL at runtime (never hardcoded to
  * production, or non-prod submissions are rejected with HTTP 422).
  */
-export function indexNowKeyLocation(siteUrl: string): string {
+export function indexNowKeyLocation(
+  siteUrl: string,
+  key: string = INDEXNOW_KEY,
+): string {
   const base = siteUrl.trim().replace(/\/+$/, "");
-  return `${base}/${INDEXNOW_KEY}.txt`;
+  return `${base}/${key}.txt`;
 }
 

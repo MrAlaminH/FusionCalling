@@ -140,6 +140,14 @@ export function buildOpenGraph({
 
 export type FaqItem = { question: string; answer: string };
 
+/** Stringify for embedding in <script type="application/ld+json">.
+ *  Escaping `<` prevents a registry string containing "</script>" from
+ *  terminating the block; \u003c is JSON-equivalent for parsers. */
+export function jsonLdStringify(value: unknown): string {
+  const json: string | undefined = JSON.stringify(value);
+  return (json === undefined ? "null" : json).replace(/</g, "\\u003c");
+}
+
 export function faqSchema(faqs: readonly FaqItem[], id?: string) {
   return {
     "@type": "FAQPage",

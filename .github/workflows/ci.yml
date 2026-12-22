@@ -1,0 +1,60 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (lint, typecheck, checks, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Check data invariants
+        run: npm run check:data
+
+      - name: Check search catalog
+        run: npm run check:search
+
+      - name: Check slide-to-call machine
+        run: npm run check:machine
+
+      - name: Check demo call wiring
+        run: npm run check:demo-call
+
+      - name: Check slide-to-call gesture
+        run: npm run check:gesture
+
+      - name: Check Vapi agent flow
+        run: npm run check:vapi
+
+      - name: Check meta tags
+        run: npm run check:metatags
+
+      - name: Check schema builders
+        run: npm run check:schema
+
+      - name: Check markdown converter
+        run: npm run check:markdown
+
+      - name: Build
+        run: npm run build

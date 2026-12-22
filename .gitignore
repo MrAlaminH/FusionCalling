@@ -47,3 +47,6 @@ BingSiteAuth.xml
 # (each run lives in plans/improve-YYYY-MM-DD/ with its own README index)
 /plans
 skills-lock.json
+
+# audit:seo output artifact
+/audit-summary.json

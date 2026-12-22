@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Link2,
   Loader2,
@@ -22,7 +22,8 @@ import { useLanguage } from "./language-context";
 import LanguageTabs from "./language-tabs";
 import CopyButton from "./copy-button";
 import ParamTable from "./param-table";
-import CodeBlock from "./code-block";
+import CodeBlock from "./code-block-client";
+import { useCopied } from "@/lib/use-copied";
 
 type Tab = "params" | "try" | "response";
 
@@ -136,8 +137,16 @@ export default function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
   const [pathValues, setPathValues] = useState(() => seedValues(endpoint.pathParams));
   const [queryValues, setQueryValues] = useState(() => seedValues(endpoint.queryParams));
   const [bodyValues, setBodyValues] = useState(() => seedValues(endpoint.bodyParams));
-  const [linkCopied, setLinkCopied] = useState(false);
+  const { copied: linkCopied, copy } = useCopied();
   const [sendState, setSendState] = useState<"idle" | "loading" | "done">("idle");
+  const sendTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (sendTimerRef.current) clearTimeout(sendTimerRef.current);
+    },
+    [],
+  );
 
   const request = useMemo(
     () =>
@@ -169,13 +178,12 @@ export default function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
 
   const onSend = () => {
     setSendState("loading");
-    window.setTimeout(() => setSendState("done"), 650);
+    if (sendTimerRef.current) clearTimeout(sendTimerRef.current);
+    sendTimerRef.current = setTimeout(() => setSendState("done"), 650);
   };
 
   const copyLink = () => {
-    navigator.clipboard?.writeText(buildPermalink(endpoint.id));
-    setLinkCopied(true);
-    window.setTimeout(() => setLinkCopied(false), 2000);
+    void copy(buildPermalink(endpoint.id));
   };
 
   const tabs: { id: Tab; label: string; icon: typeof ListChecks }[] = [

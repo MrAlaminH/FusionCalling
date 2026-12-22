@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site-url";
-import { buildOpenGraph, GEO_SOURCES } from "@/lib/seo";
+import { GEO_SOURCES, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import {
   DIRECT_PLANS,
   WHOLESALE_PLANS,
@@ -189,7 +189,7 @@ export default function FaqPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(faqJsonLd) }}
       />
       <main id="main" className="min-h-screen w-full bg-black text-white">
         <Navbar />

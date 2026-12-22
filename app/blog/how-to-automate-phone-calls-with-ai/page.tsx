@@ -5,6 +5,7 @@ import { getBlogPost } from "@/lib/blog-posts";
 import { blogFaqs } from "@/lib/blog-faqs";
 import { buildBlogGraph, buildPostMetadata } from "@/lib/blog-schema";
 import PostLayout from "@/components/blog/PostLayout";
+import { jsonLdStringify } from "@/lib/seo";
 
 /* eslint-disable react/no-unescaped-entities */
 import { primaryButton } from "@/components/ui/button-styles";
@@ -22,7 +23,7 @@ export default function HowToAutomatePhoneCallsWithAI() {
         id="how-to-automate-calls-blog-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
+          __html: jsonLdStringify(
             buildBlogGraph({
               slug: post.slug,
               // Headline = visible H1 text (colon joins the two H1 lines).

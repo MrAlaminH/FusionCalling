@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { authors } from "@/lib/authors";
 import { SITE_URL } from "@/lib/site-url";
-import { buildOpenGraph } from "@/lib/seo";
+import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 
 export const revalidate = 86400;
@@ -76,7 +76,7 @@ export default function TeamPage() {
       <script
         id="team-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
       />
 
       <Navbar />

@@ -7,7 +7,7 @@ import CTA from "@/components/white-label/CTA";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
-import { buildOpenGraph, breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify, webPageSchema } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import { WHOLESALE_PLANS } from "@/lib/product-facts";
 import { PRODUCT_TUTORIAL_VIDEO, videoObjectSchema } from "@/lib/videos";
@@ -266,7 +266,7 @@ export default function OnboardingPage({
       <script
         id="onboarding-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(schema) }}
       />
       <main id="main" className="min-h-screen w-full bg-black">
         <WhiteLabelNavbar />

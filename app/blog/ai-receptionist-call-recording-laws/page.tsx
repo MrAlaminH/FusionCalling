@@ -5,6 +5,7 @@ import { getBlogPost } from "@/lib/blog-posts";
 import { blogFaqs } from "@/lib/blog-faqs";
 import { buildBlogGraph, buildPostMetadata } from "@/lib/blog-schema";
 import PostLayout from "@/components/blog/PostLayout";
+import { jsonLdStringify } from "@/lib/seo";
 
 /* eslint-disable react/no-unescaped-entities */
 
@@ -21,7 +22,7 @@ export default function AIReceptionistCallRecordingLawsBlogPost() {
         id="ai-receptionist-laws-blog-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
+          __html: jsonLdStringify(
             buildBlogGraph({
               slug: post.slug,
               // Headline = visible H1 text.
