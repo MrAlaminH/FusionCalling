@@ -146,6 +146,8 @@ npm start
 
 `npm run build` regenerates the tracked `public/llms.txt` and `public/llms-full.txt`, so seeing them modified after a local build is expected.
 
+Before deploying, run the full gate: `npm run verify` (lint, typecheck, all invariant checks, build). CI runs the same gate on every push.
+
 ---
 
 ## 📚 Documentation
