@@ -17,7 +17,7 @@ npm run indexnow:submit  # submit IndexNow (scripts/indexnow-submit.ts)
 npm run llms:gen     # regenerate public/llms.txt + llms-full.txt (also runs in build)
 npm run geo:check    # GEO readiness check (manual)
 npm run verify       # full gate: lint → typecheck → all check:* → build
-npm run check:*      # invariant asserts (data/machine/demo-call/gesture/vapi/metatags); all also in CI
+npm run check:*      # invariant asserts (data, search, machine, demo-call, gesture, vapi, metatags, schema, markdown); all run inside `build` and CI
 npm run audit:seo    # SEO/GEO audit of a built output (run npm run build first; manual, not in CI)
 ```
 
@@ -66,7 +66,7 @@ public/                 # Static assets (opengraph-image.png at root)
 - **OG image** lives at `public/opengraph-image.png` (~40KB) — keep it under ~100KB if replacing
 - **PostHog** key loaded from env (`NEXT_PUBLIC_POSTHOG_KEY`) — required for analytics
 - **Cal.com embed** via `@calcom/embed-react` — configured in components using it
-- **No test runner configured** — add Vitest/Jest if needed
+- **Verification = assert-based check scripts** under `scripts/check-*.ts`, wired into `build` / `verify` / CI. Do not add a test runner — this is the deliberate house pattern.
 - **Node 20+** required (see `engines` in package.json)
 
 ## Env Vars
