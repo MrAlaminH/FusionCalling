@@ -19,9 +19,12 @@ import {
   DIRECT_PLANS,
   FEATURE_UPDATES,
   LAUNCH,
+  OFFER,
   WHOLESALE_PLANS,
   wholesalePricingSummary,
 } from "../lib/product-facts";
+import { SITE_URL } from "../lib/site-url";
+import sitemapBuilder from "../app/sitemap";
 import { industries } from "../lib/industries";
 import * as pageFaqs from "../lib/page-faqs";
 
@@ -229,8 +232,14 @@ for (const rel of launchClaimFiles) {
   );
 }
 
-// There is no money-back guarantee (owner decision 2026-11-19). The claim was
-// removed from every surface; nothing may reintroduce it.
+// There is no money-back guarantee — and no N-day guarantee of any kind
+// (owner decision 2026-11-19). An N-day-guarantee line slipped back in once
+// through a paraphrase, so the sweep bans both spellings. The only trial
+// fact is OFFER.trial ("3-day").
+const GUARANTEE_PATTERNS: RegExp[] = [
+  /money-back/i,
+  /\b\d+[- ]day guarantee/i,
+];
 const moneybackFiles: string[] = [
   ...tsxFilesUnder("app"),
   ...tsxFilesUnder("components"),
@@ -250,10 +259,10 @@ const moneybackFiles: string[] = [
 ];
 for (const rel of moneybackFiles) {
   const src = readFileSync(new URL(rel, import.meta.url), "utf8");
-  const match = src.match(/money-back/i);
+  const match = GUARANTEE_PATTERNS.map((p) => src.match(p)).find(Boolean);
   assert(
     !match,
-    `${rel}: money-back guarantee claim reintroduced ("${match?.[0]}") — there is no money-back guarantee (owner decision 2026-11-19)`
+    `${rel}: N-day/money-back guarantee claim reintroduced ("${match?.[0]}") — there is no money-back/N-day guarantee (owner decision 2026-11-19); the trial is OFFER.trial ("3-day")`
   );
 }
 
@@ -336,6 +345,52 @@ assert(
   llmsFull.includes(wholesalePricingSummary()),
   "llms-full.txt: wholesale pricing summary drifted from product-facts — regenerate with npm run llms:gen"
 );
+
+// llms-full.txt is the AI-ingestion twin of the XML sitemap: it must cover
+// every sitemap path (a missing page means agents can't see it), and it must
+// not list anything the sitemap doesn't (a redirected or removed route would
+// feed agents a dead URL). Both directions are asserted below.
+const sitemapPaths = sitemapBuilder().map((entry) => entry.url.replace(SITE_URL, ""));
+for (const path of sitemapPaths) {
+  assert(
+    llmsFull.includes(`URL: ${SITE_URL}${path}`),
+    `llms-full.txt: sitemap path ${path} missing from the AI feed — add it to PAGES in scripts/generate-llms.ts`
+  );
+}
+const urlLineRe = /^URL: (.+)$/gm;
+let urlLine: RegExpExecArray | null;
+while ((urlLine = urlLineRe.exec(llmsFull)) !== null) {
+  const path = urlLine[1].replace(SITE_URL, "");
+  assert(
+    sitemapPaths.includes(path),
+    `llms-full.txt: URL ${urlLine[1]} is not a sitemap path (redirected or removed route)`
+  );
+}
+
+// public/ai.txt and public/pricing.md are generated from lib/product-facts
+// (mirroring the llms-full asserts above): the committed output must carry the
+// live prices and trial terms verbatim — a stale or hand-edited file here
+// means the generator skipped lib/product-facts.
+const aiTxt = readFileSync(new URL("../public/ai.txt", import.meta.url), "utf8");
+const pricingMd = readFileSync(
+  new URL("../public/pricing.md", import.meta.url),
+  "utf8"
+);
+{
+  const [aiStarter, aiPro, aiEnterprise] = DIRECT_PLANS;
+  const plansWithSetupFee = DIRECT_PLANS.filter((p) => p.setupFee > 0);
+  const expectedBusinessPlansLine = `business_plans: ${aiStarter.name} $${aiStarter.price}/mo (${aiStarter.includedMinutes} included minutes), ${aiPro.name} $${aiPro.price}/mo (${aiPro.includedMinutes} min), ${aiEnterprise.name} $${aiEnterprise.price}/mo (${aiEnterprise.includedMinutes} min) — month-to-month, ${OFFER.trial} free trial; ${plansWithSetupFee.map((p) => p.name).join(" and ")} carry a one-time setup fee.`;
+  assert(
+    aiTxt.includes(expectedBusinessPlansLine),
+    "ai.txt: business_plans line drifted from DIRECT_PLANS/OFFER — regenerate with npm run llms:gen"
+  );
+}
+for (const p of [...DIRECT_PLANS, ...WHOLESALE_PLANS]) {
+  assert(
+    pricingMd.includes(`Price: $${p.price}/month`),
+    `pricing.md: price $${p.price}/month (${p.name}) drifted from product-facts — regenerate with npm run llms:gen`
+  );
+}
 
 // Industry pages render missed-call math with the assumption lines and the
 // result side by side, so the result must equal the product of the line
