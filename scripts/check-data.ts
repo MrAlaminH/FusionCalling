@@ -20,6 +20,8 @@ import {
   FEATURE_UPDATES,
   LAUNCH,
   OFFER,
+  SATISFACTION,
+  UPTIME_SLA,
   WHOLESALE_PLANS,
   wholesalePricingSummary,
 } from "../lib/product-facts";
@@ -474,6 +476,12 @@ const pricingMd = readFileSync(
   assert(
     aiTxt.includes(expectedBusinessPlansLine),
     "ai.txt: business_plans line drifted from DIRECT_PLANS/OFFER — regenerate with npm run llms:gen"
+  );
+  assert(
+    aiTxt.includes(
+      `uptime: ${UPTIME_SLA} guarantee; customer satisfaction ${SATISFACTION}`
+    ),
+    "ai.txt: uptime/satisfaction line drifted from product-facts — regenerate with npm run llms:gen"
   );
 }
 for (const p of [...DIRECT_PLANS, ...WHOLESALE_PLANS]) {

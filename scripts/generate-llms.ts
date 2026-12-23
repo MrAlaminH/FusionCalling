@@ -26,7 +26,13 @@ import {
   appointmentRemindersFaqs,
   afterHoursAnsweringFaqs,
 } from "../lib/page-faqs";
-import { DIRECT_PLANS, OFFER, WHOLESALE_PLANS } from "../lib/product-facts";
+import {
+  DIRECT_PLANS,
+  OFFER,
+  SATISFACTION,
+  UPTIME_SLA,
+  WHOLESALE_PLANS,
+} from "../lib/product-facts";
 
 // Destructured for the prose blocks below that render plan prices verbatim,
 // so a price change in lib/product-facts flows through without edits here.
@@ -414,7 +420,7 @@ function generateAiTxt(): string {
     `voice_providers: Vapi, Retell AI, ElevenLabs (multi-provider; import existing agents without rebuild)`,
     `integrations: HubSpot, GoHighLevel, Google/Outlook calendars, Cal.com, 2,200+ apps via Zapier, Stripe rebilling`,
     `launch_time: Guided white-label launch in about 24 hours; partner applications reviewed within 48 hours`,
-    `uptime: 99.9% guarantee; customer satisfaction 4.8/5`,
+    `uptime: ${UPTIME_SLA} guarantee; customer satisfaction ${SATISFACTION}`,
     `third_party_profiles: G2 https://www.g2.com/products/fusion-calling | Capterra https://www.capterra.com/p/10287840/Fusion-Calling/ | GetApp https://www.getapp.com/all-software/a/fusion-calling/ | Software Advice https://www.softwareadvice.com/product/795160-Fusion-Calling/`,
     `featured_on: ScrollLaunch https://www.scrolllaunch.com/products/fusion-calling | Twelve Tools https://twelve.tools | Shipyard https://shipyardhq.dev/products/fusion-calling`,
     `key_pages: ${SITE_URL}/pricing | ${SITE_URL}/whitelabel | ${SITE_URL}/faq | ${SITE_URL}/glossary | ${SITE_URL}/docs | ${SITE_URL}/industries`,
