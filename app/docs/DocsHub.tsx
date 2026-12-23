@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GEO_SOURCES, breadcrumbSchema, jsonLdStringify } from "@/lib/seo";
+import { GEO_SOURCES, breadcrumbSchema, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import {
   PRODUCT_TUTORIAL_VIDEO,
@@ -78,17 +78,7 @@ export default function DocsHub() {
                 description:
                   "Complete documentation for Fusion Calling AI voice automation platform",
               },
-              {
-                "@type": "FAQPage",
-                mainEntity: docFaqs.map((f) => ({
-                  "@type": "Question",
-                  name: f.question,
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: f.answer,
-                  },
-                })),
-              },
+              faqSchema(docFaqs),
               videoObjectSchema(PRODUCT_TUTORIAL_VIDEO, "/docs"),
             ],
           }),

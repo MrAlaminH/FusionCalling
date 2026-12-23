@@ -9,7 +9,7 @@ import Sources from "@/components/sources";
 import CallDemo, { type CallDemoTurn } from "@/components/call-demo";
 import { Reveal } from "@/components/ui/reveal";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
-import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import { PAGE_UPDATED } from "@/lib/page-updated";
 import {
@@ -368,15 +368,7 @@ export default function AiReceptionistForSmallBusinessPage() {
         PRODUCT_TUTORIAL_VIDEO,
         "/ai-receptionist-for-small-business"
       ),
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/ai-receptionist-for-small-business#faqpage`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(faqs, `${SITE_URL}/ai-receptionist-for-small-business#faqpage`),
     ],
   };
 

@@ -6,7 +6,7 @@ import Pricing from "@/components/white-label/Pricing";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
 import PostFaq from "@/components/blog/PostFaq";
 import CTA from "@/components/white-label/CTA";
-import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { WHOLESALE_PLANS } from "@/lib/product-facts";
 import {
   AGENCY_WHITE_LABEL_VIDEO,
@@ -164,15 +164,7 @@ const rpSchema = {
       ],
       `${SITE_URL}/whitelabel/reseller-program#breadcrumb`
     ),
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/whitelabel/reseller-program#faqpage`,
-      mainEntity: rpFaqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
-    },
+    faqSchema(rpFaqs, `${SITE_URL}/whitelabel/reseller-program#faqpage`),
     videoObjectSchema(AGENCY_WHITE_LABEL_VIDEO, "/whitelabel/reseller-program"),
   ],
 };

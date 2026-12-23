@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site-url";
-import { GEO_SOURCES, breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { GEO_SOURCES, breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import {
   DIRECT_PLANS,
   WHOLESALE_PLANS,
@@ -151,14 +151,7 @@ const faqJsonLd = {
         { name: "FAQ", path: "/faq" },
       ]),
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: allFaqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
-    },
+    faqSchema(allFaqs),
   ],
 };
 

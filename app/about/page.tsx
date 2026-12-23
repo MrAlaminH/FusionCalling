@@ -10,7 +10,7 @@ import {
   Store,
 } from "lucide-react";
 import { SITE_URL } from "@/lib/site-url";
-import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Reveal } from "@/components/ui/reveal";
@@ -174,17 +174,7 @@ const aboutJsonLd = {
         "https://www.linkedin.com/company/fusion-calling/",
       ],
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: aboutFaqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: f.answer,
-        },
-      })),
-    },
+    faqSchema(aboutFaqs),
   ],
 };
 

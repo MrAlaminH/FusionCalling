@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import VoiceCalculator from "./VoiceCalculator";
-import { GEO_SOURCES, breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { GEO_SOURCES, breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/site-url";
@@ -56,17 +56,7 @@ const calculatorJsonLd = {
       },
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: calculatorFaqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: f.answer,
-        },
-      })),
-    },
+    faqSchema(calculatorFaqs),
   ],
 };
 

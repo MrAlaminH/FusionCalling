@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ThemeInit from "@/components/theme-init";
 import Sources from "@/components/sources";
-import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 import { DIRECT_PLANS } from "@/lib/product-facts";
 import { aiReceptionistFaqs as faqs } from "@/lib/page-faqs";
@@ -180,15 +180,7 @@ export default function AiReceptionistPage() {
         breadcrumb: { "@id": `${SITE_URL}/ai-receptionist#breadcrumb` },
       },
       videoObjectSchema(PRODUCT_TUTORIAL_VIDEO, "/ai-receptionist"),
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/ai-receptionist#faqpage`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(faqs, `${SITE_URL}/ai-receptionist#faqpage`),
     ],
   };
 

@@ -11,7 +11,7 @@ import {
   videoObjectSchema,
 } from "@/lib/videos";
 import VideoEmbed from "@/components/video-embed";
-import { breadcrumbSchema, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, jsonLdStringify } from "@/lib/seo";
 
 const PricingSection = dynamic(() => import("@/components/pricing-section"), { ssr: true });
 
@@ -155,18 +155,7 @@ const pricingJsonLd = {
     },
     ...productNodes,
     videoObjectSchema(PRODUCT_TUTORIAL_VIDEO, "/pricing"),
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/pricing#faqpage`,
-      mainEntity: pricingFaqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: f.answer,
-        },
-      })),
-    },
+    faqSchema(pricingFaqs, `${SITE_URL}/pricing#faqpage`),
   ],
 };
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { industries } from "@/lib/industries";
 import { SITE_URL } from "@/lib/site-url";
-import { breadcrumbSchema, buildOpenGraph, itemListSchema, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, itemListSchema, jsonLdStringify } from "@/lib/seo";
 import PostFaq from "@/components/blog/PostFaq";
 
 // Single source for the hub FAQ: the FAQPage schema node and the visible
@@ -61,18 +61,7 @@ export default function IndustriesHubPage() {
                 inLanguage: "en-US",
                 isPartOf: { "@id": `${SITE_URL}/#website` },
               },
-              {
-                "@type": "FAQPage",
-                "@id": `${SITE_URL}/industries#faqpage`,
-                mainEntity: industriesFaqs.map((faq) => ({
-                  "@type": "Question",
-                  name: faq.question,
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: faq.answer,
-                  },
-                })),
-              },
+              faqSchema(industriesFaqs, `${SITE_URL}/industries#faqpage`),
               itemListSchema(
                 industries.map((industry) => ({
                   name: industry.metaTitle,

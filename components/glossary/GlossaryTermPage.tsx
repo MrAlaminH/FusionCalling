@@ -7,7 +7,7 @@ import {
   GLOSSARY_LAST_UPDATED,
 } from "@/lib/glossary";
 import { SITE_URL } from "@/lib/site-url";
-import { breadcrumbSchema, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, jsonLdStringify } from "@/lib/seo";
 
 function hashSlug(s: string): number {
   let h = 0;
@@ -137,17 +137,7 @@ export default function GlossaryTermPage({ term }: { term: GlossaryTerm }) {
         datePublished: GLOSSARY_LAST_UPDATED,
         dateModified: GLOSSARY_LAST_UPDATED,
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: f.answer,
-          },
-        })),
-      },
+      faqSchema(faqs),
     ],
   };
 

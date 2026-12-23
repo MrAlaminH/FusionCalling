@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site-url";
 import { pageUpdated } from "@/lib/page-updated";
 import { generateIndustryStats, generateIndustryExpertQuote } from "@/lib/industry-seo";
 import { LAUNCH, SATISFACTION, UPTIME_SLA } from "@/lib/product-facts";
-import { breadcrumbSchema, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
 export default function IndustryPage({ industry }: { industry: Industry }) {
@@ -65,14 +65,7 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
           cssSelector: ["h1", ".prose"]
         },
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(faqs),
     ],
   };
 
