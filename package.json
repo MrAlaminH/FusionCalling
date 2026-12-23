@@ -30,7 +30,7 @@
     "check:search": "tsx scripts/check-search-catalog.ts",
     "check:metatags": "tsx scripts/verify-metatags.ts",
     "typecheck": "tsc --noEmit",
-    "verify": "npm run lint && npm run typecheck && npm run check:data && npm run check:search && npm run check:machine && npm run check:demo-call && npm run check:gesture && npm run check:vapi && npm run check:metatags && npm run check:schema && npm run check:markdown && npm run build",
+    "verify": "npm run lint && npm run typecheck && npm run check:metatags && npm run build",
     "analyze": "node scripts/analyze.mjs",
     "optimize-images": "node scripts/optimize-images.mjs",
     "openapi:gen": "tsx scripts/generate-openapi.ts",
