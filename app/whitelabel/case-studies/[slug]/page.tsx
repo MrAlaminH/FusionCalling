@@ -10,7 +10,7 @@ import {
 import { whitelabelProviders } from "@/lib/whitelabel-providers";
 import { whitelabelLocations } from "@/lib/whitelabel-locations";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { truncateAtWord } from "@/lib/utils";
 
 
@@ -294,36 +294,15 @@ function buildSchema(cs: WhiteLabelCaseStudy) {
           "@id": `${SITE_URL}/whitelabel/case-studies/${cs.slug}#breadcrumb`,
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/whitelabel/case-studies/${cs.slug}#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "White-label Partner Program",
-            item: `${SITE_URL}/whitelabel`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "Case Studies",
-            item: `${SITE_URL}/whitelabel/case-studies`,
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            name: cs.agencyName,
-            item: `${SITE_URL}/whitelabel/case-studies/${cs.slug}`,
-          },
+      breadcrumbSchema(
+        [
+          { name: "Home", path: "/" },
+          { name: "White-label Partner Program", path: "/whitelabel" },
+          { name: "Case Studies", path: "/whitelabel/case-studies" },
+          { name: cs.agencyName, path: `/whitelabel/case-studies/${cs.slug}` },
         ],
-      },
+        `${SITE_URL}/whitelabel/case-studies/${cs.slug}#breadcrumb`
+      ),
       {
         "@type": "Article",
         "@id": `${SITE_URL}/whitelabel/case-studies/${cs.slug}#article`,

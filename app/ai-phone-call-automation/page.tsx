@@ -3,7 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Sources from "@/components/sources";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { DIRECT_PLANS } from "@/lib/product-facts";
 import { SITE_URL } from "@/lib/site-url";
 import { PAGE_UPDATED } from "@/lib/page-updated";
@@ -216,24 +216,13 @@ export default function AiPhoneCallAutomationPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/ai-phone-call-automation#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "AI Phone Call Automation",
-            item: `${SITE_URL}/ai-phone-call-automation`,
-          },
+      breadcrumbSchema(
+        [
+          { name: "Home", path: "/" },
+          { name: "AI Phone Call Automation", path: "/ai-phone-call-automation" },
         ],
-      },
+        `${SITE_URL}/ai-phone-call-automation#breadcrumb`
+      ),
       {
         "@type": "Article",
         "@id": `${SITE_URL}/ai-phone-call-automation#article`,
@@ -283,15 +272,7 @@ export default function AiPhoneCallAutomationPage() {
           url: `${SITE_URL}/ai-phone-call-automation#how-it-works`,
         })),
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/ai-phone-call-automation#faqpage`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(faqs, `${SITE_URL}/ai-phone-call-automation#faqpage`),
     ],
   };
 

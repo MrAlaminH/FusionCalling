@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { glossaryTerms, glossaryCategories, slugifyTerm, GLOSSARY_LAST_UPDATED } from "@/lib/glossary";
 import { SITE_URL } from "@/lib/site-url";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -35,23 +35,10 @@ export default function GlossaryHubPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Glossary",
-            item: `${SITE_URL}/glossary`,
-          },
-        ],
-      },
+      breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Glossary", path: "/glossary" },
+      ]),
       {
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/glossary#collectionpage`,

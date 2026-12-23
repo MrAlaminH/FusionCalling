@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 import DocsLayoutWrapper from "@/components/docs/docs-layout-wrapper";
 import { LanguageProvider } from "@/components/docs/language-context";
 import { SITE_URL } from "@/lib/site-url";
-import { jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, jsonLdStringify } from "@/lib/seo";
 interface NavItem {
   id: string;
   label: string;
@@ -32,29 +32,11 @@ export default function ApiReferenceShell({
           __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
-              {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                  {
-                    "@type": "ListItem",
-                    position: 1,
-                    name: "Home",
-                    item: `${SITE_URL}/`,
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 2,
-                    name: "Documentation",
-                    item: `${SITE_URL}/docs`,
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 3,
-                    name: "API Reference",
-                    item: `${SITE_URL}/docs/api-reference`,
-                  },
-                ],
-              },
+              breadcrumbSchema([
+                { name: "Home", path: "/" },
+                { name: "Documentation", path: "/docs" },
+                { name: "API Reference", path: "/docs/api-reference" },
+              ]),
               {
                 "@type": "TechArticle",
                 "@id": `${SITE_URL}/docs/api-reference#techarticle`,

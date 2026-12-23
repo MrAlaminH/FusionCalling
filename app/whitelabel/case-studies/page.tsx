@@ -5,7 +5,7 @@ import CTA from "@/components/white-label/CTA";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
 import { whitelabelCaseStudies } from "@/lib/whitelabel-case-studies";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 
 const title = "White-Label AI Voice Partner Case Studies";
 const description =
@@ -38,30 +38,14 @@ export default function WhitelabelCaseStudiesHub() {
           "@id": `${SITE_URL}/whitelabel/case-studies#breadcrumb`,
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/whitelabel/case-studies#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "White-label Partner Program",
-            item: `${SITE_URL}/whitelabel`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "Case Studies",
-            item: `${SITE_URL}/whitelabel/case-studies`,
-          },
+      breadcrumbSchema(
+        [
+          { name: "Home", path: "/" },
+          { name: "White-label Partner Program", path: "/whitelabel" },
+          { name: "Case Studies", path: "/whitelabel/case-studies" },
         ],
-      },
+        `${SITE_URL}/whitelabel/case-studies#breadcrumb`
+      ),
       {
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/whitelabel/case-studies#collection`,

@@ -10,7 +10,7 @@ import { SmsCampaignsSection } from "./components/sms-campaigns";
 import { QuickReferenceSection } from "./components/quick-reference";
 import { FaqSection } from "./components/faq";
 import { ComplianceSection, GettingHelpSection } from "./components/compliance";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 
 const title = "AI Voice SMS & Messaging Guide";
@@ -63,29 +63,11 @@ export default function SmsMessagingDocsPage() {
           __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
-              {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                  {
-                    "@type": "ListItem",
-                    position: 1,
-                    name: "Home",
-                    item: `${SITE_URL}/`,
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 2,
-                    name: "Documentation",
-                    item: `${SITE_URL}/docs`,
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 3,
-                    name: "SMS & Messages",
-                    item: `${SITE_URL}/docs/sms-messaging`,
-                  },
-                ],
-              },
+              breadcrumbSchema([
+                { name: "Home", path: "/" },
+                { name: "Documentation", path: "/docs" },
+                { name: "SMS & Messages", path: "/docs/sms-messaging" },
+              ]),
               {
                 "@type": "HowTo",
                 "@id": `${SITE_URL}/docs/sms-messaging#howto`,

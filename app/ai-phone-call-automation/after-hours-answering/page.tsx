@@ -25,7 +25,7 @@ import {
   primaryButton,
   secondaryButton,
 } from "@/components/ui/button-styles";
-import { buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { afterHoursAnsweringFaqs as faqs } from "@/lib/page-faqs";
 import { SITE_URL } from "@/lib/site-url";
 import { PAGE_UPDATED } from "@/lib/page-updated";
@@ -301,30 +301,14 @@ export default function AfterHoursAnsweringPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/ai-phone-call-automation/after-hours-answering#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "AI Phone Call Automation",
-            item: `${SITE_URL}/ai-phone-call-automation`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "After-Hours Answering Service with AI",
-            item: `${SITE_URL}/ai-phone-call-automation/after-hours-answering`,
-          },
+      breadcrumbSchema(
+        [
+          { name: "Home", path: "/" },
+          { name: "AI Phone Call Automation", path: "/ai-phone-call-automation" },
+          { name: "After-Hours Answering Service with AI", path: "/ai-phone-call-automation/after-hours-answering" },
         ],
-      },
+        `${SITE_URL}/ai-phone-call-automation/after-hours-answering#breadcrumb`
+      ),
       {
         "@type": "WebPage",
         "@id": `${SITE_URL}/ai-phone-call-automation/after-hours-answering#webpage`,

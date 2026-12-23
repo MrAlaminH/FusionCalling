@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { authors } from "@/lib/authors";
 import { SITE_URL } from "@/lib/site-url";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 
 export const revalidate = 86400;
@@ -26,13 +26,10 @@ export default function TeamPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Team", item: `${SITE_URL}/team` },
-        ],
-      },
+      breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Team", path: "/team" },
+      ]),
       {
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/team#collection`,

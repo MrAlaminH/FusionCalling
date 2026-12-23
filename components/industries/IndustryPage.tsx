@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site-url";
 import { pageUpdated } from "@/lib/page-updated";
 import { generateIndustryStats, generateIndustryExpertQuote } from "@/lib/industry-seo";
 import { LAUNCH, SATISFACTION, UPTIME_SLA } from "@/lib/product-facts";
-import { jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
 export default function IndustryPage({ industry }: { industry: Industry }) {
@@ -41,14 +41,11 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Industries", item: `${SITE_URL}/industries` },
-          { "@type": "ListItem", position: 3, name, item: articleUrl },
-        ],
-      },
+      breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Industries", path: "/industries" },
+        { name, path: `/industries/${slug}` },
+      ]),
 {
         "@type": "Article",
         "@id": `${articleUrl}#article`,
@@ -68,14 +65,7 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
           cssSelector: ["h1", ".prose"]
         },
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(faqs),
     ],
   };
 

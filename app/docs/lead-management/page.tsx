@@ -12,7 +12,7 @@ import { BestPracticesSection } from "./components/best-practices";
 import { TroubleshootingSection } from "./components/troubleshooting";
 import { QuickReferenceSection } from "./components/quick-reference";
 import { ErrorClassificationSection } from "./components/error-classification";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 
 const title = "AI Voice Lead Management Guide";
@@ -61,29 +61,11 @@ export default function LeadManagementDocsPage() {
           __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
-              {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                  {
-                    "@type": "ListItem",
-                    position: 1,
-                    name: "Home",
-                    item: `${SITE_URL}/`,
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 2,
-                    name: "Documentation",
-                    item: `${SITE_URL}/docs`,
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 3,
-                    name: "Lead Management",
-                    item: `${SITE_URL}/docs/lead-management`,
-                  },
-                ],
-              },
+              breadcrumbSchema([
+                { name: "Home", path: "/" },
+                { name: "Documentation", path: "/docs" },
+                { name: "Lead Management", path: "/docs/lead-management" },
+              ]),
               {
                 "@type": "HowTo",
                 "@id": `${SITE_URL}/docs/lead-management#howto`,

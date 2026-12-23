@@ -38,7 +38,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 import { DIRECT_PLANS, type DirectPlan } from "@/lib/product-facts";
 
@@ -365,24 +365,13 @@ export default function AiAnsweringServicePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/ai-phone-answering-service#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "AI Phone Answering Service",
-            item: `${SITE_URL}/ai-phone-answering-service`,
-          },
+      breadcrumbSchema(
+        [
+          { name: "Home", path: "/" },
+          { name: "AI Phone Answering Service", path: "/ai-phone-answering-service" },
         ],
-      },
+        `${SITE_URL}/ai-phone-answering-service#breadcrumb`
+      ),
       {
         "@type": "Article",
         "@id": `${SITE_URL}/ai-phone-answering-service#article`,
@@ -431,15 +420,7 @@ export default function AiAnsweringServicePage() {
           "@id": `${SITE_URL}/ai-phone-answering-service#breadcrumb`,
         },
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/ai-phone-answering-service#faqpage`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(faqs, `${SITE_URL}/ai-phone-answering-service#faqpage`),
     ],
   };
 

@@ -10,7 +10,7 @@ import Sources from "@/components/sources";
 import CallDemo from "@/components/call-demo";
 import { Reveal } from "@/components/ui/reveal";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import { PAGE_UPDATED } from "@/lib/page-updated";
 
@@ -226,24 +226,13 @@ export default function AiPhoneCallReceptionistPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/ai-phone-call-receptionist#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "What Is an AI Phone Call Receptionist?",
-            item: `${SITE_URL}/ai-phone-call-receptionist`,
-          },
+      breadcrumbSchema(
+        [
+          { name: "Home", path: "/" },
+          { name: "What Is an AI Phone Call Receptionist?", path: "/ai-phone-call-receptionist" },
         ],
-      },
+        `${SITE_URL}/ai-phone-call-receptionist#breadcrumb`
+      ),
       {
         "@type": "Article",
         "@id": `${SITE_URL}/ai-phone-call-receptionist#article`,
@@ -291,15 +280,7 @@ export default function AiPhoneCallReceptionistPage() {
           "@id": `${SITE_URL}/ai-phone-call-receptionist#breadcrumb`,
         },
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/ai-phone-call-receptionist#faqpage`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(faqs, `${SITE_URL}/ai-phone-call-receptionist#faqpage`),
     ],
   };
 

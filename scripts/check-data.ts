@@ -550,6 +550,31 @@ for (const page of pageFiles) {
   );
 }
 
+// JSON-LD breadcrumbs and FAQ pages must come from the shared builders
+// (breadcrumbSchema/faqSchema in lib/seo.ts, plan 008) — hand-rolled
+// "BreadcrumbList"/"FAQPage" literals re-decide @id wiring, SITE_URL
+// prefixing, and position numbering per page and drift apart. lib/blog-schema.ts,
+// lib/seo.ts, and scripts/ are outside the swept dirs and stay sanctioned.
+const jsonLdLiteralDirs: ("app" | "components")[] = ["app", "components"];
+for (const dir of jsonLdLiteralDirs) {
+  for (const rel of readdirSync(new URL(`../${dir}`, import.meta.url), {
+    recursive: true,
+  })
+    .map(String)
+    .filter((f) => f.endsWith(".ts") || f.endsWith(".tsx"))) {
+    const src = readFileSync(new URL(`../${dir}/${rel}`, import.meta.url), "utf8");
+    const kind = /"@type": "BreadcrumbList"/.test(src)
+      ? "BreadcrumbList"
+      : /"@type": "FAQPage"/.test(src)
+        ? "FAQPage"
+        : null;
+    assert(
+      !kind,
+      `hand-rolled ${kind} literal in ${dir}/${rel} — use breadcrumbSchema()/faqSchema() from lib/seo.ts`
+    );
+  }
+}
+
 console.log(
   `✓ ${comparisons.length} comparisons, ${industries.length} industries, ${blogPosts.length} posts with FAQs, ${whitelabelProviders.length} providers, ${pageFiles.length} pages navbar-covered — all data invariants hold`
 );

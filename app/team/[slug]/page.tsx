@@ -6,7 +6,7 @@ import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 import { authors, getAuthor } from "@/lib/authors";
 import { blogPosts } from "@/lib/blog-posts";
 import Navbar from "@/components/Navbar";
-import { jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, jsonLdStringify } from "@/lib/seo";
 
 // Bylines live on the BlogPost record (post.author, lib/blog-posts.ts);
 // voice-team owns everything not explicitly attributed.
@@ -84,14 +84,11 @@ export default function TeamMemberPage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Team", item: `${SITE_URL}/team` },
-          { "@type": "ListItem", position: 3, name: author.name, item: url },
-        ],
-      },
+      breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Team", path: "/team" },
+        { name: author.name, path: `/team/${author.slug}` },
+      ]),
       {
         "@type": "Person",
         "@id": author.authorSchemaId,
