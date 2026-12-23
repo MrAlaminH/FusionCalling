@@ -50,7 +50,12 @@ export async function POST(request: Request) {
 
     if (!response.ok) {
       const detail = await response.text().catch(() => "");
-      console.error(`[demo-call] Vapi error ${response.status}:`, detail);
+      // Bounded, structured excerpt — never dump the full upstream body, which
+      // can echo submitted customer fields into the logs.
+      const excerpt = detail.length > 200 ? `${detail.slice(0, 200)}…` : detail;
+      console.error(
+        `[demo-call] Vapi error ${response.status} type=${response.headers.get("content-type") ?? "?"} bytes=${detail.length}: ${excerpt}`
+      );
       return NextResponse.json({ error: "Failed to start call" }, { status: 502 });
     }
 

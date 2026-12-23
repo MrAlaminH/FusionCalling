@@ -12,6 +12,9 @@ const DEMO_PHONE_PATTERN = /^\+1[2-9]\d{9}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_NAME_CHARS = 100;
 const MAX_EMAIL_CHARS = 254;
+// Client gate mirrors the server contract — components must not re-inline limits.
+export const DEMO_NAME_MAX_CHARS = MAX_NAME_CHARS;
+export const DEMO_EMAIL_MAX_CHARS = MAX_EMAIL_CHARS;
 
 export function resolveDemoAgent(key: unknown): string | undefined {
   if (typeof key !== "string" || !Object.hasOwn(VAPI_AGENTS, key)) return undefined;

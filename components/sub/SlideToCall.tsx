@@ -56,6 +56,10 @@ export default function SlideToCall({
   // so without this mirror, edits made mid-countdown would call the old number.
   const contactRef = useRef({ phoneNumber, name, email, selectedAgent });
   contactRef.current = { phoneNumber, name, email, selectedAgent };
+  // Latest onCallComplete: placeCall is captured by the countdown interval, so
+  // without this mirror the analytics event would report a stale parent closure.
+  const onCallCompleteRef = useRef(onCallComplete);
+  onCallCompleteRef.current = onCallComplete;
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const countdownTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -133,7 +137,7 @@ export default function SlideToCall({
       if (!response.ok) throw new Error("Call request failed");
 
       dispatchPhase({ type: "CALL_OK" });
-      onCallComplete?.();
+      onCallCompleteRef.current?.();
 
       // Safety net for the (now parent-driven) success flow: return to idle
       // even if the parent keeps us mounted.
@@ -149,7 +153,7 @@ export default function SlideToCall({
         "The call couldn't start. Please check your details and try again."
       );
     }
-  }, [onCallComplete, showToastMessage, resetDrag]);
+  }, [showToastMessage, resetDrag]);
 
   const initiateCall = useCallback(() => {
     if (disabled) return;
