@@ -14,10 +14,10 @@ npm run analyze      # bundle analyzer (ANALYZE=true npm run build)
 npm run optimize-images  # scripts/optimize-images.mjs
 npm run openapi:gen  # generate OpenAPI spec (scripts/generate-openapi.ts)
 npm run indexnow:submit  # submit IndexNow (scripts/indexnow-submit.ts)
-npm run llms:gen     # regenerate public/llms.txt + llms-full.txt (also runs in build)
+npm run llms:gen     # regenerate public/llms.txt + llms-full.txt + ai.txt + pricing.md (also runs in build)
 npm run geo:check    # GEO readiness check (manual)
-npm run verify       # full gate: lint → typecheck → all check:* → build
-npm run check:*      # invariant asserts (data, search, machine, demo-call, gesture, vapi, metatags, schema, markdown); all run inside `build` and CI
+npm run verify       # full gate: lint → typecheck → check:metatags → build (build runs the other checks)
+npm run check:*      # invariant asserts (data, search, machine, demo-call, gesture, vapi, schema, markdown, middleware run inside `build`; metatags in `verify`/CI)
 npm run audit:seo    # SEO/GEO audit of a built output (run npm run build first; manual, not in CI)
 ```
 
