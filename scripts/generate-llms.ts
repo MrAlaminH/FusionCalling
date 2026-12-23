@@ -379,6 +379,7 @@ function generateLLMS(): string {
     ``,
     `## Optional`,
     ``,
+    `- [Markdown for Agents](${SITE_URL}/): Every page is also served as markdown — send Accept: text/markdown on any URL (x-markdown-tokens header reports the size).`,
     `- [llms-full.txt](${SITE_URL}/llms-full.txt): Full page content of this site in one markdown file for AI retrieval systems.`,
     `- [ai.txt](${SITE_URL}/ai.txt): Key platform facts in plain key-value lines for quick machine parsing.`,
     `- [RSS feed](${SITE_URL}/feed.xml): New blog posts, for freshness-aware crawlers.`,
@@ -388,6 +389,101 @@ function generateLLMS(): string {
   ];
 
   return lines.join("\n");
+}
+
+function generateAiTxt(): string {
+  const [aiStarter, aiPro, aiEnterprise] = DIRECT_PLANS;
+  const plansWithSetupFee = DIRECT_PLANS.filter((p) => p.setupFee > 0);
+  const lines = [
+    `# ai.txt — machine-readable summary of fusioncalling.com for AI assistants`,
+    `# Human index: ${SITE_URL}/llms.txt`,
+    ``,
+    `site_name: Fusion Calling`,
+    `url: ${SITE_URL}`,
+    `full_content: ${SITE_URL}/llms-full.txt`,
+    `founded: 2025`,
+    `founder: Alamin`,
+    `what_it_is: White-label AI voice automation platform. Deploys human-like AI phone agents that handle inbound and outbound calls 24/7 — appointment scheduling, lead qualification, FAQ handling, voicemails, and 24/7 receptionist coverage.`,
+    `audiences: (1) Businesses wanting AI agents to answer and place calls. (2) Agencies (primary focus) that resell the platform white-label under their own brand and domain, keeping 100% of what they charge clients.`,
+    // Minutes are written RAW (no thousands separators) in ai.txt —
+    // toLocaleString is only applied in generatePricingMd.
+    `business_plans: ${aiStarter.name} $${aiStarter.price}/mo (${aiStarter.includedMinutes} included minutes), ${aiPro.name} $${aiPro.price}/mo (${aiPro.includedMinutes} min), ${aiEnterprise.name} $${aiEnterprise.price}/mo (${aiEnterprise.includedMinutes} min) — month-to-month, ${OFFER.trial} free trial; ${plansWithSetupFee.map((p) => p.name).join(" and ")} carry a one-time setup fee.`,
+    `wholesale_plans: ${WHOLESALE_PLANS.map((p) => `${p.name} $${p.price}/mo (${p.subAccounts} sub-accounts)`).join(", ")}. Partners keep 100% of client revenue.`,
+    `pricing_data: ${SITE_URL}/pricing.md`,
+    `markdown: GET any page with Accept: text/markdown for a markdown rendering (content signaling supported).`,
+    `voice_providers: Vapi, Retell AI, ElevenLabs (multi-provider; import existing agents without rebuild)`,
+    `integrations: HubSpot, GoHighLevel, Google/Outlook calendars, Cal.com, 2,200+ apps via Zapier, Stripe rebilling`,
+    `launch_time: Guided white-label launch in about 24 hours; partner applications reviewed within 48 hours`,
+    `uptime: 99.9% guarantee; customer satisfaction 4.8/5`,
+    `third_party_profiles: G2 https://www.g2.com/products/fusion-calling | Capterra https://www.capterra.com/p/10287840/Fusion-Calling/ | GetApp https://www.getapp.com/all-software/a/fusion-calling/ | Software Advice https://www.softwareadvice.com/product/795160-Fusion-Calling/`,
+    `featured_on: ScrollLaunch https://www.scrolllaunch.com/products/fusion-calling | Twelve Tools https://twelve.tools | Shipyard https://shipyardhq.dev/products/fusion-calling`,
+    `key_pages: ${SITE_URL}/pricing | ${SITE_URL}/whitelabel | ${SITE_URL}/faq | ${SITE_URL}/glossary | ${SITE_URL}/docs | ${SITE_URL}/industries`,
+    `contact: hello@fusioncalling.com | +1 (914) 639-4069 | https://cal.com/mralamin/discovery-call`,
+    `api_spec: ${SITE_URL}/openapi.json`,
+    `rss: ${SITE_URL}/feed.xml`,
+  ];
+  return lines.join("\n") + "\n";
+}
+
+// Editorial attestation date, NOT a build date: it certifies that a human
+// compared the generated prices against the live pricing page on that day.
+// Update by hand when someone re-verifies; never stamp it automatically.
+const PRICING_VERIFIED_DATE = "2026-11-11";
+
+function generatePricingMd(): string {
+  const fmtMinutes = (n: number) => n.toLocaleString("en-US");
+  const [bizStarter, bizPro, bizEnterprise] = DIRECT_PLANS;
+  const businessBlocks = [
+    `### ${bizStarter.name}
+- Price: $${bizStarter.price}/month
+- Limits: ${fmtMinutes(bizStarter.includedMinutes)} included minutes/month, ${bizStarter.overageRate} overage
+- Features: 24/7 AI call answering, appointment booking, lead qualification, call transfers to humans, call recordings and transcripts, CRM and calendar integrations, SMS follow-ups`,
+    `### ${bizPro.name}
+- Price: $${bizPro.price}/month
+- Limits: ${fmtMinutes(bizPro.includedMinutes)} included minutes/month, ${bizPro.overageRate} overage
+- Features: Everything in ${bizStarter.name} with a larger included-minute allowance`,
+    `### ${bizEnterprise.name}
+- Price: $${bizEnterprise.price}/month
+- Limits: ${fmtMinutes(bizEnterprise.includedMinutes)} included minutes/month, ${bizEnterprise.overageRate} overage
+- Features: Everything in ${bizPro.name} with the largest included-minute allowance`,
+  ].join("\n\n");
+  const wholesaleBlocks = WHOLESALE_PLANS.map((p, i) => {
+    const limits =
+      p.subAccounts === "unlimited"
+        ? "Unlimited sub-accounts"
+        : `${p.subAccounts} client sub-accounts`;
+    const features =
+      i === 0
+        ? `White-label dashboard, custom domain (e.g. app.youragency.com), your own branding and pricing, keep 100% of what you charge clients, ${OFFER.trial} free trial`
+        : `Same as ${WHOLESALE_PLANS[0].name} Partner with ${p.subAccounts === "unlimited" ? "no sub-account cap" : "more sub-accounts"}`;
+    return `### ${p.name} Partner
+- Price: $${p.price}/month
+- Limits: ${limits}
+- Features: ${features}`;
+  }).join("\n\n");
+
+  const lines = [
+    `# Pricing — Fusion Calling`,
+    ``,
+    `> Fusion Calling is a white-label AI voice automation platform: human-like AI phone agents handle inbound and outbound calls 24/7 (appointment scheduling, lead qualification, FAQ handling, voicemails, receptionist coverage), and agencies resell the platform under their own brand and domain. Month-to-month billing, no long-term contracts, ${OFFER.trial} free trial.`,
+    ``,
+    `## Business plans (for businesses that want AI answering their calls)`,
+    ``,
+    businessBlocks,
+    ``,
+    `## Partner / white-label plans (for agencies and resellers)`,
+    ``,
+    wholesaleBlocks,
+    ``,
+    `## Notes`,
+    `- Partners keep 100% of client revenue; the partner plan is the wholesale cost. Guided white-label launch takes about 24 hours; partner applications are reviewed within 48 hours.`,
+    `- Voice providers: Vapi, Retell AI, and ElevenLabs — existing agent configurations can be imported without rebuilding.`,
+    `- Integrations: HubSpot, GoHighLevel, Google/Outlook calendars, Cal.com, 2,200+ apps via Zapier, Stripe rebilling.`,
+    `- Questions: hello@fusioncalling.com · ${SITE_URL}/pricing · ${SITE_URL}/whitelabel#pricing`,
+    ``,
+    `_Last verified against the live pricing page: ${PRICING_VERIFIED_DATE}._`,
+  ];
+  return lines.join("\n") + "\n";
 }
 
 function generateLLMSFull(): string {
@@ -414,12 +510,20 @@ function generateLLMSFull(): string {
 
 const llms = generateLLMS();
 const llmsFull = generateLLMSFull();
+const aiTxt = generateAiTxt();
+const pricingMd = generatePricingMd();
 
 const llmsPath = resolve(process.cwd(), "public", "llms.txt");
 const llmsFullPath = resolve(process.cwd(), "public", "llms-full.txt");
+const aiTxtPath = resolve(process.cwd(), "public", "ai.txt");
+const pricingMdPath = resolve(process.cwd(), "public", "pricing.md");
 
 writeFileSync(llmsPath, llms, "utf8");
 writeFileSync(llmsFullPath, llmsFull, "utf8");
+writeFileSync(aiTxtPath, aiTxt, "utf8");
+writeFileSync(pricingMdPath, pricingMd, "utf8");
 
 console.log(`✓ llms.txt written to ${llmsPath} (${llms.length} chars)`);
 console.log(`✓ llms-full.txt written to ${llmsFullPath} (${llmsFull.length} chars, ${PAGES.length} pages)`);
+console.log(`✓ ai.txt written to ${aiTxtPath} (${aiTxt.length} chars)`);
+console.log(`✓ pricing.md written to ${pricingMdPath} (${pricingMd.length} chars)`);

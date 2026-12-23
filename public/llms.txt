@@ -101,6 +101,7 @@ The platform integrates with leading voice-AI providers. Agencies can bring exis
 
 ## Optional
 
+- [Markdown for Agents](https://www.fusioncalling.com/): Every page is also served as markdown — send Accept: text/markdown on any URL (x-markdown-tokens header reports the size).
 - [llms-full.txt](https://www.fusioncalling.com/llms-full.txt): Full page content of this site in one markdown file for AI retrieval systems.
 - [ai.txt](https://www.fusioncalling.com/ai.txt): Key platform facts in plain key-value lines for quick machine parsing.
 - [RSS feed](https://www.fusioncalling.com/feed.xml): New blog posts, for freshness-aware crawlers.
