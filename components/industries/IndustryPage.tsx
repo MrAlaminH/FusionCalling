@@ -6,15 +6,7 @@ import { pageUpdated } from "@/lib/page-updated";
 import { generateIndustryStats, generateIndustryExpertQuote } from "@/lib/industry-seo";
 import { LAUNCH, SATISFACTION, UPTIME_SLA } from "@/lib/product-facts";
 import { jsonLdStringify } from "@/lib/seo";
-
-function formatDate(iso: string): string {
-  const d = new Date(iso);
-  return d.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
+import { formatDate } from "@/lib/utils";
 
 export default function IndustryPage({ industry }: { industry: Industry }) {
   const {
