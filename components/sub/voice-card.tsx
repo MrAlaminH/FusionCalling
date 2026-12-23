@@ -5,10 +5,14 @@ import type { Voice } from "@/types/voice";
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 
+// Single-slot rule (mirrors Try-Demo's video guard): at most one voice
+// sample plays at a time site-wide.
+let activeAudio: HTMLAudioElement | null = null;
+
 interface VoiceCardProps {
   voice: Voice;
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
   className?: string;
 }
 
@@ -22,7 +26,23 @@ export function VoiceCard({
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<NodeJS.Timeout>();
+
+  // Pause the sample when the card scrolls out of the marquee window —
+  // otherwise audio keeps playing with no visible control to stop it.
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) audioRef.current?.pause();
+      },
+      { threshold: 0.5 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // The Audio object is created lazily on first play so the ~300KB sample
   // MP3 is never prefetched on page load.
@@ -41,6 +61,9 @@ export function VoiceCard({
         setIsPlaying(false);
         setProgress(0);
         audio.currentTime = 0;
+      });
+      audio.addEventListener("pause", () => {
+        setIsPlaying(false);
       });
 
       audioRef.current = audio;
@@ -86,6 +109,8 @@ export function VoiceCard({
         audio.pause();
         setIsPlaying(false);
       } else {
+        if (activeAudio && activeAudio !== audio) activeAudio.pause();
+        activeAudio = audio;
         await audio.play();
         setIsPlaying(true);
       }
@@ -103,6 +128,7 @@ export function VoiceCard({
 
   return (
     <div
+      ref={cardRef}
       className={`bg-black rounded-lg p-6 min-w-[300px] select-none group border border-orange-500/40 transition duration-300 hover:shadow-[0_0_30px_rgba(249,115,22,0.4)] hover:border-orange-500/40 ${className}`}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
