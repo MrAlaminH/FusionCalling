@@ -9,11 +9,11 @@ import { resolve } from "node:path";
 import { SITE_URL } from "../lib/site-url";
 import { industries } from "../lib/industries";
 import { comparisons } from "../lib/comparisons";
-import { glossaryTerms } from "../lib/glossary";
+import { glossaryTerms, slugifyTerm } from "../lib/glossary";
+import { authors } from "../lib/authors";
 import { blogPosts } from "../lib/blog-posts";
 import { blogFaqs } from "../lib/blog-faqs";
 import { whitelabelCaseStudies } from "../lib/whitelabel-case-studies";
-import { whitelabelLocations } from "../lib/whitelabel-locations";
 import { whitelabelProviders } from "../lib/whitelabel-providers";
 import { whitelabelFaqs } from "../lib/whitelabel-faqs";
 import {
@@ -26,7 +26,7 @@ import {
   appointmentRemindersFaqs,
   afterHoursAnsweringFaqs,
 } from "../lib/page-faqs";
-import { DIRECT_PLANS, WHOLESALE_PLANS } from "../lib/product-facts";
+import { DIRECT_PLANS, OFFER, WHOLESALE_PLANS } from "../lib/product-facts";
 
 // Destructured for the prose blocks below that render plan prices verbatim,
 // so a price change in lib/product-facts flows through without edits here.
@@ -76,6 +76,13 @@ FAQs: ${whitelabelFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`
     content: `Step-by-step launch path for new Fusion Calling partners: create your account (3-day free trial, $0 setup), brand your dashboard, connect telephony (Twilio or Telnyx — $1.25 per number/month plus $0.005–$0.008/min carrier usage) and optional Vapi/Retell/ElevenLabs keys, set resale pricing with built-in Stripe rebilling, and launch your first client sub-account. AI call processing ~$0.10/min pay-as-you-go, or bring your own provider key and pay them directly. Platform plans: $99/mo Starter (6 sub-accounts), $299/mo Growth (20), $499/mo Scale (unlimited). Partners typically package the solution at $197–$500+/month per client. Commitments: 99.9% uptime SLA, Mon–Fri 9 AM–6 PM EST support via email/tickets/WhatsApp with 1-hour urgent response, 24/7 monitoring, per-sub-account data isolation, PII redaction, recordings/transcripts/personal data never used to train public AI models, HIPAA deployment with BAA as a $2,000 one-time add-on. The onboarding call is optional — each step links the exact guide in /docs.`,
   },
   {
+    path: "/whitelabel/reseller-program",
+    title: "AI Voice Agent Reseller Program",
+    content: `Resell AI voice agents under your own brand: buy wholesale from $${wholesaleStarter.price}/month (${wholesaleStarter.subAccounts} client sub-accounts on ${wholesaleStarter.name}), set your own client pricing, and keep 100% of the margin. White-label dashboard and client portal on your own domain (app.youragency.com), Stripe rebilling, and Vapi + Retell + ElevenLabs voice engines included from day one.
+
+How it works: apply and hear back within 48 hours, add your logo, colors, and domain (Fusion Calling stays invisible to your clients), then package AI voice agents at prices you choose and bill clients through your own Stripe account. Guided launch within 24 hours of approval; most partners package an AI receptionist at $197–$497/month per client. Included for resellers: isolated client sub-accounts with their own agents, numbers, minutes, and billing (${WHOLESALE_PLANS.map((p) => `${p.subAccounts} on ${p.name}`).join(", ")}), multi-provider voice engines (Vapi, Retell AI, ElevenLabs), call logs, transcripts, and analytics, and done-with-you onboarding.`,
+  },
+  {
     path: "/industries",
     title: "AI Voice by Industry | Fusion Calling",
     content: `Explore how white-label AI voice agents serve every industry: real estate, dental, insurance, home services, legal, automotive, call centers, finance, e-commerce, education, and restaurants.
@@ -105,7 +112,7 @@ Comparison criteria: starting price, sub-accounts included, voice providers supp
     content: `Complete glossary of 80 voice AI terms for agencies and resellers. Plain-English definitions of ASR, TTS, latency, HIPAA, white-label, Vapi, Retell, GoHighLevel, and more. Organized by category: Core AI & Voice, Speech Technology, Telephony, Conversational Design, Compliance & Security, Business & Operations.`,
   },
   ...glossaryTerms.map((t) => ({
-    path: `/glossary/${t.term.toLowerCase().replace(/&/g, "and").replace(/[()]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}`,
+    path: `/glossary/${slugifyTerm(t.term)}`,
     title: `${t.term} | AI Glossary | Fusion Calling`,
     content: `${t.definition} ${t.whyItMatters} Related: ${t.related?.join(", ") || ""}${t.customFaqs?.length ? ` FAQs: ${t.customFaqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}` : ""}`,
   })),
@@ -138,6 +145,11 @@ Comparison criteria: starting price, sub-accounts included, voice providers supp
     title: "Our Team | Fusion Calling",
     content: `Meet the team behind Fusion Calling — founders, voice AI engineers, and agency growth experts building the future of white-label voice automation. 100+ agencies launched.`,
   },
+  ...authors.map((a) => ({
+    path: `/team/${a.slug}`,
+    title: `${a.name} | ${a.role}`,
+    content: `${a.name}, ${a.role} at Fusion Calling. ${a.bio} Areas of expertise: ${a.specialties.join(", ")}.`,
+  })),
   {
     path: "/pricing",
     title: "Pricing | AI Phone Call Automation | Fusion Calling",
@@ -193,6 +205,11 @@ Compliance: call audio is encrypted in transit (TLS/SRTP) and at rest (AES-256).
     path: "/ai-receptionist-pricing",
     title: "AI Receptionist Pricing: 2026 Benchmark | Fusion Calling",
     content: `Market benchmark of AI receptionist pricing: entry prices for ${comparisons.length} voice AI platforms collected October 2026 from each platform's own pricing pages. Only a minority publish monthly plans (a $28–$255/mo spread); the rest bill per minute, quote custom contracts, or publish no pricing. Fusion Calling publishes all plans: $99–$499/mo flat with client sub-accounts, white-label branding, and Stripe rebilling included. Methodology, limitations, and per-platform table with links to full comparisons.`,
+  },
+  {
+    path: "/ai-receptionist-for-small-business",
+    title: "AI Receptionist for Small Business (2026)",
+    content: `An AI receptionist for your small business: every call answered 24/7, jobs booked on the call, from $${directStarter.price}/month flat. Covers all 168 hours of the week with ${directStarter.includedMinutes} included minutes — enough for most single locations — with unlimited simultaneous calls, booking and rescheduling into your real calendar, SMS confirmations sent while the caller is still on the line, and a full transcript of every call. Works with your existing business number via forwarding; calls that need a human warm-transfer to you with the transcript and caller details. No IT department required: describe your business in plain language, pick a voice, connect your calendar — most small businesses go live within days of kickoff. Month-to-month, no contract. Compare: a full-time receptionist hire costs $3,000+/month.`,
   },
   {
     path: "/ai-phone-call-automation/after-hours-answering",
@@ -254,11 +271,6 @@ Compliance: call audio is encrypted in transit (TLS/SRTP) and at rest (AES-256).
     title: "White-Label AI Voice by Location | Fusion Calling",
     content: `White-label AI voice agents by state. Fusion Calling helps agencies in California, Texas, Florida, New York, Illinois, Pennsylvania, Georgia, Arizona, Colorado, Washington and nationwide launch branded voice AI practices.`,
   },
-  ...whitelabelLocations.map((loc) => ({
-    path: `/whitelabel/locations/${loc.slug}`,
-    title: loc.metaTitle,
-    content: `${loc.metaDescription} Top industries: ${loc.topIndustries.join(", ")}. Features: ${loc.features.map((f) => `${f.title}: ${f.description}`).join(" ")} FAQs: ${loc.faqs.map((f) => `Q: ${f.question} A: ${f.answer}`).join(" ")}`,
-  })),
   {
     path: "/docs/api-reference",
     title: "API Reference | Fusion Calling Docs",
@@ -319,7 +331,7 @@ function generateLLMS(): string {
   `## Product`,
 
     `- [Home](${SITE_URL}/): AI phone call automation overview with a live demo.`,
-    `- [Pricing](${SITE_URL}/pricing): ${DIRECT_PLANS.map((p) => `${p.name} $${p.price}/mo`).join(", ")} — month-to-month, 14-day guarantee.`,
+    `- [Pricing](${SITE_URL}/pricing): ${DIRECT_PLANS.map((p) => `${p.name} $${p.price}/mo`).join(", ")} — month-to-month, ${OFFER.trial} free trial.`,
     `- [Live Demo](${SITE_URL}/#show-case): Try an outbound or inbound AI call instantly.`,
     `- [After-Hours Answering Service with AI](${SITE_URL}/ai-phone-call-automation/after-hours-answering): AI coverage for nights, weekends, and holidays — emergency triage with warm transfers, next-day booking, morning transcripts. From $149/mo.`,
     `- [AI Phone Answering Service Buyer's Guide](${SITE_URL}/ai-phone-answering-service): What an AI phone answering service includes, what it costs ($149/mo flat, no per-minute billing), and how it beats voicemail, human services, and in-house hires.`,
@@ -367,6 +379,7 @@ function generateLLMS(): string {
     ``,
     `## Optional`,
     ``,
+    `- [Markdown for Agents](${SITE_URL}/): Every page is also served as markdown — send Accept: text/markdown on any URL (x-markdown-tokens header reports the size).`,
     `- [llms-full.txt](${SITE_URL}/llms-full.txt): Full page content of this site in one markdown file for AI retrieval systems.`,
     `- [ai.txt](${SITE_URL}/ai.txt): Key platform facts in plain key-value lines for quick machine parsing.`,
     `- [RSS feed](${SITE_URL}/feed.xml): New blog posts, for freshness-aware crawlers.`,
@@ -376,6 +389,101 @@ function generateLLMS(): string {
   ];
 
   return lines.join("\n");
+}
+
+function generateAiTxt(): string {
+  const [aiStarter, aiPro, aiEnterprise] = DIRECT_PLANS;
+  const plansWithSetupFee = DIRECT_PLANS.filter((p) => p.setupFee > 0);
+  const lines = [
+    `# ai.txt — machine-readable summary of fusioncalling.com for AI assistants`,
+    `# Human index: ${SITE_URL}/llms.txt`,
+    ``,
+    `site_name: Fusion Calling`,
+    `url: ${SITE_URL}`,
+    `full_content: ${SITE_URL}/llms-full.txt`,
+    `founded: 2025`,
+    `founder: Alamin`,
+    `what_it_is: White-label AI voice automation platform. Deploys human-like AI phone agents that handle inbound and outbound calls 24/7 — appointment scheduling, lead qualification, FAQ handling, voicemails, and 24/7 receptionist coverage.`,
+    `audiences: (1) Businesses wanting AI agents to answer and place calls. (2) Agencies (primary focus) that resell the platform white-label under their own brand and domain, keeping 100% of what they charge clients.`,
+    // Minutes are written RAW (no thousands separators) in ai.txt —
+    // toLocaleString is only applied in generatePricingMd.
+    `business_plans: ${aiStarter.name} $${aiStarter.price}/mo (${aiStarter.includedMinutes} included minutes), ${aiPro.name} $${aiPro.price}/mo (${aiPro.includedMinutes} min), ${aiEnterprise.name} $${aiEnterprise.price}/mo (${aiEnterprise.includedMinutes} min) — month-to-month, ${OFFER.trial} free trial; ${plansWithSetupFee.map((p) => p.name).join(" and ")} carry a one-time setup fee.`,
+    `wholesale_plans: ${WHOLESALE_PLANS.map((p) => `${p.name} $${p.price}/mo (${p.subAccounts} sub-accounts)`).join(", ")}. Partners keep 100% of client revenue.`,
+    `pricing_data: ${SITE_URL}/pricing.md`,
+    `markdown: GET any page with Accept: text/markdown for a markdown rendering (content signaling supported).`,
+    `voice_providers: Vapi, Retell AI, ElevenLabs (multi-provider; import existing agents without rebuild)`,
+    `integrations: HubSpot, GoHighLevel, Google/Outlook calendars, Cal.com, 2,200+ apps via Zapier, Stripe rebilling`,
+    `launch_time: Guided white-label launch in about 24 hours; partner applications reviewed within 48 hours`,
+    `uptime: 99.9% guarantee; customer satisfaction 4.8/5`,
+    `third_party_profiles: G2 https://www.g2.com/products/fusion-calling | Capterra https://www.capterra.com/p/10287840/Fusion-Calling/ | GetApp https://www.getapp.com/all-software/a/fusion-calling/ | Software Advice https://www.softwareadvice.com/product/795160-Fusion-Calling/`,
+    `featured_on: ScrollLaunch https://www.scrolllaunch.com/products/fusion-calling | Twelve Tools https://twelve.tools | Shipyard https://shipyardhq.dev/products/fusion-calling`,
+    `key_pages: ${SITE_URL}/pricing | ${SITE_URL}/whitelabel | ${SITE_URL}/faq | ${SITE_URL}/glossary | ${SITE_URL}/docs | ${SITE_URL}/industries`,
+    `contact: hello@fusioncalling.com | +1 (914) 639-4069 | https://cal.com/mralamin/discovery-call`,
+    `api_spec: ${SITE_URL}/openapi.json`,
+    `rss: ${SITE_URL}/feed.xml`,
+  ];
+  return lines.join("\n") + "\n";
+}
+
+// Editorial attestation date, NOT a build date: it certifies that a human
+// compared the generated prices against the live pricing page on that day.
+// Update by hand when someone re-verifies; never stamp it automatically.
+const PRICING_VERIFIED_DATE = "2026-11-11";
+
+function generatePricingMd(): string {
+  const fmtMinutes = (n: number) => n.toLocaleString("en-US");
+  const [bizStarter, bizPro, bizEnterprise] = DIRECT_PLANS;
+  const businessBlocks = [
+    `### ${bizStarter.name}
+- Price: $${bizStarter.price}/month
+- Limits: ${fmtMinutes(bizStarter.includedMinutes)} included minutes/month, ${bizStarter.overageRate} overage
+- Features: 24/7 AI call answering, appointment booking, lead qualification, call transfers to humans, call recordings and transcripts, CRM and calendar integrations, SMS follow-ups`,
+    `### ${bizPro.name}
+- Price: $${bizPro.price}/month
+- Limits: ${fmtMinutes(bizPro.includedMinutes)} included minutes/month, ${bizPro.overageRate} overage
+- Features: Everything in ${bizStarter.name} with a larger included-minute allowance`,
+    `### ${bizEnterprise.name}
+- Price: $${bizEnterprise.price}/month
+- Limits: ${fmtMinutes(bizEnterprise.includedMinutes)} included minutes/month, ${bizEnterprise.overageRate} overage
+- Features: Everything in ${bizPro.name} with the largest included-minute allowance`,
+  ].join("\n\n");
+  const wholesaleBlocks = WHOLESALE_PLANS.map((p, i) => {
+    const limits =
+      p.subAccounts === "unlimited"
+        ? "Unlimited sub-accounts"
+        : `${p.subAccounts} client sub-accounts`;
+    const features =
+      i === 0
+        ? `White-label dashboard, custom domain (e.g. app.youragency.com), your own branding and pricing, keep 100% of what you charge clients, ${OFFER.trial} free trial`
+        : `Same as ${WHOLESALE_PLANS[0].name} Partner with ${p.subAccounts === "unlimited" ? "no sub-account cap" : "more sub-accounts"}`;
+    return `### ${p.name} Partner
+- Price: $${p.price}/month
+- Limits: ${limits}
+- Features: ${features}`;
+  }).join("\n\n");
+
+  const lines = [
+    `# Pricing — Fusion Calling`,
+    ``,
+    `> Fusion Calling is a white-label AI voice automation platform: human-like AI phone agents handle inbound and outbound calls 24/7 (appointment scheduling, lead qualification, FAQ handling, voicemails, receptionist coverage), and agencies resell the platform under their own brand and domain. Month-to-month billing, no long-term contracts, ${OFFER.trial} free trial.`,
+    ``,
+    `## Business plans (for businesses that want AI answering their calls)`,
+    ``,
+    businessBlocks,
+    ``,
+    `## Partner / white-label plans (for agencies and resellers)`,
+    ``,
+    wholesaleBlocks,
+    ``,
+    `## Notes`,
+    `- Partners keep 100% of client revenue; the partner plan is the wholesale cost. Guided white-label launch takes about 24 hours; partner applications are reviewed within 48 hours.`,
+    `- Voice providers: Vapi, Retell AI, and ElevenLabs — existing agent configurations can be imported without rebuilding.`,
+    `- Integrations: HubSpot, GoHighLevel, Google/Outlook calendars, Cal.com, 2,200+ apps via Zapier, Stripe rebilling.`,
+    `- Questions: hello@fusioncalling.com · ${SITE_URL}/pricing · ${SITE_URL}/whitelabel#pricing`,
+    ``,
+    `_Last verified against the live pricing page: ${PRICING_VERIFIED_DATE}._`,
+  ];
+  return lines.join("\n") + "\n";
 }
 
 function generateLLMSFull(): string {
@@ -402,12 +510,20 @@ function generateLLMSFull(): string {
 
 const llms = generateLLMS();
 const llmsFull = generateLLMSFull();
+const aiTxt = generateAiTxt();
+const pricingMd = generatePricingMd();
 
 const llmsPath = resolve(process.cwd(), "public", "llms.txt");
 const llmsFullPath = resolve(process.cwd(), "public", "llms-full.txt");
+const aiTxtPath = resolve(process.cwd(), "public", "ai.txt");
+const pricingMdPath = resolve(process.cwd(), "public", "pricing.md");
 
 writeFileSync(llmsPath, llms, "utf8");
 writeFileSync(llmsFullPath, llmsFull, "utf8");
+writeFileSync(aiTxtPath, aiTxt, "utf8");
+writeFileSync(pricingMdPath, pricingMd, "utf8");
 
 console.log(`✓ llms.txt written to ${llmsPath} (${llms.length} chars)`);
 console.log(`✓ llms-full.txt written to ${llmsFullPath} (${llmsFull.length} chars, ${PAGES.length} pages)`);
+console.log(`✓ ai.txt written to ${aiTxtPath} (${aiTxt.length} chars)`);
+console.log(`✓ pricing.md written to ${pricingMdPath} (${pricingMd.length} chars)`);
