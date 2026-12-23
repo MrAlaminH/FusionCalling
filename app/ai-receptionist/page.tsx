@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ThemeInit from "@/components/theme-init";
 import Sources from "@/components/sources";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 import { DIRECT_PLANS } from "@/lib/product-facts";
 import { aiReceptionistFaqs as faqs } from "@/lib/page-faqs";
@@ -147,24 +147,13 @@ export default function AiReceptionistPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/ai-receptionist#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "AI Receptionist",
-            item: `${SITE_URL}/ai-receptionist`,
-          },
+      breadcrumbSchema(
+        [
+          { name: "Home", path: "/" },
+          { name: "AI Receptionist", path: "/ai-receptionist" },
         ],
-      },
+        `${SITE_URL}/ai-receptionist#breadcrumb`
+      ),
       {
         "@type": "Service",
         "@id": `${SITE_URL}/ai-receptionist#service`,

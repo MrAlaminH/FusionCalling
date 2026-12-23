@@ -9,7 +9,7 @@ import Sources from "@/components/sources";
 import CallDemo, { type CallDemoTurn } from "@/components/call-demo";
 import { Reveal } from "@/components/ui/reveal";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import { PAGE_UPDATED } from "@/lib/page-updated";
 import {
@@ -310,24 +310,13 @@ export default function AiReceptionistForSmallBusinessPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/ai-receptionist-for-small-business#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "AI Receptionist for Small Business",
-            item: `${SITE_URL}/ai-receptionist-for-small-business`,
-          },
+      breadcrumbSchema(
+        [
+          { name: "Home", path: "/" },
+          { name: "AI Receptionist for Small Business", path: "/ai-receptionist-for-small-business" },
         ],
-      },
+        `${SITE_URL}/ai-receptionist-for-small-business#breadcrumb`
+      ),
       {
         "@type": "Article",
         "@id": `${SITE_URL}/ai-receptionist-for-small-business#article`,

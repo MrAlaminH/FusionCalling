@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { appointmentSettingFaqs as faqs } from "@/lib/page-faqs";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 
@@ -89,30 +89,14 @@ export default function AiAppointmentSettingPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/ai-phone-call-automation/appointment-setting#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "AI Phone Call Automation",
-            item: `${SITE_URL}/ai-phone-call-automation`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "AI Appointment Setting Services",
-            item: `${SITE_URL}/ai-phone-call-automation/appointment-setting`,
-          },
+      breadcrumbSchema(
+        [
+          { name: "Home", path: "/" },
+          { name: "AI Phone Call Automation", path: "/ai-phone-call-automation" },
+          { name: "AI Appointment Setting Services", path: "/ai-phone-call-automation/appointment-setting" },
         ],
-      },
+        `${SITE_URL}/ai-phone-call-automation/appointment-setting#breadcrumb`
+      ),
       {
         "@type": "WebPage",
         "@id": `${SITE_URL}/ai-phone-call-automation/appointment-setting#webpage`,

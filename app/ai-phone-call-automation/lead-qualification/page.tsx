@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { leadQualificationFaqs as faqs } from "@/lib/page-faqs";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 
@@ -85,30 +85,14 @@ export default function LeadQualificationPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/ai-phone-call-automation/lead-qualification#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "AI Phone Call Automation",
-            item: `${SITE_URL}/ai-phone-call-automation`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "AI Lead Qualification Calls",
-            item: `${SITE_URL}/ai-phone-call-automation/lead-qualification`,
-          },
+      breadcrumbSchema(
+        [
+          { name: "Home", path: "/" },
+          { name: "AI Phone Call Automation", path: "/ai-phone-call-automation" },
+          { name: "AI Lead Qualification Calls", path: "/ai-phone-call-automation/lead-qualification" },
         ],
-      },
+        `${SITE_URL}/ai-phone-call-automation/lead-qualification#breadcrumb`
+      ),
       {
         "@type": "WebPage",
         "@id": `${SITE_URL}/ai-phone-call-automation/lead-qualification#webpage`,

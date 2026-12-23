@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import VoiceCalculator from "./VoiceCalculator";
-import { GEO_SOURCES, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { GEO_SOURCES, breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/site-url";
@@ -36,13 +36,10 @@ const calculatorSources = [
 const calculatorJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "Calculator", item: `${SITE_URL}/calculator` },
-      ],
-    },
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Calculator", path: "/calculator" },
+    ]),
     {
       "@type": "SoftwareApplication",
       name: "Voice Throughput Calculator",

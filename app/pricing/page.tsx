@@ -11,7 +11,7 @@ import {
   videoObjectSchema,
 } from "@/lib/videos";
 import VideoEmbed from "@/components/video-embed";
-import { jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, jsonLdStringify } from "@/lib/seo";
 
 const PricingSection = dynamic(() => import("@/components/pricing-section"), { ssr: true });
 
@@ -135,24 +135,13 @@ const productNodes = DIRECT_PLANS.map((plan) => {
 const pricingJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${SITE_URL}/pricing#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${SITE_URL}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Pricing",
-          item: `${SITE_URL}/pricing`,
-        },
+    breadcrumbSchema(
+      [
+        { name: "Home", path: "/" },
+        { name: "Pricing", path: "/pricing" },
       ],
-    },
+      `${SITE_URL}/pricing#breadcrumb`
+    ),
     {
       "@type": "WebPage",
       "@id": `${SITE_URL}/pricing#webpage`,

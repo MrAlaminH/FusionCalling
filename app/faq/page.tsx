@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site-url";
-import { GEO_SOURCES, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { GEO_SOURCES, breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import {
   DIRECT_PLANS,
   WHOLESALE_PLANS,
@@ -146,13 +146,10 @@ const faqJsonLd = {
         "Frequently asked questions about Fusion Calling's AI phone automation platform, pricing, white-label partner program, and compliance.",
       inLanguage: "en-US",
       isPartOf: { "@id": `${SITE_URL}/#website` },
-      breadcrumb: {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "FAQ", item: `${SITE_URL}/faq` },
-        ],
-      },
+      breadcrumb: breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "FAQ", path: "/faq" },
+      ]),
     },
     {
       "@type": "FAQPage",
