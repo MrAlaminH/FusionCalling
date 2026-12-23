@@ -36,6 +36,16 @@ function tsxFilesUnder(dir: "app" | "components"): string[] {
     .map((f) => `../${dir}/${f}`);
 }
 
+/** Every app page source (path + content), using the navbar sweep's listing technique. */
+function pageFilesFromApp(): { path: string; src: string }[] {
+  return tsxFilesUnder("app")
+    .filter((f) => /\/page\.tsx$/.test(f))
+    .map((path) => ({
+      path,
+      src: readFileSync(new URL(path, import.meta.url), "utf8"),
+    }));
+}
+
 // Every curated related list must resolve to 3 real, non-self comparisons.
 for (const c of comparisons) {
   const related = c.related ?? [];
@@ -137,6 +147,47 @@ for (const [name, faqs] of Object.entries(pageFaqs)) {
       `page-faqs: ${name}[${i}] ("${faq.question}") has an empty answer`
     );
   });
+}
+
+// Every page-faqs registry must stay wired to a live page: if a refactor drops
+// an import or loses the FAQPage JSON-LD, every other gate stays green while
+// llms-full.txt keeps advertising FAQs that no longer exist on the page. Same
+// string/regex sweep style as the navbar check below — no AST, no new deps.
+const pageSources = pageFilesFromApp();
+for (const [name, faqs] of Object.entries(pageFaqs)) {
+  if (!Array.isArray(faqs)) continue;
+  const importRe = new RegExp(
+    `import\\s*{[^}]*\\b${name}\\b[^}]*}\\s*from\\s*["'][^"']*page-faqs["']`
+  );
+  const nsImportRe =
+    /import\s*\*\s*as\s+(\w+)\s*from\s*["'][^"']*page-faqs["']/;
+  const importers = pageSources.filter(({ src }) => {
+    if (importRe.test(src)) return true;
+    const ns = src.match(nsImportRe)?.[1];
+    return ns !== undefined && src.includes(`${ns}.${name}`);
+  });
+  assert(
+    importers.length >= 1,
+    `page-faqs: ${name} is imported by no page under app/ — the registry (and its llms feed copy, if any) is orphaned`
+  );
+  for (const { path, src } of importers) {
+    const importLine = src.match(importRe)?.[0] ?? "";
+    const alias =
+      importLine.match(new RegExp(`\\b${name}\\s+as\\s+(\\w+)`))?.[1] ?? name;
+    const binding = new RegExp(`\\b${alias}\\b`, "g");
+    const usesOutsideImport =
+      (src.match(binding)?.length ?? 0) -
+      (importLine.match(binding)?.length ?? 0);
+    // Two wiring shapes exist today — faqSchema() calls, or a hand-rolled
+    // FAQPage node with an inline mainEntity (ai-voice-agent,
+    // ai-phone-call-automation, ai-receptionist).
+    const emitsFaqJsonLd =
+      src.includes("faqSchema(") || src.includes("mainEntity:");
+    assert(
+      usesOutsideImport > 0 && emitsFaqJsonLd,
+      `page-faqs: ${name} is imported by ${path} but never reaches FAQ JSON-LD — the page may have lost its FAQPage node`
+    );
+  }
 }
 
 // Whitelabel registry: gohighlevel included (drives sitemap + cross-links).
@@ -364,6 +415,46 @@ while ((urlLine = urlLineRe.exec(llmsFull)) !== null) {
   assert(
     sitemapPaths.includes(path),
     `llms-full.txt: URL ${urlLine[1]} is not a sitemap path (redirected or removed route)`
+  );
+}
+
+// The 8 page-faqs registries published into PAGES content (mirror of
+// scripts/generate-llms.ts) must keep their first question in the committed
+// feed after their URL line — a generator that silently drops a registry
+// would leave agents quoting FAQs the live page no longer carries.
+// homepageFaqs is intentionally NOT in this table (2026-12-22 recorded
+// decision: the feed's "What is AI phone call automation?" hit comes from
+// aiPhoneCallAutomationFaqs, whose first question coincidentally matches —
+// never add homepageFaqs without dedup).
+const FED_FAQ_PATHS: Record<string, string> = {
+  aiPhoneCallAutomationFaqs: "/ai-phone-call-automation",
+  aiVoiceAgentFaqs: "/ai-voice-agent",
+  aiReceptionistFaqs: "/ai-receptionist",
+  afterHoursAnsweringFaqs: "/ai-phone-call-automation/after-hours-answering",
+  appointmentSettingFaqs: "/ai-phone-call-automation/appointment-setting",
+  coldCallingFaqs: "/ai-phone-call-automation/cold-calling",
+  leadQualificationFaqs: "/ai-phone-call-automation/lead-qualification",
+  appointmentRemindersFaqs: "/ai-phone-call-automation/appointment-reminders",
+};
+for (const name of Object.keys(FED_FAQ_PATHS)) {
+  assert(
+    name in pageFaqs,
+    `FED_FAQ_PATHS: "${name}" is not an export of lib/page-faqs — fix the table in scripts/check-data.ts`
+  );
+}
+for (const [name, faqs] of Object.entries(pageFaqs)) {
+  const path = FED_FAQ_PATHS[name];
+  if (path === undefined) continue; // homepageFaqs is deliberately not fed
+  const sectionStart = llmsFull.indexOf(`URL: ${SITE_URL}${path}`);
+  assert(
+    sectionStart !== -1,
+    `llms-full.txt: no section for ${path} (${name}) — add it to PAGES in scripts/generate-llms.ts`
+  );
+  assert(
+    Array.isArray(faqs) &&
+      faqs.length > 0 &&
+      llmsFull.slice(sectionStart).includes(faqs[0].question),
+    `llms-full.txt: ${path} (${name}) first question missing after its URL line — regenerate with npm run llms:gen`
   );
 }
 
