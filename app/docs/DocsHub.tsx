@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GEO_SOURCES, jsonLdStringify } from "@/lib/seo";
+import { GEO_SOURCES, breadcrumbSchema, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import {
   PRODUCT_TUTORIAL_VIDEO,
@@ -66,23 +66,10 @@ export default function DocsHub() {
           __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
-              {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                  {
-                    "@type": "ListItem",
-                    position: 1,
-                    name: "Home",
-                    item: `${SITE_URL}/`,
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 2,
-                    name: "Documentation",
-                    item: `${SITE_URL}/docs`,
-                  },
-                ],
-              },
+              breadcrumbSchema([
+                { name: "Home", path: "/" },
+                { name: "Documentation", path: "/docs" },
+              ]),
               {
                 "@type": "CollectionPage",
                 "@id": `${SITE_URL}/docs#collectionpage`,
