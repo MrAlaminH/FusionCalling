@@ -9,6 +9,7 @@ import {
   Youtube,
   ArrowRight,
 } from "lucide-react";
+import { FooterYear } from "@/components/FooterYear";
 
 type FooterLink = { label: string; href: string; external?: boolean };
 type FooterGroup = { title: string; links: FooterLink[] };
@@ -276,7 +277,7 @@ export default function Footer({
           <div className="mt-12 border-t border-white/10 pt-7">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[13px] text-zinc-500">
-                © {new Date().getFullYear()} Fusion Calling. All rights
+                © <FooterYear /> Fusion Calling. All rights
                 reserved.
               </p>
               {/* Featured-on — inline, badge at text size, no pill chrome */}
