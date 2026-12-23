@@ -36,9 +36,15 @@ function search(q: string): Result[] {
 export default function SearchPage({
   searchParams,
 }: {
-  searchParams: { q?: string };
+  searchParams: { q?: string | string[] };
 }) {
-  const rawQuery = searchParams.q ?? "";
+  // A duplicated query key (`/search?q=a&q=b`) delivers `q` as string[]; use
+  // the first value instead of crashing on .trim() (same pattern as
+  // app/whitelabel/onboarding/page.tsx). The Array.isArray(searchParams.q)
+  // literal is asserted by scripts/check-search-catalog.ts.
+  const rawQuery = Array.isArray(searchParams.q)
+    ? (searchParams.q[0] ?? "")
+    : (searchParams.q ?? "");
   const results = search(rawQuery);
   const hasQuery = rawQuery.trim().length >= 2;
 

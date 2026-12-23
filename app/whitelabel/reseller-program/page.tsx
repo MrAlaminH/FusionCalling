@@ -6,7 +6,7 @@ import Pricing from "@/components/white-label/Pricing";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
 import PostFaq from "@/components/blog/PostFaq";
 import CTA from "@/components/white-label/CTA";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { WHOLESALE_PLANS } from "@/lib/product-facts";
 import {
   AGENCY_WHITE_LABEL_VIDEO,
@@ -156,39 +156,15 @@ const rpSchema = {
         url: `${SITE_URL}/whitelabel/reseller-program`,
       })),
     },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${SITE_URL}/whitelabel/reseller-program#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${SITE_URL}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "White-label Partner Program",
-          item: `${SITE_URL}/whitelabel`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "AI Voice Agent Reseller Program",
-          item: `${SITE_URL}/whitelabel/reseller-program`,
-        },
+    breadcrumbSchema(
+      [
+        { name: "Home", path: "/" },
+        { name: "White-label Partner Program", path: "/whitelabel" },
+        { name: "AI Voice Agent Reseller Program", path: "/whitelabel/reseller-program" },
       ],
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/whitelabel/reseller-program#faqpage`,
-      mainEntity: rpFaqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
-    },
+      `${SITE_URL}/whitelabel/reseller-program#breadcrumb`
+    ),
+    faqSchema(rpFaqs, `${SITE_URL}/whitelabel/reseller-program#faqpage`),
     videoObjectSchema(AGENCY_WHITE_LABEL_VIDEO, "/whitelabel/reseller-program"),
   ],
 };

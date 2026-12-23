@@ -11,6 +11,7 @@ audiences: (1) Businesses wanting AI agents to answer and place calls. (2) Agenc
 business_plans: Starter $149/mo (500 included minutes), Pro $249/mo (1050 min), Enterprise $497/mo (2100 min) — month-to-month, 3-day free trial; Pro and Enterprise carry a one-time setup fee.
 wholesale_plans: Starter $99/mo (6 sub-accounts), Growth $299/mo (20 sub-accounts), Scale $499/mo (unlimited sub-accounts). Partners keep 100% of client revenue.
 pricing_data: https://www.fusioncalling.com/pricing.md
+markdown: GET any page with Accept: text/markdown for a markdown rendering (content signaling supported).
 voice_providers: Vapi, Retell AI, ElevenLabs (multi-provider; import existing agents without rebuild)
 integrations: HubSpot, GoHighLevel, Google/Outlook calendars, Cal.com, 2,200+ apps via Zapier, Stripe rebilling
 launch_time: Guided white-label launch in about 24 hours; partner applications reviewed within 48 hours
@@ -19,5 +20,5 @@ third_party_profiles: G2 https://www.g2.com/products/fusion-calling | Capterra h
 featured_on: ScrollLaunch https://www.scrolllaunch.com/products/fusion-calling | Twelve Tools https://twelve.tools | Shipyard https://shipyardhq.dev/products/fusion-calling
 key_pages: https://www.fusioncalling.com/pricing | https://www.fusioncalling.com/whitelabel | https://www.fusioncalling.com/faq | https://www.fusioncalling.com/glossary | https://www.fusioncalling.com/docs | https://www.fusioncalling.com/industries
 contact: hello@fusioncalling.com | +1 (914) 639-4069 | https://cal.com/mralamin/discovery-call
-api_spec: https://www.fusioncalling.com/api/docs/openapi.json
+api_spec: https://www.fusioncalling.com/openapi.json
 rss: https://www.fusioncalling.com/feed.xml

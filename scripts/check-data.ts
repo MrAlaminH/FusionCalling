@@ -19,9 +19,14 @@ import {
   DIRECT_PLANS,
   FEATURE_UPDATES,
   LAUNCH,
+  OFFER,
+  SATISFACTION,
+  UPTIME_SLA,
   WHOLESALE_PLANS,
   wholesalePricingSummary,
 } from "../lib/product-facts";
+import { SITE_URL } from "../lib/site-url";
+import sitemapBuilder from "../app/sitemap";
 import { industries } from "../lib/industries";
 import * as pageFaqs from "../lib/page-faqs";
 
@@ -31,6 +36,16 @@ function tsxFilesUnder(dir: "app" | "components"): string[] {
     .map(String)
     .filter((f) => f.endsWith(".tsx"))
     .map((f) => `../${dir}/${f}`);
+}
+
+/** Every app page source (path + content), using the navbar sweep's listing technique. */
+function pageFilesFromApp(): { path: string; src: string }[] {
+  return tsxFilesUnder("app")
+    .filter((f) => /\/page\.tsx$/.test(f))
+    .map((path) => ({
+      path,
+      src: readFileSync(new URL(path, import.meta.url), "utf8"),
+    }));
 }
 
 // Every curated related list must resolve to 3 real, non-self comparisons.
@@ -136,6 +151,47 @@ for (const [name, faqs] of Object.entries(pageFaqs)) {
   });
 }
 
+// Every page-faqs registry must stay wired to a live page: if a refactor drops
+// an import or loses the FAQPage JSON-LD, every other gate stays green while
+// llms-full.txt keeps advertising FAQs that no longer exist on the page. Same
+// string/regex sweep style as the navbar check below — no AST, no new deps.
+const pageSources = pageFilesFromApp();
+for (const [name, faqs] of Object.entries(pageFaqs)) {
+  if (!Array.isArray(faqs)) continue;
+  const importRe = new RegExp(
+    `import\\s*{[^}]*\\b${name}\\b[^}]*}\\s*from\\s*["'][^"']*page-faqs["']`
+  );
+  const nsImportRe =
+    /import\s*\*\s*as\s+(\w+)\s*from\s*["'][^"']*page-faqs["']/;
+  const importers = pageSources.filter(({ src }) => {
+    if (importRe.test(src)) return true;
+    const ns = src.match(nsImportRe)?.[1];
+    return ns !== undefined && src.includes(`${ns}.${name}`);
+  });
+  assert(
+    importers.length >= 1,
+    `page-faqs: ${name} is imported by no page under app/ — the registry (and its llms feed copy, if any) is orphaned`
+  );
+  for (const { path, src } of importers) {
+    const importLine = src.match(importRe)?.[0] ?? "";
+    const alias =
+      importLine.match(new RegExp(`\\b${name}\\s+as\\s+(\\w+)`))?.[1] ?? name;
+    const binding = new RegExp(`\\b${alias}\\b`, "g");
+    const usesOutsideImport =
+      (src.match(binding)?.length ?? 0) -
+      (importLine.match(binding)?.length ?? 0);
+    // Two wiring shapes exist today — faqSchema() calls, or a hand-rolled
+    // FAQPage node with an inline mainEntity (ai-voice-agent,
+    // ai-phone-call-automation, ai-receptionist).
+    const emitsFaqJsonLd =
+      src.includes("faqSchema(") || src.includes("mainEntity:");
+    assert(
+      usesOutsideImport > 0 && emitsFaqJsonLd,
+      `page-faqs: ${name} is imported by ${path} but never reaches FAQ JSON-LD — the page may have lost its FAQPage node`
+    );
+  }
+}
+
 // Whitelabel registry: gohighlevel included (drives sitemap + cross-links).
 assert(
   whitelabelProviders.some((p) => p.slug === "gohighlevel"),
@@ -229,8 +285,14 @@ for (const rel of launchClaimFiles) {
   );
 }
 
-// There is no money-back guarantee (owner decision 2026-11-19). The claim was
-// removed from every surface; nothing may reintroduce it.
+// There is no money-back guarantee — and no N-day guarantee of any kind
+// (owner decision 2026-11-19). An N-day-guarantee line slipped back in once
+// through a paraphrase, so the sweep bans both spellings. The only trial
+// fact is OFFER.trial ("3-day").
+const GUARANTEE_PATTERNS: RegExp[] = [
+  /money-back/i,
+  /\b\d+[- ]day guarantee/i,
+];
 const moneybackFiles: string[] = [
   ...tsxFilesUnder("app"),
   ...tsxFilesUnder("components"),
@@ -250,10 +312,10 @@ const moneybackFiles: string[] = [
 ];
 for (const rel of moneybackFiles) {
   const src = readFileSync(new URL(rel, import.meta.url), "utf8");
-  const match = src.match(/money-back/i);
+  const match = GUARANTEE_PATTERNS.map((p) => src.match(p)).find(Boolean);
   assert(
     !match,
-    `${rel}: money-back guarantee claim reintroduced ("${match?.[0]}") — there is no money-back guarantee (owner decision 2026-11-19)`
+    `${rel}: N-day/money-back guarantee claim reintroduced ("${match?.[0]}") — there is no money-back/N-day guarantee (owner decision 2026-11-19); the trial is OFFER.trial ("3-day")`
   );
 }
 
@@ -337,6 +399,98 @@ assert(
   "llms-full.txt: wholesale pricing summary drifted from product-facts — regenerate with npm run llms:gen"
 );
 
+// llms-full.txt is the AI-ingestion twin of the XML sitemap: it must cover
+// every sitemap path (a missing page means agents can't see it), and it must
+// not list anything the sitemap doesn't (a redirected or removed route would
+// feed agents a dead URL). Both directions are asserted below.
+const sitemapPaths = sitemapBuilder().map((entry) => entry.url.replace(SITE_URL, ""));
+for (const path of sitemapPaths) {
+  assert(
+    llmsFull.includes(`URL: ${SITE_URL}${path}`),
+    `llms-full.txt: sitemap path ${path} missing from the AI feed — add it to PAGES in scripts/generate-llms.ts`
+  );
+}
+const urlLineRe = /^URL: (.+)$/gm;
+let urlLine: RegExpExecArray | null;
+while ((urlLine = urlLineRe.exec(llmsFull)) !== null) {
+  const path = urlLine[1].replace(SITE_URL, "");
+  assert(
+    sitemapPaths.includes(path),
+    `llms-full.txt: URL ${urlLine[1]} is not a sitemap path (redirected or removed route)`
+  );
+}
+
+// The 8 page-faqs registries published into PAGES content (mirror of
+// scripts/generate-llms.ts) must keep their first question in the committed
+// feed after their URL line — a generator that silently drops a registry
+// would leave agents quoting FAQs the live page no longer carries.
+// homepageFaqs is intentionally NOT in this table (2026-12-22 recorded
+// decision: the feed's "What is AI phone call automation?" hit comes from
+// aiPhoneCallAutomationFaqs, whose first question coincidentally matches —
+// never add homepageFaqs without dedup).
+const FED_FAQ_PATHS: Record<string, string> = {
+  aiPhoneCallAutomationFaqs: "/ai-phone-call-automation",
+  aiVoiceAgentFaqs: "/ai-voice-agent",
+  aiReceptionistFaqs: "/ai-receptionist",
+  afterHoursAnsweringFaqs: "/ai-phone-call-automation/after-hours-answering",
+  appointmentSettingFaqs: "/ai-phone-call-automation/appointment-setting",
+  coldCallingFaqs: "/ai-phone-call-automation/cold-calling",
+  leadQualificationFaqs: "/ai-phone-call-automation/lead-qualification",
+  appointmentRemindersFaqs: "/ai-phone-call-automation/appointment-reminders",
+};
+for (const name of Object.keys(FED_FAQ_PATHS)) {
+  assert(
+    name in pageFaqs,
+    `FED_FAQ_PATHS: "${name}" is not an export of lib/page-faqs — fix the table in scripts/check-data.ts`
+  );
+}
+for (const [name, faqs] of Object.entries(pageFaqs)) {
+  const path = FED_FAQ_PATHS[name];
+  if (path === undefined) continue; // homepageFaqs is deliberately not fed
+  const sectionStart = llmsFull.indexOf(`URL: ${SITE_URL}${path}`);
+  assert(
+    sectionStart !== -1,
+    `llms-full.txt: no section for ${path} (${name}) — add it to PAGES in scripts/generate-llms.ts`
+  );
+  assert(
+    Array.isArray(faqs) &&
+      faqs.length > 0 &&
+      llmsFull.slice(sectionStart).includes(faqs[0].question),
+    `llms-full.txt: ${path} (${name}) first question missing after its URL line — regenerate with npm run llms:gen`
+  );
+}
+
+// public/ai.txt and public/pricing.md are generated from lib/product-facts
+// (mirroring the llms-full asserts above): the committed output must carry the
+// live prices and trial terms verbatim — a stale or hand-edited file here
+// means the generator skipped lib/product-facts.
+const aiTxt = readFileSync(new URL("../public/ai.txt", import.meta.url), "utf8");
+const pricingMd = readFileSync(
+  new URL("../public/pricing.md", import.meta.url),
+  "utf8"
+);
+{
+  const [aiStarter, aiPro, aiEnterprise] = DIRECT_PLANS;
+  const plansWithSetupFee = DIRECT_PLANS.filter((p) => p.setupFee > 0);
+  const expectedBusinessPlansLine = `business_plans: ${aiStarter.name} $${aiStarter.price}/mo (${aiStarter.includedMinutes} included minutes), ${aiPro.name} $${aiPro.price}/mo (${aiPro.includedMinutes} min), ${aiEnterprise.name} $${aiEnterprise.price}/mo (${aiEnterprise.includedMinutes} min) — month-to-month, ${OFFER.trial} free trial; ${plansWithSetupFee.map((p) => p.name).join(" and ")} carry a one-time setup fee.`;
+  assert(
+    aiTxt.includes(expectedBusinessPlansLine),
+    "ai.txt: business_plans line drifted from DIRECT_PLANS/OFFER — regenerate with npm run llms:gen"
+  );
+  assert(
+    aiTxt.includes(
+      `uptime: ${UPTIME_SLA} guarantee; customer satisfaction ${SATISFACTION}`
+    ),
+    "ai.txt: uptime/satisfaction line drifted from product-facts — regenerate with npm run llms:gen"
+  );
+}
+for (const p of [...DIRECT_PLANS, ...WHOLESALE_PLANS]) {
+  assert(
+    pricingMd.includes(`Price: $${p.price}/month`),
+    `pricing.md: price $${p.price}/month (${p.name}) drifted from product-facts — regenerate with npm run llms:gen`
+  );
+}
+
 // Industry pages render missed-call math with the assumption lines and the
 // result side by side, so the result must equal the product of the line
 // values — a wrong product would be visibly wrong to readers.
@@ -402,6 +556,31 @@ for (const page of pageFiles) {
     coveredInPage || coveredByLayout,
     `${page}: renders no navbar — add <Navbar /> (or an app-level layout with it), or add to NAVBARLESS_OK if chrome-less by design`
   );
+}
+
+// JSON-LD breadcrumbs and FAQ pages must come from the shared builders
+// (breadcrumbSchema/faqSchema in lib/seo.ts, plan 008) — hand-rolled
+// "BreadcrumbList"/"FAQPage" literals re-decide @id wiring, SITE_URL
+// prefixing, and position numbering per page and drift apart. lib/blog-schema.ts,
+// lib/seo.ts, and scripts/ are outside the swept dirs and stay sanctioned.
+const jsonLdLiteralDirs: ("app" | "components")[] = ["app", "components"];
+for (const dir of jsonLdLiteralDirs) {
+  for (const rel of readdirSync(new URL(`../${dir}`, import.meta.url), {
+    recursive: true,
+  })
+    .map(String)
+    .filter((f) => f.endsWith(".ts") || f.endsWith(".tsx"))) {
+    const src = readFileSync(new URL(`../${dir}/${rel}`, import.meta.url), "utf8");
+    const kind = /"@type": "BreadcrumbList"/.test(src)
+      ? "BreadcrumbList"
+      : /"@type": "FAQPage"/.test(src)
+        ? "FAQPage"
+        : null;
+    assert(
+      !kind,
+      `hand-rolled ${kind} literal in ${dir}/${rel} — use breadcrumbSchema()/faqSchema() from lib/seo.ts`
+    );
+  }
 }
 
 console.log(

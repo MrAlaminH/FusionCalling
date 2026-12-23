@@ -11,7 +11,7 @@ import { SubscriptionsManagementSection } from "./components/subscriptions-manag
 import { BestPracticesSection } from "./components/best-practices";
 import { CommonWorkflowsSection } from "./components/common-workflows";
 import { QuickReferenceSection } from "./components/quick-reference";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import {
   AGENCY_WHITE_LABEL_VIDEO,
@@ -57,29 +57,11 @@ export default function AdminSectionPage() {
           __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
-              {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                  {
-                    "@type": "ListItem",
-                    position: 1,
-                    name: "Home",
-                    item: `${SITE_URL}/`,
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 2,
-                    name: "Documentation",
-                    item: `${SITE_URL}/docs`,
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 3,
-                    name: "Admin Section",
-                    item: `${SITE_URL}/docs/admin-section`,
-                  },
-                ],
-              },
+              breadcrumbSchema([
+                { name: "Home", path: "/" },
+                { name: "Documentation", path: "/docs" },
+                { name: "Admin Section", path: "/docs/admin-section" },
+              ]),
               {
                 "@type": "HowTo",
                 "@id": `${SITE_URL}/docs/admin-section#howto`,

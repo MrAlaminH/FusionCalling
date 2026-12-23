@@ -36,8 +36,6 @@ export default function VoiceCarousel() {
                 <VoiceCard
                   key={`${voice.id}-${index}`}
                   voice={voice}
-                  onMouseEnter={() => {}}
-                  onMouseLeave={() => {}}
                   className="transition-colors duration-300 hover:bg-brand-strong mx-2"
                 />
               ))}
@@ -58,8 +56,6 @@ export default function VoiceCarousel() {
                 <VoiceCard
                   key={`${voice.id}-${index}`}
                   voice={voice}
-                  onMouseEnter={() => {}}
-                  onMouseLeave={() => {}}
                   className="transition-colors duration-300 hover:bg-brand-strong mx-2"
                 />
               ))}

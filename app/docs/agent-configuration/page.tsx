@@ -8,7 +8,7 @@ import { BestPracticesSection } from "./components/best-practices";
 import { CommonUseCasesSection } from "./components/common-use-cases";
 import { TroubleshootingSection } from "./components/troubleshooting";
 import { QuickReferenceSection } from "./components/quick-reference";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import {
   PRODUCT_TUTORIAL_VIDEO,
@@ -51,29 +51,11 @@ export default function AgentConfigurationPage() {
           __html: jsonLdStringify({
             "@context": "https://schema.org",
             "@graph": [
-              {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                  {
-                    "@type": "ListItem",
-                    position: 1,
-                    name: "Home",
-                    item: `${SITE_URL}/`,
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 2,
-                    name: "Documentation",
-                    item: `${SITE_URL}/docs`,
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 3,
-                    name: "Agent Configuration",
-                    item: `${SITE_URL}/docs/agent-configuration`,
-                  },
-                ],
-              },
+              breadcrumbSchema([
+                { name: "Home", path: "/" },
+                { name: "Documentation", path: "/docs" },
+                { name: "Agent Configuration", path: "/docs/agent-configuration" },
+              ]),
               {
                 "@type": "HowTo",
                 "@id": `${SITE_URL}/docs/agent-configuration#howto`,

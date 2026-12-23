@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ThemeInit from "@/components/theme-init";
 import Sources from "@/components/sources";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import { SITE_URL, CONTENT_LAST_UPDATED } from "@/lib/site-url";
 import { aiVoiceAgentFaqs as faqs } from "@/lib/page-faqs";
 
@@ -91,24 +91,13 @@ export default function AiVoiceAgentPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/ai-voice-agent#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "AI Voice Agent",
-            item: `${SITE_URL}/ai-voice-agent`,
-          },
+      breadcrumbSchema(
+        [
+          { name: "Home", path: "/" },
+          { name: "AI Voice Agent", path: "/ai-voice-agent" },
         ],
-      },
+        `${SITE_URL}/ai-voice-agent#breadcrumb`
+      ),
       {
         "@type": "Article",
         "@id": `${SITE_URL}/ai-voice-agent#article`,
@@ -143,15 +132,7 @@ export default function AiVoiceAgentPage() {
           "@id": `${SITE_URL}/ai-voice-agent#breadcrumb`,
         },
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/ai-voice-agent#faqpage`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      },
+      faqSchema(faqs, `${SITE_URL}/ai-voice-agent#faqpage`),
     ],
   };
 

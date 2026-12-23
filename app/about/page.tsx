@@ -10,7 +10,7 @@ import {
   Store,
 } from "lucide-react";
 import { SITE_URL } from "@/lib/site-url";
-import { buildOpenGraph, jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, buildOpenGraph, faqSchema, jsonLdStringify } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Reveal } from "@/components/ui/reveal";
@@ -155,23 +155,10 @@ const aboutJsonLd = {
         "Fusion Calling builds human-like AI voice agents that automate inbound and outbound business calls. Learn about our team, our mission, and why 100+ agencies and projects trust us since 2025.",
       inLanguage: "en-US",
       isPartOf: { "@id": `${SITE_URL}/#website` },
-      breadcrumb: {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "About",
-            item: `${SITE_URL}/about`,
-          },
-        ],
-      },
+      breadcrumb: breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "About", path: "/about" },
+      ]),
     },
     {
       // Canonical founder entity — same @id the /team/alamin profile page
@@ -187,17 +174,7 @@ const aboutJsonLd = {
         "https://www.linkedin.com/company/fusion-calling/",
       ],
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: aboutFaqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: f.answer,
-        },
-      })),
-    },
+    faqSchema(aboutFaqs),
   ],
 };
 

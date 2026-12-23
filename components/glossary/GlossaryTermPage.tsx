@@ -7,7 +7,7 @@ import {
   GLOSSARY_LAST_UPDATED,
 } from "@/lib/glossary";
 import { SITE_URL } from "@/lib/site-url";
-import { jsonLdStringify } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, jsonLdStringify } from "@/lib/seo";
 
 function hashSlug(s: string): number {
   let h = 0;
@@ -108,14 +108,11 @@ export default function GlossaryTermPage({ term }: { term: GlossaryTerm }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Glossary", item: `${SITE_URL}/glossary` },
-          { "@type": "ListItem", position: 3, name: term.term, item: articleUrl },
-        ],
-      },
+      breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Glossary", path: "/glossary" },
+        { name: term.term, path: `/glossary/${slug}` },
+      ]),
       {
         "@type": "DefinedTerm",
         "@id": `${articleUrl}#term`,
@@ -140,17 +137,7 @@ export default function GlossaryTermPage({ term }: { term: GlossaryTerm }) {
         datePublished: GLOSSARY_LAST_UPDATED,
         dateModified: GLOSSARY_LAST_UPDATED,
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: f.answer,
-          },
-        })),
-      },
+      faqSchema(faqs),
     ],
   };
 
