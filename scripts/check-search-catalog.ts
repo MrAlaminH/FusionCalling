@@ -2,6 +2,7 @@
 // source registries exactly (counts, hrefs, no duplicates).
 // Run: npx tsx scripts/check-search-catalog.ts
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { CATALOG } from "../lib/search-catalog";
 import { blogPosts } from "../lib/blog-posts";
 import { whitelabelProviders } from "../lib/whitelabel-providers";
@@ -47,6 +48,18 @@ assert.ok(CATALOG.some((r) => r.href === `/whitelabel/${whitelabelProviders[0].s
 assert.ok(
   CATALOG.some((r) => r.href === docSections[0].highlights[0].href),
   `missing highlight href ${docSections[0].highlights[0].href}`,
+);
+
+// (4) The /search page must keep its q-array normalization guard — a
+// duplicated query key (`/search?q=a&q=b`) delivers `q` as string[], and
+// calling .trim() on it is an unhandled TypeError on a public page.
+const searchPage = readFileSync(
+  new URL("../app/search/page.tsx", import.meta.url),
+  "utf8"
+);
+assert.ok(
+  searchPage.includes("Array.isArray(searchParams.q)"),
+  "search page lost the q-array normalization guard — /search?q=a&q=b would 500"
 );
 
 console.log("check-search-catalog: all assertions OK");
