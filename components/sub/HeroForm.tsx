@@ -2,6 +2,11 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import {
+  isValidDemoPhone,
+  DEMO_NAME_MAX_CHARS,
+  DEMO_EMAIL_MAX_CHARS,
+} from "@/lib/demo-call-validation";
 
 const PhoneInputComponent = dynamic(
   () => import("@/components/sub/PhoneInput"),
@@ -42,11 +47,15 @@ export default function HeroForm() {
     return emailRegex.test(email);
   };
 
+  // Gate the slider with the same server contract the webhook enforces, so the
+  // countdown never runs for an input the server would reject anyway.
   const isFormValid = () => {
     return (
       name.trim().length >= 2 &&
+      name.trim().length <= DEMO_NAME_MAX_CHARS &&
       isValidEmail(email.trim()) &&
-      phoneNumber.trim().length >= 10 &&
+      email.trim().length <= DEMO_EMAIL_MAX_CHARS &&
+      isValidDemoPhone(phoneNumber) &&
       selectedAgent !== ""
     );
   };
