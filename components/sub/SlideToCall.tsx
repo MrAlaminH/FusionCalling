@@ -52,6 +52,8 @@ export default function SlideToCall({
   // running logic inside a state updater (updaters double-invoke in StrictMode).
   const positionRef = useRef(0);
   const dragStartRef = useRef(0);
+  // Active gesture's pointerId, so up/cancel can release pointer capture.
+  const pointerIdRef = useRef(0);
   // Latest contact details: the 10s countdown interval captures placeCall once,
   // so without this mirror, edits made mid-countdown would call the old number.
   const contactRef = useRef({ phoneNumber, name, email, selectedAgent });
@@ -181,6 +183,9 @@ export default function SlideToCall({
   }, [disabled, isResting, vibrate, placeCall]);
 
   const handleDragEnd = useCallback(() => {
+    try {
+      (sliderRef.current as HTMLElement | null)?.releasePointerCapture?.(pointerIdRef.current);
+    } catch { /* not captured or pointer already gone */ }
     if (!isResting) return;
     const effectiveWidth = getEffectiveWidth();
     const elapsed = performance.now() - dragStartRef.current;
@@ -195,6 +200,17 @@ export default function SlideToCall({
       resetDrag();
     }
   }, [isResting, getEffectiveWidth, initiateCall, resetDrag]);
+
+  // Browser took the gesture away (scroll takeover, incoming call, palm
+  // rejection): treat as a bounce-back, NEVER as a release — evaluating
+  // shouldReleaseCall at cancel time can start a call the user didn't intend.
+  const handleDragCancel = useCallback(() => {
+    try {
+      (sliderRef.current as HTMLElement | null)?.releasePointerCapture?.(pointerIdRef.current);
+    } catch { /* not captured or pointer already gone */ }
+    if (!isResting) return;
+    resetDrag();
+  }, [isResting, resetDrag]);
 
   const handleDrag = useCallback(
     (clientX: number) => {
@@ -230,6 +246,12 @@ export default function SlideToCall({
       // its closure still sees the old isDragging=false).
       positionRef.current = 0;
       dragStartRef.current = performance.now();
+      pointerIdRef.current = e.pointerId;
+      // Capture the pointer so a drag that leaves the track keeps tracking
+      // until up/cancel, instead of dying at the edge via pointerleave.
+      try {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      } catch { /* capture is best-effort; drag still works without it */ }
       vibrate();
       setDrag((prev) => ({ ...prev, isDragging: true }));
       handleDrag(e.clientX);
@@ -272,11 +294,12 @@ export default function SlideToCall({
       >
         <div
           ref={sliderRef}
-          className="w-full h-full"
+          className="w-full h-full touch-none"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handleDragEnd}
           onPointerLeave={handleDragEnd}
+          onPointerCancel={handleDragCancel}
         >
           {/* Progress bar — scaleX (compositor-only) instead of animated width */}
           <div
