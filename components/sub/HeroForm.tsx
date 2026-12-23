@@ -167,9 +167,10 @@ export default function HeroForm() {
           onChange={(value) => setPhoneNumber(value || "")}
         />
       </div>
-      {touched.phone && phoneNumber.trim().length < 10 && (
+      {touched.phone && !isValidDemoPhone(phoneNumber) && (
         <p className="-mt-2 mb-2 text-xs text-red-400 animate-fade-in [animation-duration:150ms]">
-          Please enter a valid phone number (min. 10 digits).
+          Please enter a valid USA or Canada phone number (e.g. +1 415 555
+          0123).
         </p>
       )}
 
