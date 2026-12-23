@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   Link2,
   Loader2,
@@ -169,6 +169,10 @@ export default function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
     () => renderRequest(language, request),
     [language, request],
   );
+
+  // Defer the Prism re-tokenization so typing stays synchronous; the request
+  // preview re-highlights at lower priority. Copy stays on `code` (never stale).
+  const deferredCode = useDeferredValue(code);
 
   const hasParams =
     (endpoint.pathParams?.length ?? 0) +
@@ -385,7 +389,7 @@ export default function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
                   <CopyButton value={code} iconOnly label="Copy request" />
                 </div>
               </div>
-              <CodeBlock code={code} language={languageOf(language)} />
+              <CodeBlock code={deferredCode} language={languageOf(language)} />
             </div>
 
             {/* Send + simulated response */}
